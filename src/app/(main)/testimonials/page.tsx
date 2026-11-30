@@ -1,6 +1,4 @@
-import { withRetry } from "@/lib/db";
-import { testimonials as testimonialsTable } from "@/lib/db/schema";
-import { eq, asc } from "drizzle-orm";
+import { getActiveTestimonials } from "@/lib/content";
 import Image from "next/image";
 
 export const dynamic = "force-dynamic";
@@ -28,31 +26,26 @@ function StarRating({ rating }: { rating: number }) {
 }
 
 export default async function TestimonialsPage() {
-  const testimonials = await withRetry((db) =>
-    db.query.testimonials.findMany({
-      where: eq(testimonialsTable.isActive, true),
-      orderBy: [asc(testimonialsTable.sortOrder)],
-    })
-  );
+  const testimonials = await getActiveTestimonials();
 
   return (
-    <div className="animate-in fade-in duration-500">
+    <div>
       <header className="mb-8 relative pb-[15px]">
-        <h2 className="text-white-2 text-[32px] font-semibold capitalize tracking-tight">
+        <h1 className="text-white-2 text-[32px] font-semibold capitalize tracking-tight">
           Testimonials
-        </h2>
+        </h1>
         <div className="absolute bottom-0 left-0 w-10 h-1 bg-gold rounded-full" />
       </header>
 
-      <p className="text-light-gray text-base font-light leading-relaxed mb-8">
+      <p className="max-w-[72ch] text-light-gray text-base font-light leading-relaxed mb-8">
         Here&apos;s what clients and collaborators have to say about working with me.
       </p>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(max(min(100%,22rem),calc((100%_-_48px)/3)),1fr))] gap-6">
         {testimonials.map((t) => (
           <div
             key={t.id}
-            className="relative bg-eerie-black-1 border border-jet rounded-2xl p-6 pt-10 shadow-1 animate-in fade-in zoom-in-95 duration-500"
+            className="relative bg-eerie-black-1 border border-jet rounded-2xl p-6 pt-10 shadow-1"
           >
             {/* Avatar */}
             <figure className="absolute top-0 left-6 -translate-y-1/2 rounded-2xl overflow-hidden shadow-lg border-2 border-jet">
@@ -68,9 +61,9 @@ export default async function TestimonialsPage() {
             {/* Header */}
             <div className="flex items-start justify-between mb-3">
               <div>
-                <h3 className="text-white-2 text-base font-semibold capitalize">
+                <h2 className="text-white-2 text-base font-semibold capitalize">
                   {t.name}
-                </h3>
+                </h2>
                 {t.role && (
                   <p className="text-light-gray text-xs">{t.role}</p>
                 )}

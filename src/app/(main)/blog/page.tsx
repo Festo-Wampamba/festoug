@@ -1,7 +1,5 @@
 import { BlogCard } from "@/components/blog/blog-card";
-import { withRetry } from "@/lib/db";
-import { blogPosts } from "@/lib/db/schema";
-import { desc, eq, count } from "drizzle-orm";
+import { getPublishedPostCount, getPublishedPosts } from "@/lib/content";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -17,31 +15,20 @@ export default async function BlogPage(props: { searchParams?: Promise<{ page?: 
   const currentPage = Number(searchParams?.page) || 1;
   const postsPerPage = 6;
 
-  // Total count of published posts
-  const [{ value: totalPosts }] = await withRetry((db) =>
-    db.select({ value: count() }).from(blogPosts).where(eq(blogPosts.isPublished, true))
-  );
+  const totalPosts = await getPublishedPostCount();
 
   const totalPages = Math.ceil(totalPosts / postsPerPage) || 1;
   const page = Math.max(1, Math.min(currentPage, totalPages));
   const offset = (page - 1) * postsPerPage;
 
-  // Fetch actual posts
-  const posts = await withRetry((db) =>
-    db.query.blogPosts.findMany({
-      where: eq(blogPosts.isPublished, true),
-      orderBy: [desc(blogPosts.publishedAt), desc(blogPosts.createdAt)],
-      limit: postsPerPage,
-      offset,
-    })
-  );
+  const posts = await getPublishedPosts(postsPerPage, offset);
 
   return (
-    <div className="animate-in fade-in duration-500">
+    <div>
       <header className="mb-8 relative pb-[15px]">
-        <h2 className="text-white-2 text-[32px] font-semibold capitalize tracking-tight">
+        <h1 className="text-white-2 text-[32px] font-semibold capitalize tracking-tight">
           Blog
-        </h2>
+        </h1>
         <div className="absolute bottom-0 left-0 w-10 h-1 bg-gold rounded-full" />
       </header>
 
@@ -50,7 +37,7 @@ export default async function BlogPage(props: { searchParams?: Promise<{ page?: 
           <p className="text-light-gray">No blog posts found at the moment. Check back soon!</p>
         </div>
       ) : (
-        <ul className="grid grid-cols-1 md:grid-cols-2 gap-[30px] mb-10">
+        <ul className="grid grid-cols-[repeat(auto-fill,minmax(max(min(100%,22rem),calc((100%_-_60px)/3)),1fr))] gap-[30px] mb-10">
           {posts.map((post) => {
             const dateStr = new Date(post.publishedAt || post.createdAt).toLocaleDateString("en-US", {
               year: "numeric",

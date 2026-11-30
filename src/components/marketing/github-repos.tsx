@@ -24,12 +24,8 @@ function formatPushedAt(iso: string) {
 export function GithubRepos({ repos }: { repos: GitHubRepo[] }) {
   return (
     <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-5">
-      {repos.map((repo, index) => (
-        <li
-          key={repo.id}
-          style={{ animationDelay: `${Math.min(index * 60, 360)}ms` }}
-          className="animate-in fade-in slide-in-from-bottom-2 fill-mode-both duration-500"
-        >
+      {repos.map((repo) => (
+        <li key={repo.id}>
           <a
             href={repo.html_url}
             target="_blank"
@@ -37,9 +33,9 @@ export function GithubRepos({ repos }: { repos: GitHubRepo[] }) {
             className="group flex h-full flex-col rounded-2xl border border-border bg-card p-5 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-sm motion-reduce:hover:translate-y-0"
           >
             <div className="mb-2 flex items-start justify-between gap-2">
-              <h4 className="break-all font-head text-base font-bold leading-snug text-card-foreground transition-colors group-hover:text-primary">
+              <h3 className="break-all font-head text-base font-bold leading-snug text-card-foreground transition-colors group-hover:text-primary">
                 {repo.name}
-              </h4>
+              </h3>
               <ExternalLinkIcon
                 className="h-4 w-4 shrink-0 text-muted-foreground opacity-0 transition-[color,opacity] group-hover:text-primary group-hover:opacity-100"
                 aria-hidden

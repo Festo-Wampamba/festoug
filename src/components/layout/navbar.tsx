@@ -6,20 +6,25 @@ import { useSession, signOut } from "@/lib/auth-client";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, LazyMotion, MotionConfig, domMax, m, type Transition } from "motion/react";
 import {
-  BackpackIcon, ChatBubbleIcon, Cross2Icon, DashboardIcon, EnterIcon,
+  BackpackIcon, ChatBubbleIcon, ChevronDownIcon, Cross2Icon, DashboardIcon, EnterIcon,
   ExitIcon, FileTextIcon, GearIcon, HamburgerMenuIcon, HomeIcon,
   LayersIcon, LockClosedIcon, ReaderIcon,
 } from "@radix-ui/react-icons";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 
+// Portfolio first: the header carries the work. Blog and Store are secondary,
+// reachable from the menu's "More" group and the footer.
 const links = [
-  { label: "About", href: "/", Icon: HomeIcon },
-  { label: "Resume", href: "/resume", Icon: FileTextIcon },
-  { label: "Portfolio", href: "/portfolio", Icon: LayersIcon },
-  { label: "Blog", href: "/blog", Icon: ReaderIcon },
+  { label: "Home", href: "/", Icon: HomeIcon },
+  { label: "Work", href: "/portfolio", Icon: LayersIcon },
   { label: "Services", href: "/services", Icon: GearIcon },
-  { label: "Store", href: "/store", Icon: BackpackIcon },
+  { label: "Resume", href: "/resume", Icon: FileTextIcon },
   { label: "Contact", href: "/contact", Icon: ChatBubbleIcon },
+];
+
+const moreLinks = [
+  { label: "Blog", href: "/blog", Icon: ReaderIcon },
+  { label: "Store", href: "/store", Icon: BackpackIcon },
 ];
 
 // The selected tab glides to its new place with a touch of bounce (an occasional,
@@ -42,6 +47,114 @@ function UserAvatar({ user }: { user: AvatarUser }) {
     // eslint-disable-next-line @next/next/no-img-element
     <img src={user.image} alt="" className="size-7 rounded-full object-cover" />
   ) : <span className="flex size-7 items-center justify-center rounded-full bg-secondary text-xs font-semibold text-secondary-foreground">{user.name?.charAt(0) || "U"}</span>;
+}
+
+// Shared layoutIds let the hover and selection pills glide between tabs, including More.
+function NavPills({ isHovered, isActive }: { isHovered: boolean; isActive: boolean }) {
+  return (
+    <>
+      <AnimatePresence>
+        {isHovered && !isActive && (
+          <m.span
+            layoutId="nav-hover"
+            aria-hidden
+            className="liquid-hover absolute inset-0 rounded-full"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.15 } }}
+            transition={HOVER_SPRING}
+          />
+        )}
+      </AnimatePresence>
+      {isActive && (
+        <m.span layoutId="nav-active" aria-hidden className="liquid-pill absolute inset-0 rounded-full" transition={SELECT_SPRING} />
+      )}
+    </>
+  );
+}
+
+type MoreMenuProps = {
+  pathname: string;
+  isHovered: boolean;
+  onHover: (key: string | null) => void;
+  isActive: (href: string) => boolean;
+};
+
+// Owns its open state: outside clicks, Escape and route changes close it.
+function MoreMenu({ pathname, isHovered, onHover, isActive }: MoreMenuProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [previousPath, setPreviousPath] = useState(pathname);
+  const itemRef = useRef<HTMLLIElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const isMoreActive = moreLinks.some(({ href }) => isActive(href));
+
+  if (pathname !== previousPath) {
+    setPreviousPath(pathname);
+    setIsOpen(false);
+  }
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!itemRef.current?.contains(event.target as Node)) setIsOpen(false);
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setIsOpen(false);
+      buttonRef.current?.focus();
+    };
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen]);
+
+  return (
+    <li ref={itemRef} className="relative">
+      <NavPills isHovered={isHovered} isActive={isMoreActive} />
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-expanded={isOpen}
+        aria-controls="more-navigation"
+        onClick={() => setIsOpen(open => !open)}
+        onMouseEnter={() => onHover("more")}
+        onFocus={() => onHover("more")}
+        onBlur={() => onHover(null)}
+        className={`relative inline-flex min-h-11 items-center gap-1 rounded-full pl-4 pr-3 text-sm font-medium transition-colors duration-200 ${
+          isMoreActive ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+        }`}
+      >
+        More
+        <ChevronDownIcon aria-hidden className={`size-4 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
+      </button>
+      <AnimatePresence>
+        {isOpen && (
+          <m.ul id="more-navigation" {...MATERIALIZE} style={{ transformOrigin: "top right" }} className="liquid-menu absolute right-0 top-full mt-2 w-48 rounded-2xl p-2 text-popover-foreground">
+            {moreLinks.map(({ label, href, Icon }) => (
+              <li key={href}>
+                <Link href={href} aria-current={isActive(href) ? "page" : undefined} className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm hover:bg-secondary ${isActive(href) ? "font-semibold text-primary" : ""}`}>
+                  <Icon aria-hidden />{label}
+                </Link>
+              </li>
+            ))}
+          </m.ul>
+        )}
+      </AnimatePresence>
+    </li>
+  );
+}
+
+type MobileLinkProps = (typeof links)[number] & { isActive: boolean; onNavigate: () => void };
+
+function MobileLink({ label, href, Icon, isActive, onNavigate }: MobileLinkProps) {
+  return (
+    <li>
+      <Link href={href} onClick={onNavigate} aria-current={isActive ? "page" : undefined} className={`liquid-press flex min-h-12 items-center gap-3 rounded-full px-4 text-sm font-medium ${isActive ? "liquid-pill text-primary-foreground" : "text-muted-foreground hover:bg-secondary hover:text-foreground"}`}><Icon className="size-[18px]" aria-hidden />{label}</Link>
+    </li>
+  );
 }
 
 export function Navbar() {
@@ -83,6 +196,7 @@ export function Navbar() {
   }, [accountOpen, menuOpen]);
 
   const isActive = (href: string) => pathname === href || (href !== "/" && pathname.startsWith(href));
+  const closeMenu = () => setMenuOpen(false);
 
   return (
     <LazyMotion features={domMax} strict>
@@ -93,28 +207,13 @@ export function Navbar() {
               Festo Wampamba<span className="mt-0.5 block text-xs font-normal tracking-normal text-muted-foreground">Software engineer</span>
             </Link>
 
-            <nav aria-label="Main navigation" className="hidden 2xl:block">
+            <nav aria-label="Main navigation" className="hidden lg:block">
               <ul className="liquid-glass flex items-center gap-0.5 rounded-full p-1" onMouseLeave={() => setHovered(null)}>
                 {links.map(({ label, href }) => {
                   const active = isActive(href);
                   return (
                     <li key={href} className="relative">
-                      <AnimatePresence>
-                        {hovered === href && !active && (
-                          <m.span
-                            layoutId="nav-hover"
-                            aria-hidden
-                            className="liquid-hover absolute inset-0 rounded-full"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0, transition: { duration: 0.15 } }}
-                            transition={HOVER_SPRING}
-                          />
-                        )}
-                      </AnimatePresence>
-                      {active && (
-                        <m.span layoutId="nav-active" aria-hidden className="liquid-pill absolute inset-0 rounded-full" transition={SELECT_SPRING} />
-                      )}
+                      <NavPills isHovered={hovered === href} isActive={active} />
                       <Link
                         href={href}
                         aria-current={active ? "page" : undefined}
@@ -130,12 +229,13 @@ export function Navbar() {
                     </li>
                   );
                 })}
+                <MoreMenu pathname={pathname} isHovered={hovered === "more"} onHover={setHovered} isActive={isActive} />
               </ul>
             </nav>
 
             <div className="flex shrink-0 items-center gap-2">
               <ThemeToggle />
-              {isPending ? <div aria-label="Loading account" className="hidden h-11 w-20 animate-pulse rounded-full bg-muted sm:block" /> : session?.user ? (
+              {isPending ? <div aria-hidden className="size-11" /> : session?.user ? (
                 <div ref={accountRef} className="relative">
                   <button ref={accountButtonRef} type="button" aria-label="Account menu" aria-expanded={accountOpen} aria-controls="account-panel" onClick={() => { setMenuOpen(false); setAccountOpen(open => !open); }} className={`${GLASS_BUTTON} min-h-11 gap-2 px-2 text-sm md:pr-4`}>
                     <UserAvatar user={session.user} /><span className="hidden max-w-24 truncate md:inline">{session.user.name?.split(" ")[0] || "Account"}</span>
@@ -151,24 +251,19 @@ export function Navbar() {
                     )}
                   </AnimatePresence>
                 </div>
-              ) : <><Link href="/auth/signin" aria-label="Sign in" className={`${GLASS_BUTTON} hidden min-h-11 gap-2 px-4 text-sm font-medium sm:inline-flex`}><EnterIcon aria-hidden />Sign in</Link><Link href="/auth/signup" className="hidden min-h-11 items-center rounded-full px-3 text-sm font-medium text-primary underline-offset-4 hover:underline md:inline-flex">Sign up</Link></>}
-              <button ref={menuButtonRef} type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => { setAccountOpen(false); setMenuOpen(open => !open); }} className={`${GLASS_BUTTON} size-11 2xl:hidden`}>{menuOpen ? <Cross2Icon className="size-5" aria-hidden /> : <HamburgerMenuIcon className="size-5" aria-hidden />}</button>
+              ) : <Link href="/auth/signin" aria-label="Sign in" title="Sign in" className={`${GLASS_BUTTON} size-11`}><EnterIcon className="size-[18px]" aria-hidden /></Link>}
+              <button ref={menuButtonRef} type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => { setAccountOpen(false); setMenuOpen(open => !open); }} className={`${GLASS_BUTTON} size-11 lg:hidden`}>{menuOpen ? <Cross2Icon className="size-5" aria-hidden /> : <HamburgerMenuIcon className="size-5" aria-hidden />}</button>
             </div>
           </div>
 
           <AnimatePresence>
             {menuOpen && (
-              <m.nav id="mobile-navigation" aria-label="Mobile navigation" {...MATERIALIZE} style={{ transformOrigin: "top right" }} className="pb-5 pt-1 2xl:hidden">
+              <m.nav id="mobile-navigation" aria-label="Mobile navigation" {...MATERIALIZE} style={{ transformOrigin: "top right" }} className="pb-5 pt-1 lg:hidden">
                 <ul className="grid grid-cols-1 gap-2 min-[375px]:grid-cols-2 sm:grid-cols-3">
-                  {links.map(({ label, href, Icon }) => {
-                    const active = isActive(href);
-                    return (
-                      <li key={href}>
-                        <Link href={href} onClick={() => setMenuOpen(false)} aria-current={active ? "page" : undefined} className={`liquid-press flex min-h-12 items-center gap-3 rounded-full px-4 text-sm font-medium ${active ? "liquid-pill text-primary-foreground" : "text-muted-foreground hover:bg-secondary hover:text-foreground"}`}><Icon className="size-[18px]" aria-hidden />{label}</Link>
-                      </li>
-                    );
-                  })}
-                  {!session?.user && !isPending && <><li><Link href="/auth/signin" onClick={() => setMenuOpen(false)} className="liquid-press flex min-h-12 items-center gap-3 rounded-full px-4 text-sm font-medium text-primary hover:bg-secondary"><EnterIcon className="size-[18px]" aria-hidden />Sign in</Link></li><li><Link href="/auth/signup" onClick={() => setMenuOpen(false)} className="liquid-press flex min-h-12 items-center rounded-full px-4 text-sm font-medium text-primary hover:bg-secondary">Create account</Link></li></>}
+                  {links.map(link => <MobileLink key={link.href} {...link} isActive={isActive(link.href)} onNavigate={closeMenu} />)}
+                  <li aria-hidden className="col-span-full mt-2 border-t border-border px-4 pt-3 text-xs font-medium uppercase tracking-[.08em] text-muted-foreground">More</li>
+                  {moreLinks.map(link => <MobileLink key={link.href} {...link} isActive={isActive(link.href)} onNavigate={closeMenu} />)}
+                  {!session?.user && !isPending && <li><Link href="/auth/signup" onClick={closeMenu} className="liquid-press flex min-h-12 items-center rounded-full px-4 text-sm font-medium text-primary hover:bg-secondary">Create account</Link></li>}
                 </ul>
               </m.nav>
             )}

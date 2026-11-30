@@ -1,6 +1,4 @@
-import { withRetry } from "@/lib/db";
-import { projects } from "@/lib/db/schema";
-import { eq } from "drizzle-orm";
+import { getProjectBySlug } from "@/lib/content";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -15,12 +13,10 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = await withRetry((db) =>
-    db.query.projects.findFirst({ where: eq(projects.slug, slug) })
-  );
+  const project = await getProjectBySlug(slug);
   if (!project || !project.isActive) return { title: "Project Not Found" };
   return {
-    title: `${project.title} | Portfolio`,
+    title: `${project.title} | Work`,
     description: project.description?.slice(0, 160) || `${project.title} — ${project.category}`,
   };
 }
@@ -32,19 +28,17 @@ export default async function ProjectDetailPage({
 }) {
   const { slug } = await params;
 
-  const project = await withRetry((db) =>
-    db.query.projects.findFirst({ where: eq(projects.slug, slug) })
-  );
+  const project = await getProjectBySlug(slug);
 
   if (!project || !project.isActive) notFound();
 
   return (
-    <div className="animate-in fade-in duration-500">
+    <div>
       <Link
         href="/portfolio"
         className="inline-flex items-center gap-2 text-light-gray hover:text-orange-yellow-crayola transition-colors text-sm font-medium mb-6"
       >
-        <ChevronLeft className="w-4 h-4" /> Back to Portfolio
+        <ChevronLeft className="w-4 h-4" /> Back to Work
       </Link>
 
       {/* Hero image */}
@@ -108,7 +102,7 @@ export default async function ProjectDetailPage({
       {project.description && (
         <div className="bg-eerie-black-1 border border-jet rounded-2xl p-6 md:p-8">
           <h2 className="text-white-2 text-lg font-semibold mb-4">About This Project</h2>
-          <div className="text-light-gray text-base leading-relaxed whitespace-pre-line">
+          <div className="max-w-[72ch] text-light-gray text-base leading-relaxed whitespace-pre-line">
             {project.description}
           </div>
         </div>

@@ -34,7 +34,7 @@ export default async function DashboardLayout({
   const isEmailVerified = !!dbUser?.emailVerified;
 
   return (
-    <div className="animate-in fade-in duration-500">
+    <div>
       {!isEmailVerified && <EmailVerifyBanner email={user.email ?? ""} />}
 
       {/* Dashboard Header */}
@@ -42,9 +42,9 @@ export default async function DashboardLayout({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-8 xl:pr-[360px]">
           <div>
             <p className="text-light-gray-70 text-sm mb-1 uppercase tracking-widest font-medium">Customer Portal</p>
-            <h2 className="text-white-2 text-2xl md:text-3xl font-semibold">
+            <h1 className="text-white-2 text-2xl md:text-3xl font-semibold">
               Welcome back, <span className="text-orange-yellow-crayola">{user.name?.split(" ")[0]}</span> 👋
-            </h2>
+            </h1>
             <p className="text-light-gray text-sm mt-1">
               Manage your purchases, downloads, and personal profile.
             </p>
