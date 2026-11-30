@@ -15,14 +15,12 @@ export default async function BlogPage(props: { searchParams?: Promise<{ page?: 
   const currentPage = Number(searchParams?.page) || 1;
   const postsPerPage = 6;
 
-  // Total count of published posts
   const totalPosts = await getPublishedPostCount();
 
   const totalPages = Math.ceil(totalPosts / postsPerPage) || 1;
   const page = Math.max(1, Math.min(currentPage, totalPages));
   const offset = (page - 1) * postsPerPage;
 
-  // Fetch actual posts
   const posts = await getPublishedPosts(postsPerPage, offset);
 
   return (
@@ -39,7 +37,7 @@ export default async function BlogPage(props: { searchParams?: Promise<{ page?: 
           <p className="text-light-gray">No blog posts found at the moment. Check back soon!</p>
         </div>
       ) : (
-        <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,22rem),1fr))] gap-[30px] mb-10">
+        <ul className="grid grid-cols-[repeat(auto-fill,minmax(max(min(100%,22rem),calc((100%_-_60px)/3)),1fr))] gap-[30px] mb-10">
           {posts.map((post) => {
             const dateStr = new Date(post.publishedAt || post.createdAt).toLocaleDateString("en-US", {
               year: "numeric",

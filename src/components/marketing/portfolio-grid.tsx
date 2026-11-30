@@ -110,12 +110,11 @@ export function PortfolioGrid({ projects, limit, hideCategoryFilter }: Portfolio
         </ul>
       )}
 
-      <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,22rem),1fr))] gap-6 mb-8">
-        {filteredProjects.map((project, index) => (
+      <ul className="grid grid-cols-[repeat(auto-fill,minmax(max(min(100%,22rem),calc((100%_-_48px)/3)),1fr))] gap-6 mb-8">
+        {filteredProjects.map((project) => (
           <li
             key={project.id}
-            style={{ animationDelay: `${Math.min(index * 60, 360)}ms` }}
-            className={`group relative animate-in fade-in zoom-in-95 fill-mode-both duration-500 ${!project.slug ? "cursor-pointer" : ""}`}
+            className={`group relative ${!project.slug ? "cursor-pointer" : ""}`}
             onClick={
               project.slug
                 ? undefined

@@ -3,6 +3,7 @@ import { and, asc, count, desc, eq } from "drizzle-orm";
 
 import { withRetry } from "@/lib/db";
 import { blogPosts, products, projects, reviews, services, testimonials } from "@/lib/db/schema";
+import { reviveDates } from "@/lib/revive-dates";
 
 /**
  * Cached reads for the public content pages. Each query runs against the
@@ -22,21 +23,6 @@ const HOUR = 60 * 60;
 export function revalidateContent(...tags: ContentTag[]) {
   // expire: 0 so the admin sees their edit on the next load, not a stale copy.
   for (const tag of tags) revalidateTag(tag, { expire: 0 });
-}
-
-// The cache stores JSON, which turns Date fields into strings. Turn them back
-// so callers get the same types the database query returns.
-function reviveDates<T>(value: T): T {
-  if (Array.isArray(value)) return value.map(reviveDates) as T;
-  if (value && typeof value === "object") {
-    return Object.fromEntries(
-      Object.entries(value).map(([key, v]) => [
-        key,
-        typeof v === "string" && key.endsWith("At") ? new Date(v) : reviveDates(v),
-      ]),
-    ) as T;
-  }
-  return value;
 }
 
 function cached<Args extends unknown[], R>(fn: (...args: Args) => Promise<R>, key: string, tags: ContentTag[]) {

@@ -41,7 +41,7 @@ export default async function TestimonialsPage() {
         Here&apos;s what clients and collaborators have to say about working with me.
       </p>
 
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,22rem),1fr))] gap-6">
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(max(min(100%,22rem),calc((100%_-_48px)/3)),1fr))] gap-6">
         {testimonials.map((t) => (
           <div
             key={t.id}

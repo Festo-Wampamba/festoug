@@ -49,40 +49,142 @@ function UserAvatar({ user }: { user: AvatarUser }) {
   ) : <span className="flex size-7 items-center justify-center rounded-full bg-secondary text-xs font-semibold text-secondary-foreground">{user.name?.charAt(0) || "U"}</span>;
 }
 
+// Shared layoutIds let the hover and selection pills glide between tabs, including More.
+function NavPills({ isHovered, isActive }: { isHovered: boolean; isActive: boolean }) {
+  return (
+    <>
+      <AnimatePresence>
+        {isHovered && !isActive && (
+          <m.span
+            layoutId="nav-hover"
+            aria-hidden
+            className="liquid-hover absolute inset-0 rounded-full"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.15 } }}
+            transition={HOVER_SPRING}
+          />
+        )}
+      </AnimatePresence>
+      {isActive && (
+        <m.span layoutId="nav-active" aria-hidden className="liquid-pill absolute inset-0 rounded-full" transition={SELECT_SPRING} />
+      )}
+    </>
+  );
+}
+
+type MoreMenuProps = {
+  pathname: string;
+  isHovered: boolean;
+  onHover: (key: string | null) => void;
+  isActive: (href: string) => boolean;
+};
+
+// Owns its open state: outside clicks, Escape and route changes close it.
+function MoreMenu({ pathname, isHovered, onHover, isActive }: MoreMenuProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [previousPath, setPreviousPath] = useState(pathname);
+  const itemRef = useRef<HTMLLIElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const isMoreActive = moreLinks.some(({ href }) => isActive(href));
+
+  if (pathname !== previousPath) {
+    setPreviousPath(pathname);
+    setIsOpen(false);
+  }
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!itemRef.current?.contains(event.target as Node)) setIsOpen(false);
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setIsOpen(false);
+      buttonRef.current?.focus();
+    };
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen]);
+
+  return (
+    <li ref={itemRef} className="relative">
+      <NavPills isHovered={isHovered} isActive={isMoreActive} />
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-expanded={isOpen}
+        aria-controls="more-navigation"
+        onClick={() => setIsOpen(open => !open)}
+        onMouseEnter={() => onHover("more")}
+        onFocus={() => onHover("more")}
+        onBlur={() => onHover(null)}
+        className={`relative inline-flex min-h-11 items-center gap-1 rounded-full pl-4 pr-3 text-sm font-medium transition-colors duration-200 ${
+          isMoreActive ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+        }`}
+      >
+        More
+        <ChevronDownIcon aria-hidden className={`size-4 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
+      </button>
+      <AnimatePresence>
+        {isOpen && (
+          <m.ul id="more-navigation" {...MATERIALIZE} style={{ transformOrigin: "top right" }} className="liquid-menu absolute right-0 top-full mt-2 w-48 rounded-2xl p-2 text-popover-foreground">
+            {moreLinks.map(({ label, href, Icon }) => (
+              <li key={href}>
+                <Link href={href} aria-current={isActive(href) ? "page" : undefined} className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm hover:bg-secondary ${isActive(href) ? "font-semibold text-primary" : ""}`}>
+                  <Icon aria-hidden />{label}
+                </Link>
+              </li>
+            ))}
+          </m.ul>
+        )}
+      </AnimatePresence>
+    </li>
+  );
+}
+
+type MobileLinkProps = (typeof links)[number] & { isActive: boolean; onNavigate: () => void };
+
+function MobileLink({ label, href, Icon, isActive, onNavigate }: MobileLinkProps) {
+  return (
+    <li>
+      <Link href={href} onClick={onNavigate} aria-current={isActive ? "page" : undefined} className={`liquid-press flex min-h-12 items-center gap-3 rounded-full px-4 text-sm font-medium ${isActive ? "liquid-pill text-primary-foreground" : "text-muted-foreground hover:bg-secondary hover:text-foreground"}`}><Icon className="size-[18px]" aria-hidden />{label}</Link>
+    </li>
+  );
+}
+
 export function Navbar() {
   const pathname = usePathname();
   const { data: session, isPending } = useSession();
   const [menuOpen, setMenuOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
-  const [moreOpen, setMoreOpen] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
   const [previousPath, setPreviousPath] = useState(pathname);
   const headerRef = useRef<HTMLElement>(null);
   const accountRef = useRef<HTMLDivElement>(null);
   const accountButtonRef = useRef<HTMLButtonElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const moreRef = useRef<HTMLLIElement>(null);
-  const moreButtonRef = useRef<HTMLButtonElement>(null);
 
   if (pathname !== previousPath) {
     setPreviousPath(pathname);
     setMenuOpen(false);
     setAccountOpen(false);
-    setMoreOpen(false);
   }
 
   useEffect(() => {
-    if (!accountOpen && !menuOpen && !moreOpen) return;
+    if (!accountOpen && !menuOpen) return;
     const onPointerDown = (event: PointerEvent) => {
       const target = event.target as Node;
       if (!headerRef.current?.contains(target)) setMenuOpen(false);
       if (!accountRef.current?.contains(target)) setAccountOpen(false);
-      if (!moreRef.current?.contains(target)) setMoreOpen(false);
     };
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
-      if (moreOpen) { setMoreOpen(false); moreButtonRef.current?.focus(); }
-      else if (accountOpen) { setAccountOpen(false); accountButtonRef.current?.focus(); }
+      if (accountOpen) { setAccountOpen(false); accountButtonRef.current?.focus(); }
       else { setMenuOpen(false); menuButtonRef.current?.focus(); }
     };
     document.addEventListener("pointerdown", onPointerDown);
@@ -91,10 +193,10 @@ export function Navbar() {
       document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [accountOpen, menuOpen, moreOpen]);
+  }, [accountOpen, menuOpen]);
 
   const isActive = (href: string) => pathname === href || (href !== "/" && pathname.startsWith(href));
-  const moreActive = moreLinks.some(({ href }) => isActive(href));
+  const closeMenu = () => setMenuOpen(false);
 
   return (
     <LazyMotion features={domMax} strict>
@@ -111,22 +213,7 @@ export function Navbar() {
                   const active = isActive(href);
                   return (
                     <li key={href} className="relative">
-                      <AnimatePresence>
-                        {hovered === href && !active && (
-                          <m.span
-                            layoutId="nav-hover"
-                            aria-hidden
-                            className="liquid-hover absolute inset-0 rounded-full"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0, transition: { duration: 0.15 } }}
-                            transition={HOVER_SPRING}
-                          />
-                        )}
-                      </AnimatePresence>
-                      {active && (
-                        <m.span layoutId="nav-active" aria-hidden className="liquid-pill absolute inset-0 rounded-full" transition={SELECT_SPRING} />
-                      )}
+                      <NavPills isHovered={hovered === href} isActive={active} />
                       <Link
                         href={href}
                         aria-current={active ? "page" : undefined}
@@ -142,53 +229,7 @@ export function Navbar() {
                     </li>
                   );
                 })}
-                <li ref={moreRef} className="relative">
-                  <AnimatePresence>
-                    {hovered === "more" && !moreActive && (
-                      <m.span
-                        layoutId="nav-hover"
-                        aria-hidden
-                        className="liquid-hover absolute inset-0 rounded-full"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0, transition: { duration: 0.15 } }}
-                        transition={HOVER_SPRING}
-                      />
-                    )}
-                  </AnimatePresence>
-                  {moreActive && (
-                    <m.span layoutId="nav-active" aria-hidden className="liquid-pill absolute inset-0 rounded-full" transition={SELECT_SPRING} />
-                  )}
-                  <button
-                    ref={moreButtonRef}
-                    type="button"
-                    aria-expanded={moreOpen}
-                    aria-controls="more-navigation"
-                    onClick={() => { setAccountOpen(false); setMoreOpen(open => !open); }}
-                    onMouseEnter={() => setHovered("more")}
-                    onFocus={() => setHovered("more")}
-                    onBlur={() => setHovered(null)}
-                    className={`relative inline-flex min-h-11 items-center gap-1 rounded-full pl-4 pr-3 text-sm font-medium transition-colors duration-200 ${
-                      moreActive ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground"
-                    }`}
-                  >
-                    More
-                    <ChevronDownIcon aria-hidden className={`size-4 transition-transform duration-200 ${moreOpen ? "rotate-180" : ""}`} />
-                  </button>
-                  <AnimatePresence>
-                    {moreOpen && (
-                      <m.ul id="more-navigation" {...MATERIALIZE} style={{ transformOrigin: "top right" }} className="liquid-menu absolute right-0 top-full mt-2 w-48 rounded-2xl p-2 text-popover-foreground">
-                        {moreLinks.map(({ label, href, Icon }) => (
-                          <li key={href}>
-                            <Link href={href} aria-current={isActive(href) ? "page" : undefined} className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm hover:bg-secondary ${isActive(href) ? "font-semibold text-primary" : ""}`}>
-                              <Icon aria-hidden />{label}
-                            </Link>
-                          </li>
-                        ))}
-                      </m.ul>
-                    )}
-                  </AnimatePresence>
-                </li>
+                <MoreMenu pathname={pathname} isHovered={hovered === "more"} onHover={setHovered} isActive={isActive} />
               </ul>
             </nav>
 
@@ -219,24 +260,10 @@ export function Navbar() {
             {menuOpen && (
               <m.nav id="mobile-navigation" aria-label="Mobile navigation" {...MATERIALIZE} style={{ transformOrigin: "top right" }} className="pb-5 pt-1 lg:hidden">
                 <ul className="grid grid-cols-1 gap-2 min-[375px]:grid-cols-2 sm:grid-cols-3">
-                  {links.map(({ label, href, Icon }) => {
-                    const active = isActive(href);
-                    return (
-                      <li key={href}>
-                        <Link href={href} onClick={() => setMenuOpen(false)} aria-current={active ? "page" : undefined} className={`liquid-press flex min-h-12 items-center gap-3 rounded-full px-4 text-sm font-medium ${active ? "liquid-pill text-primary-foreground" : "text-muted-foreground hover:bg-secondary hover:text-foreground"}`}><Icon className="size-[18px]" aria-hidden />{label}</Link>
-                      </li>
-                    );
-                  })}
+                  {links.map(link => <MobileLink key={link.href} {...link} isActive={isActive(link.href)} onNavigate={closeMenu} />)}
                   <li aria-hidden className="col-span-full mt-2 border-t border-border px-4 pt-3 text-xs font-medium uppercase tracking-[.08em] text-muted-foreground">More</li>
-                  {moreLinks.map(({ label, href, Icon }) => {
-                    const active = isActive(href);
-                    return (
-                      <li key={href}>
-                        <Link href={href} onClick={() => setMenuOpen(false)} aria-current={active ? "page" : undefined} className={`liquid-press flex min-h-12 items-center gap-3 rounded-full px-4 text-sm font-medium ${active ? "liquid-pill text-primary-foreground" : "text-muted-foreground hover:bg-secondary hover:text-foreground"}`}><Icon className="size-[18px]" aria-hidden />{label}</Link>
-                      </li>
-                    );
-                  })}
-                  {!session?.user && !isPending && <><li><Link href="/auth/signup" onClick={() => setMenuOpen(false)} className="liquid-press flex min-h-12 items-center rounded-full px-4 text-sm font-medium text-primary hover:bg-secondary">Create account</Link></li></>}
+                  {moreLinks.map(link => <MobileLink key={link.href} {...link} isActive={isActive(link.href)} onNavigate={closeMenu} />)}
+                  {!session?.user && !isPending && <li><Link href="/auth/signup" onClick={closeMenu} className="liquid-press flex min-h-12 items-center rounded-full px-4 text-sm font-medium text-primary hover:bg-secondary">Create account</Link></li>}
                 </ul>
               </m.nav>
             )}
