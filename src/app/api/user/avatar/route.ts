@@ -5,6 +5,7 @@ import { users } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import { cloudinary, detectImageMime } from "@/lib/cloudinary";
 import { avatarUploadSchema } from "@/lib/validations";
+import { revalidateContent } from "@/lib/content";
 
 export async function POST(req: Request) {
   try {
@@ -58,6 +59,8 @@ export async function POST(req: Request) {
         .set({ image: result.secure_url })
         .where(eq(users.id, session.user.id))
     );
+    // Cached reviews carry the reviewer's photo.
+    revalidateContent("reviews");
 
     return NextResponse.json({ imageUrl: result.secure_url }, { status: 200 });
   } catch (error) {

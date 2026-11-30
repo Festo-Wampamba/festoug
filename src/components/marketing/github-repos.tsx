@@ -24,12 +24,8 @@ function formatPushedAt(iso: string) {
 export function GithubRepos({ repos }: { repos: GitHubRepo[] }) {
   return (
     <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-5">
-      {repos.map((repo, index) => (
-        <li
-          key={repo.id}
-          style={{ animationDelay: `${Math.min(index * 60, 360)}ms` }}
-          className="animate-in fade-in slide-in-from-bottom-2 fill-mode-both duration-500"
-        >
+      {repos.map((repo) => (
+        <li key={repo.id}>
           <a
             href={repo.html_url}
             target="_blank"

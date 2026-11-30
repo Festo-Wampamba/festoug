@@ -3,6 +3,7 @@ import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { users } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
+import { revalidateContent } from "@/lib/content";
 
 export async function DELETE() {
   try {
@@ -17,6 +18,8 @@ export async function DELETE() {
     }
 
     await db.delete(users).where(eq(users.id, session.user.id));
+    // Their reviews cascade-delete; drop them from the public cache too.
+    revalidateContent("reviews");
 
     return NextResponse.json({ success: true });
   } catch (error) {

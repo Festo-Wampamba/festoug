@@ -5,6 +5,7 @@ import { withRetry } from "@/lib/db";
 import { users } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
+import { revalidateContent } from "@/lib/content";
 import { updateProfileSchema } from "@/lib/validations";
 
 export type ProfileActionState = {
@@ -37,5 +38,7 @@ export async function updateProfile(
 
   revalidatePath("/dashboard/settings");
   revalidatePath("/dashboard");
+  // Cached reviews carry the reviewer's name.
+  revalidateContent("reviews");
   return { success: true };
 }

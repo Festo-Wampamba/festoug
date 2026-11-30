@@ -1,6 +1,4 @@
-import { withRetry } from "@/lib/db";
-import { testimonials as testimonialsTable } from "@/lib/db/schema";
-import { eq, asc } from "drizzle-orm";
+import { getActiveTestimonials } from "@/lib/content";
 import Image from "next/image";
 
 export const dynamic = "force-dynamic";
@@ -28,12 +26,7 @@ function StarRating({ rating }: { rating: number }) {
 }
 
 export default async function TestimonialsPage() {
-  const testimonials = await withRetry((db) =>
-    db.query.testimonials.findMany({
-      where: eq(testimonialsTable.isActive, true),
-      orderBy: [asc(testimonialsTable.sortOrder)],
-    })
-  );
+  const testimonials = await getActiveTestimonials();
 
   return (
     <div>
@@ -44,11 +37,11 @@ export default async function TestimonialsPage() {
         <div className="absolute bottom-0 left-0 w-10 h-1 bg-gold rounded-full" />
       </header>
 
-      <p className="text-light-gray text-base font-light leading-relaxed mb-8">
+      <p className="max-w-[72ch] text-light-gray text-base font-light leading-relaxed mb-8">
         Here&apos;s what clients and collaborators have to say about working with me.
       </p>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(max(min(100%,22rem),calc((100%_-_48px)/3)),1fr))] gap-6">
         {testimonials.map((t) => (
           <div
             key={t.id}
