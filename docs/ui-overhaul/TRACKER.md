@@ -92,6 +92,14 @@ blog and a SaaS (accounts, dashboard, licenses, maintenance trials). Decision:
    time: if login breaks after the move, it's the move, not a new auth system.
 4. **Decide on Zitadel only after the VPS is stable** (see the trade-off below).
 
+**Update 25 Nov:** decided. Zitadel (`zit.luporatech.com`) becomes Lupora's
+shared login and **festoug.com's only login**, switched on with the move to
+the VPS. festoug.com's side is hand-written (`openid-client` + our own
+session); Better Auth is removed. Users create new accounts there. Each app gets its own Postgres
+(`festoug-db`, `zitadel-db`). The step-by-step plan, built on the server
+runbooks, is in [docs/vps-migration/PLAN.md](../vps-migration/PLAN.md) and
+replaces the roadmap above and the two sections below.
+
 ### What the VPS move involves
 
 Vercel lock-in is small. The database layer already switches to postgres.js
@@ -214,4 +222,35 @@ Verified at 375 / 1440 / 1920, light and dark: no sideways scroll, 44px
 targets in the contact bar, 3/2/1 grid columns as intended.
 Corrected: blog posts are dated Apr 2026, not Apr 2025.
 Next: phase 3 content; then the VPS move.
-Next: phase 2 (caching) and the case-study content for phase 3.
+
+### 2026-11-25 · `docs/vps-zitadel-plan` · VPS + Zitadel plan
+Read the five server runbooks and the ZITADEL v4 docs; wrote PLAN.md.
+Decisions (Festo): Zitadel only, at `zit.luporatech.com`, switched on with
+the move; one Postgres per app; users create new accounts; festoug.com
+nameservers move from Porkbun to Cloudflare (registrar stays). Server
+memory checked: 6.0 GB available, new services add ~0.7–1.2 GB.
+Open: connector choice (Better Auth reduced to the Zitadel client, or
+hand-written), Resend domain allowance, staging hostname.
+
+### 2026-11-26 · `docs/vps-zitadel-plan` · plan, round 2
+Decisions (Festo): hand-written Zitadel login (no Better Auth), learn
+Zitadel on a local instance first, `staging.festoug.com`, Umami for visitor
+tracking, maximum uptime. Checked live: `festoug.com` 308s to
+`www.festoug.com`, so www stays the main address (Cloudflare Redirect Rule
+after the move). PLAN.md now has the login design, a 12-item Zitadel
+learning checklist, an availability section (one server can't be truly HA;
+start-first deploys, builds in GitHub Actions, 1 web replica because of the
+per-container data cache) and an updated memory budget.
+
+### 2026-12-01 · PRs #48–#51 merged · review and fixes
+Two-axis review (standards + spec) of phases 1, 2 and 4. Fixed before
+merging: reviewer name/photo changes and user deletions now clear the
+`reviews` cache (deleted users' reviews stayed public for up to an hour);
+dashboard pages get an H1 again; card grids cap at 3 columns (1920 showed
+4); card-level fade-ins removed (Work grid looked blank); navbar More menu
+split into its own component; `reviveDates` moved out with 4 tests
+(`pnpm test`). Verified: tests, typecheck, lint, CI (incl. CodeQL); in the
+browser, More menu Escape/outside-click/focus, 3/1 grid columns at
+1920/375, no sideways scroll. Merged #48 → main, #51 → #50 → #49, #49 → main.
+Not verified: an admin save clearing the cache with a real admin login.
+Next: VPS plan step 1 (DNS to Cloudflare) and step 2 (Zitadel on the laptop).
