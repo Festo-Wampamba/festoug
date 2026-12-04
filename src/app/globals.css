@@ -397,6 +397,11 @@
   .assistant-wheel::before, .assistant-wheel::after { display: none; }
 }
 .assistant-launcher:focus-visible { outline: 3px solid var(--ring); outline-offset: 5px; }
+.assistant-avatar { position: relative; display: block; border-radius: 50%; box-shadow: 0 0 0 2px var(--primary); }
+.assistant-avatar[data-talking="true"]::after { content: ""; pointer-events: none; position: absolute; inset: -2px; border: 2px solid var(--primary); border-radius: 50%; animation: avatar-talk 1.1s ease-out infinite; }
+@keyframes avatar-talk { from { transform: scale(1); opacity: .9; } to { transform: scale(1.35); opacity: 0; } }
+/* Reduced motion keeps the ring as a static "replying" cue instead of pulsing. */
+@media (prefers-reduced-motion: reduce) { .assistant-avatar[data-talking="true"]::after { animation: none; inset: -5px; opacity: .6; } }
 .assistant-panel {
   --text-xs: .875rem;
   --text-xs--line-height: 1.5;

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import Image from "next/image";
 import { useChat } from "@ai-sdk/react";
 import { useSession } from "@/lib/auth-client";
 import { usePathname } from "next/navigation";
@@ -86,6 +87,14 @@ const fallbackActions: QuickAction[] = [
   { label: "Contact Festo", message: "How can I contact Festo?", nextTopic: "contact" },
 ];
 import ReactMarkdown from "react-markdown";
+
+function FestoAvatar({ isTalking = false }: { isTalking?: boolean }) {
+  return (
+    <span className="assistant-avatar shrink-0 size-7 sm:size-8" data-talking={isTalking}>
+      <Image src="/images/festo03.png" alt="Festo AI" width={64} height={64} sizes="32px" className="size-full rounded-full object-cover" />
+    </span>
+  );
+}
 
 export function AiAssistant() {
   const [isOpen, setIsOpen] = useState(false);
@@ -289,9 +298,11 @@ export function AiAssistant() {
               return (
               <div key={m.id} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                 <div className={`flex gap-2 sm:gap-2.5 max-w-[90%] sm:max-w-[85%] ${m.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
-                  <div className={`shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center ${m.role === 'user' ? 'bg-secondary text-secondary-foreground' : 'bg-primary text-primary-foreground'}`}>
-                    {m.role === 'user' ? <PersonIcon className="w-3 h-3 sm:w-4 sm:h-4" /> : <LaptopIcon className="w-3 h-3 sm:w-4 sm:h-4" />}
-                  </div>
+                  {m.role === 'user' ? (
+                    <div className="shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center bg-secondary text-secondary-foreground">
+                      <PersonIcon className="w-3 h-3 sm:w-4 sm:h-4" />
+                    </div>
+                  ) : <FestoAvatar />}
                   <div className={`px-3 py-2 sm:px-4 sm:py-2.5 rounded-2xl text-base ${
                     m.role === 'user'
                       ? 'bg-primary text-primary-foreground rounded-tr-sm'
@@ -313,9 +324,7 @@ export function AiAssistant() {
             {isLoadingLocally && (
               <div className="flex justify-start">
                 <div className="flex gap-2 sm:gap-2.5 max-w-[85%]">
-                  <div className="shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center">
-                    <LaptopIcon className="w-3 h-3 sm:w-4 sm:h-4" />
-                  </div>
+                  <FestoAvatar isTalking />
                   <div className="px-3 py-2.5 sm:px-4 sm:py-3 rounded-2xl bg-muted border border-border rounded-tl-sm flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground motion-safe:animate-bounce bounce-d0" />
                     <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground motion-safe:animate-bounce bounce-d150" />
