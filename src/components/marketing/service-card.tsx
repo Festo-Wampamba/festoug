@@ -36,7 +36,7 @@ export function ServiceCard({ title, icon, description, index = 0 }: ServiceCard
 
   return (
     <div
-      className={`service-card service-card-delay-${index}
+      className={`service-card spotlight-card service-card-delay-${index}
         group relative grid grid-cols-[2.75rem_minmax(0,1fr)] items-center gap-x-4 gap-y-3 rounded-2xl border border-border bg-card p-5
         transition-[transform,box-shadow,border-color] duration-300 ease-out
         hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-sm motion-reduce:hover:translate-y-0`}
