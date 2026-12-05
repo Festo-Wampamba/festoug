@@ -54,21 +54,36 @@ function ProfileCard() {
 
 function ContactBar() {
   return (
-    <aside aria-label="Contact Festo" data-variant="compact" className="profile-card glass flex min-w-0 items-center gap-3 rounded-2xl border px-4 py-3 sm:gap-4 sm:px-5">
-      <Image src="/images/festo03.png" alt="" width={80} height={80} sizes="40px" className="size-10 shrink-0 rounded-full object-cover" />
-      <p className="min-w-0 flex-1 text-sm leading-snug text-muted-foreground">Have a project in mind? <span className="text-foreground">Get in touch.</span></p>
-      <ul className="flex shrink-0 items-center gap-2">
-        <BarLink href={EMAIL_HREF} label="Email" icon={<EnvelopeClosedIcon />} />
-        <BarLink href={WHATSAPP_HREF} label="WhatsApp" icon={<ChatBubbleIcon />} target="_blank" rel="noopener noreferrer" />
-        <BarLink href={RESUME_HREF} label="Resume" icon={<FileTextIcon />} download />
-      </ul>
+    <aside aria-label="Contact Festo" data-variant="compact" className="profile-card contact-bar-card glass min-w-0 rounded-2xl border p-4 sm:px-5 sm:py-3.5">
+      <div className="contact-bar-inner flex flex-col gap-3.5">
+        <div className="flex min-w-0 items-center gap-3">
+          <Image src="/images/festo03.png" alt="" width={80} height={80} sizes="40px" className="size-10 shrink-0 rounded-full object-cover" />
+          <p className="min-w-0 flex-1 text-pretty text-sm leading-relaxed text-muted-foreground">
+            Have a project in mind? <span className="whitespace-nowrap font-medium text-foreground">Get in touch.</span>
+          </p>
+        </div>
+        <ul className="contact-bar-actions">
+          <BarLink href={EMAIL_HREF} label="Email" icon={<EnvelopeClosedIcon />} />
+          <BarLink href={WHATSAPP_HREF} label="WhatsApp" icon={<ChatBubbleIcon />} target="_blank" rel="noopener noreferrer" />
+          <BarLink href={RESUME_HREF} label="Resume" icon={<FileTextIcon />} download />
+        </ul>
+      </div>
     </aside>
   );
 }
 
 function BarLink({ icon, label, ...link }: { icon: ReactNode; label: string; href: string; download?: boolean; target?: string; rel?: string }) {
-  // Icon-only on phones; the label stays in the accessible name at every size.
-  return <li><a {...link} className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-border bg-secondary px-3 text-sm font-medium text-secondary-foreground transition-colors hover:bg-secondary/70 [&_svg]:size-[18px]"><span aria-hidden>{icon}</span><span className="sr-only md:not-sr-only">{label}</span></a></li>;
+  return (
+    <li>
+      <a
+        {...link}
+        className="contact-bar-link border border-border bg-secondary font-medium text-secondary-foreground hover:bg-secondary/70 [&_svg]:size-[17px]"
+      >
+        <span aria-hidden>{icon}</span>
+        <span>{label}</span>
+      </a>
+    </li>
+  );
 }
 
 function ContactItem({ icon, title, value, ...link }: { icon: ReactNode; title: string; value: ReactNode; href: string; download?: boolean; target?: string; rel?: string }) {

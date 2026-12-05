@@ -20,13 +20,14 @@ type Stop = { toolId: ToolId; at: number };
 type Connector = { d: string; ports: Point[]; stops: Stop[]; length: number };
 type EntranceState = "pending" | "entering" | "done";
 
-const ENTRANCE_MS = 1100;
-// Must match the CSS: the reveal draws in .45s, after a .55s wait on the first entrance.
-const REVEAL_MS = 450;
+const ENTRANCE_MS = 1700;
+// Must match the CSS: the reveal draws in 1.1s, after a .55s wait on the first entrance.
+// Paced to be watched: the board is a showcase, opened a few times per visit.
+const REVEAL_MS = 1100;
 const FIRST_REVEAL_DELAY_MS = 550;
-const PULSE_PX_PER_MS = 0.55;
+const PULSE_PX_PER_MS = 0.25;
 const EASE_OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
-const SELECT_SPRING: Transition = { type: "spring", bounce: 0.18, duration: 0.45 };
+const SELECT_SPRING: Transition = { type: "spring", bounce: 0.18, duration: 0.7 };
 const NO_CONNECTOR: Connector = { d: "", ports: [], stops: [], length: 0 };
 const fmt = (p: Point) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
@@ -63,7 +64,7 @@ function toConnector(boxes: Box[]): Connector {
 // One pass of light along the cable; each tool does a single "rep" as the light reaches it.
 function playPulse(board: HTMLElement, connector: Connector, delay: number): Animation[] {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !connector.stops.length) return [];
-  const duration = clamp(connector.length / PULSE_PX_PER_MS, 700, 1800);
+  const duration = clamp(connector.length / PULSE_PX_PER_MS, 1400, 3200);
   const animations: Animation[] = [];
   const packet = board.querySelector<HTMLElement>(".blueprint-packet");
   if (packet && connector.d) {
@@ -85,10 +86,10 @@ function playPulse(board: HTMLElement, connector: Connector, delay: number): Ani
     if (!chip) continue;
     const timing = { delay: delay + at * duration, easing: EASE_OUT };
     animations.push(
-      chip.animate([{ transform: "scale(1)" }, { transform: "scale(1.06)", offset: 0.35 }, { transform: "scale(1)" }], { ...timing, duration: 420 }),
+      chip.animate([{ transform: "scale(1)" }, { transform: "scale(1.06)", offset: 0.35 }, { transform: "scale(1)" }], { ...timing, duration: 650 }),
       chip.animate(
         [{ opacity: 0, transform: "scale(.96)" }, { opacity: 1, offset: 0.3 }, { opacity: 0, transform: "scale(1.12)" }],
-        { ...timing, duration: 560, pseudoElement: "::after" },
+        { ...timing, duration: 850, pseudoElement: "::after" },
       ),
       chip.animate(
         [
@@ -97,12 +98,12 @@ function playPulse(board: HTMLElement, connector: Connector, delay: number): Ani
           { opacity: 1, transform: "translateY(-4px) rotate(-14deg)", offset: 0.6 },
           { opacity: 0, transform: "translateY(-8px) rotate(0deg)" },
         ],
-        { ...timing, duration: 800, pseudoElement: "::before" },
+        { ...timing, duration: 1200, pseudoElement: "::before" },
       ),
     );
     const dot = chip.querySelector<HTMLElement>(".blueprint-node-dot");
     if (dot) {
-      animations.push(dot.animate([{ transform: "scale(1)" }, { transform: "scale(2.2)", offset: 0.3 }, { transform: "scale(1)" }], { ...timing, duration: 420 }));
+      animations.push(dot.animate([{ transform: "scale(1)" }, { transform: "scale(2.2)", offset: 0.3 }, { transform: "scale(1)" }], { ...timing, duration: 650 }));
     }
   }
   return animations;
