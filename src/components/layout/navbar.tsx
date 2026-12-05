@@ -162,6 +162,7 @@ export function Navbar() {
   const { data: session, isPending } = useSession();
   const [menuOpen, setMenuOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
   const [previousPath, setPreviousPath] = useState(pathname);
   const headerRef = useRef<HTMLElement>(null);
@@ -195,13 +196,20 @@ export function Navbar() {
     };
   }, [accountOpen, menuOpen]);
 
+  // Past the first few pixels the bar condenses: frosted layer firms up, contents shrink slightly.
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 8);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   const isActive = (href: string) => pathname === href || (href !== "/" && pathname.startsWith(href));
   const closeMenu = () => setMenuOpen(false);
 
   return (
     <LazyMotion features={domMax} strict>
       <MotionConfig reducedMotion="user">
-        <header ref={headerRef} className="glass-chrome sticky top-0 z-40">
+        <header ref={headerRef} className="glass-chrome sticky top-0 z-40" data-scrolled={isScrolled || undefined}>
           <div className="site-header-inner flex min-h-[76px] flex-wrap items-center justify-between gap-4 py-3">
             <Link href="/" aria-label="Festo Wampamba home" className="max-w-full shrink-0 text-lg font-semibold tracking-tight text-foreground">
               Festo Wampamba<span className="mt-0.5 block text-xs font-normal tracking-normal text-muted-foreground">Software engineer</span>

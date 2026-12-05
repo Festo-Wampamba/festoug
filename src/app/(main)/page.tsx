@@ -4,6 +4,7 @@ import { TestimonialCarousel } from "@/components/marketing/testimonial-carousel
 import { PortfolioGrid } from "@/components/marketing/portfolio-grid";
 import { ClientLogos } from "@/components/marketing/client-logos";
 import { EngineeringIllustration } from "@/components/marketing/engineering-illustration";
+import { Magnetic } from "@/components/ui/magnetic";
 import Link from "next/link";
 import { getActiveServices, getActiveTestimonials, getFeaturedProjects } from "@/lib/content";
 
@@ -26,8 +27,8 @@ export default async function AboutPage() {
         <h1 id="portfolio-intro" className="portfolio-headline max-w-[20ch] text-[2rem] font-semibold leading-[1.12] tracking-[-.045em] text-foreground sm:text-4xl 2xl:text-5xl">Software built around your business.</h1>
         <p className="mt-6 max-w-[56ch] text-base leading-relaxed text-muted-foreground">I’m Festo. I build web applications, backend systems, and the infrastructure that keeps them running. Clear thinking, practical solutions, and care in the details.</p>
         <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-5">
-          <Link href="/get-started" className="inline-flex min-h-12 items-center justify-center gap-5 rounded-xl bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-colors duration-200 hover:bg-primary/90 active:scale-[.98] motion-reduce:active:scale-100">Discuss a project<ArrowTopRightIcon className="size-[18px]" aria-hidden /></Link>
-          <Link href="/portfolio" className="inline-flex min-h-12 items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-primary underline-offset-4 hover:underline">Explore my work<ArrowRightIcon className="size-[18px]" aria-hidden /></Link>
+          <Magnetic><Link href="/get-started" className="inline-flex min-h-12 items-center justify-center gap-5 rounded-xl bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-colors duration-200 hover:bg-primary/90 active:scale-[.98] motion-reduce:active:scale-100">Discuss a project<ArrowTopRightIcon className="size-[18px]" aria-hidden /></Link></Magnetic>
+          <Magnetic><Link href="/portfolio" className="inline-flex min-h-12 items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-primary underline-offset-4 hover:underline">Explore my work<ArrowRightIcon className="size-[18px]" aria-hidden /></Link></Magnetic>
         </div>
         <ul aria-label="Areas of expertise" className="mt-8 flex flex-wrap gap-2">{["Web applications", "Backend systems", "Infrastructure"].map(item => <li key={item} className="rounded-md bg-secondary px-3 py-2 text-xs font-medium text-secondary-foreground">{item}</li>)}</ul>
         </div>
@@ -43,7 +44,7 @@ export default async function AboutPage() {
 
       <section aria-labelledby="clients-heading"><h2 id="clients-heading" className="section-heading mb-6">Clients & collaborators</h2><ClientLogos /></section>
 
-      <section className="rounded-xl bg-secondary p-6 text-secondary-foreground sm:p-8"><h2 className="text-xl font-semibold tracking-tight">Have a project in mind?</h2><p className="mt-2 max-w-[50ch] text-sm leading-relaxed">Tell me what you need to build, improve, or get working.</p><Link href="/contact" className="mt-4 inline-flex min-h-11 items-center gap-3 text-sm font-semibold underline underline-offset-4">Let’s talk<ArrowTopRightIcon aria-hidden /></Link></section>
+      <section className="rounded-xl bg-secondary p-6 text-secondary-foreground sm:p-8"><h2 className="text-xl font-semibold tracking-tight">Have a project in mind?</h2><p className="mt-2 max-w-[50ch] text-sm leading-relaxed">Tell me what you need to build, improve, or get working.</p><span className="mt-4 inline-flex"><Magnetic><Link href="/contact" className="inline-flex min-h-11 items-center gap-3 text-sm font-semibold underline underline-offset-4">Let’s talk<ArrowTopRightIcon aria-hidden /></Link></Magnetic></span></section>
     </div>
   );
 }

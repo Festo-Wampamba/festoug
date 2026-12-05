@@ -1,5 +1,5 @@
 import { TimelineItem } from "@/components/marketing/timeline-item";
-import { SkillTags } from "@/components/marketing/skill-tags";
+import { SkillsBlueprint } from "@/components/marketing/skills-blueprint";
 import { AnimatedBookIcon } from "@/components/marketing/animated-book-icon";
 import { AnimatedBriefcaseIcon } from "@/components/marketing/animated-briefcase-icon";
 
@@ -86,26 +86,10 @@ export default function ResumePage() {
           <h2 className="text-white-2 text-xl font-bold uppercase tracking-wide font-head leading-none">My Skills</h2>
           <div className="mt-1.5 h-1 w-10 rounded-full bg-primary" />
         </div>
-        <SkillTags
-          groups={[
-            {
-              label: "Languages & Frameworks",
-              skills: ["Python", "JavaScript", "TypeScript", "React", "Next.js", "Node.js", "Tailwind CSS"],
-            },
-            {
-              label: "Backend & Data",
-              skills: ["PostgreSQL", "Drizzle ORM", "REST APIs", "Authentication & Payments"],
-            },
-            {
-              label: "Infrastructure & Networking",
-              skills: ["Linux Server Administration", "Docker", "Nginx", "Network Engineering", "IT Infrastructure", "Vercel", "CI/CD"],
-            },
-            {
-              label: "Professional",
-              skills: ["Problem Solving", "Team Collaboration", "Communication", "Project Management"],
-            },
-          ]}
-        />
+        <p className="mb-6 max-w-[60ch] text-sm leading-relaxed text-muted-foreground">
+          Grouped by what you’d hire me for. Every tool links to shipped work you can open.
+        </p>
+        <SkillsBlueprint />
       </div>
     </div>
   );

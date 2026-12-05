@@ -30,7 +30,7 @@ export function GithubRepos({ repos }: { repos: GitHubRepo[] }) {
             href={repo.html_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex h-full flex-col rounded-2xl border border-border bg-card p-5 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-sm motion-reduce:hover:translate-y-0"
+            className="spotlight-card group relative flex h-full flex-col rounded-2xl border border-border bg-card p-5 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-sm motion-reduce:hover:translate-y-0"
           >
             <div className="mb-2 flex items-start justify-between gap-2">
               <h3 className="break-all font-head text-base font-bold leading-snug text-card-foreground transition-colors group-hover:text-primary">

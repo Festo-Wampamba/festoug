@@ -9,8 +9,6 @@ import { useWheelDrive } from "./use-wheel-drive";
 import type { UIMessage } from "ai";
 import {
   ChevronDownIcon,
-  Cross2Icon,
-  LaptopIcon,
   PaperPlaneIcon,
   PersonIcon,
   ReloadIcon,
@@ -88,10 +86,10 @@ const fallbackActions: QuickAction[] = [
 ];
 import ReactMarkdown from "react-markdown";
 
-function FestoAvatar({ isTalking = false }: { isTalking?: boolean }) {
+function FestoAvatar({ isTalking = false, className = "size-7 sm:size-8", sizes = "32px" }: { isTalking?: boolean; className?: string; sizes?: string }) {
   return (
-    <span className="assistant-avatar shrink-0 size-7 sm:size-8" data-talking={isTalking}>
-      <Image src="/images/festo03.png" alt="Festo AI" width={64} height={64} sizes="32px" className="size-full rounded-full object-cover" />
+    <span className={`assistant-avatar shrink-0 ${className}`} data-talking={isTalking}>
+      <Image src="/images/festo03.png" alt="Festo AI" width={64} height={64} sizes={sizes} className="size-full rounded-full object-cover" />
     </span>
   );
 }
@@ -235,8 +233,7 @@ export function AiAssistant() {
           aria-controls={isOpen ? "festo-ai-dialog" : undefined}
           title="Festo AI assistant"
         >
-          <span className="assistant-tire" aria-hidden="true"><span className="assistant-rim" /></span>
-          <span className="assistant-hub">{isOpen ? <Cross2Icon className="size-4" aria-hidden /> : <LaptopIcon className="size-4" aria-hidden />}</span>
+          <FestoAvatar isTalking={isLoadingLocally} className="size-full" sizes="56px" />
         </button>
       </aside>
   );
@@ -258,9 +255,7 @@ export function AiAssistant() {
           {/* Header */}
           <div className="p-3 sm:p-4 border-b border-border bg-secondary/50 flex justify-between items-center shrink-0 select-none">
             <div className="flex items-center gap-2">
-              <div className="p-1.5 bg-primary/10 rounded-lg text-primary">
-                <LaptopIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-              </div>
+              <FestoAvatar isTalking={isLoadingLocally} />
               <div>
                 <h3 className="text-foreground font-semibold text-base">Festo AI Assistant</h3>
                 <p className="text-xs text-primary font-medium flex items-center gap-1">
