@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
 import {
   DeleteObjectCommand,
   GetObjectCommand,
@@ -6,6 +7,11 @@ import {
   S3Client,
 } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+
+// Node's default Happy Eyeballs timeout (250ms) causes ETIMEDOUT against distant
+// S3/B2 endpoints (e.g. East Africa -> us-west-004 at ~350-450ms RTT) when IPv6
+// is unreachable. Raising it to 2000ms avoids spurious connection failures.
+setDefaultAutoSelectFamilyAttemptTimeout(2000);
 
 const IMMUTABLE_CACHE_CONTROL = "public, max-age=31536000, immutable";
 const PRIVATE_CACHE_CONTROL = "private, no-store";
