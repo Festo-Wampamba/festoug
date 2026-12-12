@@ -42,17 +42,19 @@ export async function rateLimit(
 }
 
 /**
- * Client IP for rate-limit keys. Trusted only because Vercel overwrites
- * x-real-ip / x-forwarded-for with the real client address. If this app is
- * moved behind another proxy (e.g. nginx), that proxy must overwrite both
- * headers itself, or clients can pick their own key.
+ * Client IP for rate-limit keys. Reads the header named by `CLIENT_IP_HEADER`
+ * (default `x-real-ip`; set `cf-connecting-ip` behind Cloudflare on the VPS).
+ * Safe only when the origin accepts traffic exclusively through the trusted proxy.
  */
 export function getClientIp(source: Request | Headers): string {
   const headers = source instanceof Headers ? source : source.headers;
+  const headerName = process.env.CLIENT_IP_HEADER?.trim().toLowerCase() || "x-real-ip";
+  const primary = headers.get(headerName)?.split(",")[0]?.trim() || "";
   const candidate =
-    headers.get("x-real-ip")?.trim() ||
-    headers.get("x-forwarded-for")?.split(",")[0].trim() ||
-    "";
+    primary ||
+    (headerName === "x-real-ip"
+      ? headers.get("x-forwarded-for")?.split(",")[0]?.trim() || ""
+      : "");
   // Only a real address may become part of a key; anything else shares one bucket.
   return isIP(candidate) ? candidate : "unknown";
 }

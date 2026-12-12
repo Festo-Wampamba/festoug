@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Providers } from "@/components/layout/providers";
 import { AiAssistant } from "@/components/chat/ai-assistant";
-import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"], display: "swap" });
@@ -10,12 +10,13 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 
 export const metadata: Metadata = {
   title: {
-    default: "Festo Wampamba | Software Engineer & Digital Store",
-    template: "%s | Festo Wampamba",
+    default: "FestoUG | Festo Wampamba — Software Engineer & Digital Store",
+    template: "%s | FestoUG",
   },
   description:
-    "Portfolio and digital storefront of Festo Wampamba — Full-Stack Software Engineer specializing in Python, JavaScript, React, Next.js, and data solutions.",
+    "FestoUG is the software engineering studio of Festo Wampamba in Kampala — building web applications, backend systems, and the infrastructure that keeps them running.",
   keywords: [
+    "FestoUG",
     "Festo Wampamba",
     "software engineer",
     "full-stack developer",
@@ -28,22 +29,22 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Festo Wampamba" }],
   creator: "Festo Wampamba",
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://festoug.com"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://www.festoug.com"),
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: "FestoUG",
-    title: "Festo Wampamba | Software Engineer & Digital Store",
+    title: "FestoUG — Software built around your business",
     description:
-      "Portfolio and digital storefront of Festo Wampamba — Full-Stack Software Engineer.",
-    images: [{ url: "/images/festo03.png", width: 1254, height: 1254, alt: "Festo Wampamba" }],
+      "Web applications, backend systems, and IT infrastructure by Festo Wampamba in Kampala, Uganda.",
+    images: [{ url: "/brand/og-image.png", width: 1200, height: 630, alt: "FestoUG — Software built around your business" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Festo Wampamba | Software Engineer & Digital Store",
+    title: "FestoUG — Software built around your business",
     description:
-      "Portfolio and digital storefront of Festo Wampamba — Full-Stack Software Engineer.",
-    images: ["/images/festo03.png"],
+      "Web applications, backend systems, and IT infrastructure by Festo Wampamba in Kampala, Uganda.",
+    images: ["/brand/og-image.png"],
   },
   robots: {
     index: true,
@@ -56,6 +57,9 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const umamiScriptUrl = process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL?.trim();
+  const umamiWebsiteId = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID?.trim();
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -71,7 +75,13 @@ export default function RootLayout({
           {children}
           <AiAssistant />
         </Providers>
-        <Analytics />
+        {umamiScriptUrl && umamiWebsiteId && (
+          <Script
+            src={umamiScriptUrl}
+            data-website-id={umamiWebsiteId}
+            strategy="afterInteractive"
+          />
+        )}
       </body>
     </html>
   );

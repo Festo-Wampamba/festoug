@@ -202,7 +202,7 @@ reads the admin role, all against the local instance.
 
 - Three services:
   - `zitadel` (API and console, port 8080), memory limit 1 GB
-  - `zitadel-login` (Login V2, port 3000, base path `/ui/v2/login`), 512 MB
+  - `zitadel-login` (Login V2, port 3000, base path `/ui/v2/login`, **set `EMAIL_VERIFICATION=true`** so self-registration sends and enforces email verification before completing OIDC login), 512 MB
   - `zitadel-db` (Postgres 17; ZITADEL supports 14–18), 512 MB, internal
     network only, no published port
 - **Routing (hand-written Traefik file).** ZITADEL needs HTTP/2 to the

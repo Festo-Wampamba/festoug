@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useState } from "react";
-import { authClient } from "@/lib/auth-client";
+import { refreshSession } from "@/lib/auth-client";
 import { updateProfile, type ProfileActionState } from "@/actions/user";
 import { UserCircle, Loader2 } from "lucide-react";
 
@@ -14,7 +14,7 @@ export function SettingsNameForm({ initialName }: { initialName: string }) {
 
   useEffect(() => {
     if (state?.success) {
-      authClient.getSession({ query: { disableCookieCache: true } });
+      void refreshSession();
       // Bump key to reset the input after a successful server-action submit
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setSuccessCount((c) => c + 1);

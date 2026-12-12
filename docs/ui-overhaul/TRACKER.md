@@ -254,3 +254,29 @@ browser, More menu Escape/outside-click/focus, 3/1 grid columns at
 1920/375, no sideways scroll. Merged #48 → main, #51 → #50 → #49, #49 → main.
 Not verified: an admin save clearing the cache with a real admin login.
 Next: VPS plan step 1 (DNS to Cloudflare) and step 2 (Zitadel on the laptop).
+
+### 2026-12-02 · VPS plan steps 1 and 2
+Step 1 done: festoug.com on Cloudflare (personal festotech account),
+registrar stays Porkbun. A/CNAME DNS only, SSL Full (strict), TLS 1.2 min,
+Always Use HTTPS. DNSSEC: DS `2371 13 2 519BE8BA…D6ABC7CF` at the .com
+registry; 1.1.1.1 and 8.8.8.8 return `ad`. Porkbun MX/SPF records unused
+(no mailboxes). Step 2 started: Zitadel v4.20.8 from the official compose
+(`deploy/compose` at that tag) in `~/zitadel-local`, outside the repo.
+Proxy bound to 127.0.0.1:8080; secrets generated into `.env` (600).
+Verified: discovery 200 (issuer `http://localhost:8080`, PKCE S256),
+console and Login V2 load, ~260 MB for the four containers.
+Next: the 12-item learning checklist in PLAN.md step 2.
+
+### 2026-12-12 · `feat/zitadel-local` · VPS plan steps 2 & 3 complete
+Step 2 finished: Mailpit SMTP (`MP_SMTP_AUTH_ACCEPT_ANY=true` + `ALLOW_INSECURE=true`),
+`EMAIL_VERIFICATION=true` on `zitadel-login`, and `festoug-service` PAT + Lupora API test
+verified (Actions v2 deferred).
+Step 3 implemented: replaced Better Auth with hand-written Zitadel OIDC (`openid-client` v6,
+PKCE S256, `ZITADEL_ORG_ID` org scoping, AES-256-GCM tx cookie, SHA-256 hashed 30-day DB
+sessions, `email_verified` + MFA-gated `ADMIN`), Drizzle migrations (`0001`, `0002`),
+`CLIENT_IP_HEADER` in `rate-limit.ts`, Umami replacing `@vercel/analytics`, `output: "standalone"`,
+multi-stage `Dockerfile`, and GHCR GitHub Actions workflow.
+Verified: `pnpm build`, `tsc --noEmit`, `eslint` (0 warnings), `pnpm test` (18/18), local
+`docker build`, and live browser end-to-end tests (`festo.admin` TOTP -> `/admin`, logout,
+customer self-registration + Mailpit email verification -> `/dashboard`).
+Next: commit `feat/zitadel-local` (keep unmerged until Step 6), then start Step 4 (Zitadel & Umami on VPS).

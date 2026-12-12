@@ -1,11 +1,7 @@
 import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
-import { withRetry } from "@/lib/db";
-import { users } from "@/lib/db/schema";
-import { eq } from "drizzle-orm";
 import { DashboardNav } from "@/components/dashboard/dashboard-nav";
 import { NotificationBell } from "@/components/dashboard/notification-bell";
-import { EmailVerifyBanner } from "@/components/dashboard/email-verify-banner";
 import Link from "next/link";
 import { UserCircle } from "lucide-react";
 
@@ -22,20 +18,8 @@ export default async function DashboardLayout({
 
   const user = session.user;
 
-  // emailVerified is not in the JWT — must query DB
-  const [dbUser] = await withRetry((db) =>
-    db
-      .select({ emailVerified: users.emailVerified })
-      .from(users)
-      .where(eq(users.id, user.id))
-      .limit(1)
-  );
-
-  const isEmailVerified = !!dbUser?.emailVerified;
-
   return (
     <div>
-      {!isEmailVerified && <EmailVerifyBanner email={user.email ?? ""} />}
 
       {/* Dashboard Header */}
       <header className="mb-8">

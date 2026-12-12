@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: "standalone",
   // Parent folders may contain other projects and lockfiles. Resolve this app locally.
   turbopack: { root: process.cwd() },
   outputFileTracingRoot: process.cwd(),
