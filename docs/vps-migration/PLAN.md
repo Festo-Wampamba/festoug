@@ -22,7 +22,8 @@ secrets never pasted in chat.
 | Staging | `staging.festoug.com`, behind Cloudflare Access |
 | Main address | **`www.festoug.com`**, as today. `festoug.com` redirects to it (checked 26 Nov: Vercel answers 308 to www) |
 | Databases | One Postgres per app: `festoug-db`, `zitadel-db` (plus `umami-db` for analytics) |
-| Visitor tracking | Umami, self-hosted, shared by every Lupora site |
+| Media & assets | **Backblaze B2** (S3-compatible) replacing Cloudinary — two buckets (**Public Media** served via Cloudflare at `https://media.festoug.com` for \$0 Bandwidth Alliance egress, and **Private Asset** bucket for presigned downloads), with on-upload `sharp` WebP optimization + EXIF stripping. See `docs/adr/0001-backblaze-b2-media-storage.md` |
+| Visitor tracking | Umami, self-hosted at `stats.luporatech.com`, shared by every Lupora site |
 | Availability | As much uptime as one server allows (see "Availability"). Real high availability needs a second server and is a later decision |
 | Existing users | Already told they will create new accounts after the switch |
 | festoug.com DNS | Registrar stays Porkbun. Nameservers move to Cloudflare, because the server only accepts traffic that comes through Cloudflare |
@@ -188,6 +189,13 @@ reads the admin role, all against the local instance.
   Schedule that calls `/api/cron/trial-reminder` with `CRON_SECRET`.
 - **Analytics.** Replace `@vercel/analytics` in `src/app/layout.tsx` with
   the Umami script.
+- **Media storage (Backblaze B2).** Remove `cloudinary`; replace with
+  `@aws-sdk/client-s3` + `@aws-sdk/s3-request-presigner` + `sharp` in
+  `src/lib/storage.ts` and `src/lib/image.ts`. Wire `/api/upload` and
+  `/api/user/avatar` to immutable UUID keys served via `https://media.festoug.com`,
+  auto-delete replaced avatars, keep Private Asset bucket helpers ready, and
+  ship `scripts/migrate-cloudinary-to-b2.ts` for copying existing Neon
+  Cloudinary URLs before Step 6.
 - **Migrations.** Commit the missing migration for `trial_one_active_per_user`,
   then the auth migration (`zitadel_id`, reshaped `session`, dropped
   `account` and `verification`). Use `db:migrate`, not `db:push`, from now
@@ -247,7 +255,7 @@ reads the admin role, all against the local instance.
 ### Umami (Dokploy project `lupora-analytics`)
 
 - `umami` (512 MB) and `umami-db` (Postgres 17, 512 MB, internal only) at
-  `stats.luporatech.com` (suggested), through a Dokploy domain plus the
+  `stats.luporatech.com`, through a Dokploy domain plus the
   Stage 5 hardening.
 - One Umami serves every Lupora site; each site is a "website" in its
   dashboard.
@@ -401,7 +409,5 @@ Leaves about 4.5 GB available, more once builds move off the server.
 
 ## Open items
 
-1. Resend's domain allowance, before choosing Zitadel's email sender.
-2. Umami's hostname (`stats.luporatech.com` suggested).
-3. Confirm on the local Zitadel that password reset and MFA set-up work in
-   Login V2 without the console.
+1. Resend's domain allowance, before choosing Zitadel's email sender (check at start of Step 4).
+2. Confirm on the local Zitadel that password reset works in Login V2 without the console (optional quick check).

@@ -280,3 +280,10 @@ Verified: `pnpm build`, `tsc --noEmit`, `eslint` (0 warnings), `pnpm test` (18/1
 `docker build`, and live browser end-to-end tests (`festo.admin` TOTP -> `/admin`, logout,
 customer self-registration + Mailpit email verification -> `/dashboard`).
 Next: commit `feat/zitadel-local` (keep unmerged until Step 6), then start Step 4 (Zitadel & Umami on VPS).
+
+### 2026-12-12 · `feat/zitadel-local` · Backblaze B2 media storage replacing Cloudinary
+Replaced `cloudinary` with S3-compatible Backblaze B2 (`@aws-sdk/client-s3` + `@aws-sdk/s3-request-presigner`) and on-upload `sharp` image processing (`src/lib/image.ts`, `src/lib/storage.ts`).
+Public Media uses immutable UUID keys served via Cloudflare `https://media.festoug.com` (Bandwidth Alliance \$0 egress); replaced user avatars are auto-deleted best-effort; Private Asset presigned download helpers are ready for store downloads/deliverables.
+Added `scripts/migrate-cloudinary-to-b2.ts` (`--dry-run` / `--apply`), `GLOSSARY.md`, `docs/adr/0001-backblaze-b2-media-storage.md`, and `infra/storage/SETUP.md`.
+Verified: `pnpm test` (27/27), `tsc --noEmit`, `eslint` (0 warnings), `pnpm build`, and `docker build` + `sharp` WebP encoding inside `node:22-alpine`.
+Next: create B2 buckets + Cloudflare `media.festoug.com` rules (`infra/storage/SETUP.md`) for live upload test, then Step 4 (Zitadel at `zit.luporatech.com` + Umami at `stats.luporatech.com` on VPS).
