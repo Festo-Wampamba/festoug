@@ -7,7 +7,20 @@ description: Forest Luxe — deep forest, sand and gold on cream for a clear, pe
 
 The portfolio should show the same care as the engineering work it presents.
 Use clear language, real project evidence, the original Festo03 photograph,
-and a restrained visual hierarchy. Do not fabricate client results or metrics.
+the grid-locked `F>>` brand mark, and a restrained visual hierarchy. Do not
+fabricate client results or metrics.
+
+## Brand mark and 45° chevron motif
+
+- **Primary symbol (`F>>`):** Built on a strict 64×64 geometric grid with exact
+  45° forward angles (`public/brand/logo-mark.svg`, React component in
+  `src/components/brand/brand-logo.tsx`). `F` (Festo / Foundation) fused with
+  `>>` (forward execution / shipping code / pipelines).
+- **Single-color discipline:** Never add gradients, drop shadows, or glows to
+  the mark. Use `#123B2C` (Forest) on light surfaces, `#F6F3E8` (Warm Cream) on
+  dark surfaces, or `currentColor` inside theme-aware UI components.
+- **Directional rule:** Every brand chevron points right (`>`). Full brand
+  profile, lockups, print specs, and touchpoints live in `founder/brand.md`.
 
 ## Palette and balance
 

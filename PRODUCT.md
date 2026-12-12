@@ -14,7 +14,7 @@ festoug.com is a personal platform: portfolio + services showcase + digital stor
 
 ## Brand Personality
 
-Precise, calm, dependable. Quiet confidence over flash: engineered motion, tight spacing, restrained color. The dark violetDark identity (charcoal base, violet accent, Archivo/Space Grotesk display) executed at Apple/Linear craft level. Copy in first person, direct and warm but never salesy.
+Direct, engineered, grounded. Quiet confidence over flash: Forest Luxe palette (warm cream `#F3EAD4`/`#F6F3E8`, deep forest `#123B2C`, restrained brass gold `#B78B45`, night forest `#071F18` in dark mode), grid-locked `F>>` brand mark (Allan Peters story-first discipline), and Geist / Geist Mono typography. Copy in first person, direct and warm but never salesy. See `founder/brand.md` and `DESIGN.md` for full brand and design tokens.
 
 ## Anti-references
 
@@ -28,7 +28,7 @@ Precise, calm, dependable. Quiet confidence over flash: engineered motion, tight
 
 1. **The site is the work sample.** Every detail — loading states, motion easing, empty states — is evidence of how Festo builds for clients. Practice what you preach.
 2. **Motion is engineered, not decorated.** Purposeful, exponential-ease-out reveals that fit what they reveal; no uniform fade-on-scroll reflex; reduced-motion always honored.
-3. **One identity everywhere.** violetDark tokens govern every surface — main pages, auth, store, dashboard, admin. Blue never sneaks in.
+3. **One identity everywhere.** Forest Luxe tokens (`DESIGN.md`) and the `F>>` FestoUG brand mark (`founder/brand.md`) govern every surface — main pages, auth, store, dashboard, admin, and client collateral. Corporate blue and purple never sneak in.
 4. **Show real proof, not claims.** Real projects (GitHub-sourced), real testimonials, concrete services. Replace self-ratings with verifiable substance.
 5. **Calm conversion.** Every page offers a quiet, obvious next step toward Get Started/Contact without shouting.
 
