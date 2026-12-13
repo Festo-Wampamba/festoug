@@ -78,7 +78,7 @@ In Cloudflare → **festotech** account → **`festoug.com`** zone:
 - **Rule name:** `Harden media.festoug.com headers`
 - **When:** `(http.host eq "media.festoug.com")`
 - **Set static:** `X-Content-Type-Options` = `nosniff`
-- **Remove:** `x-bz-content-sha1`, `x-bz-file-id`, `x-bz-file-name`, `x-bz-info-src_last_modified_millis`, `x-bz-upload-timestamp`
+- **Remove:** `x-bz-content-sha1`, `x-bz-file-id`, `x-bz-file-name`, `x-bz-info-src_last_modified_millis`, `x-bz-server-side-encryption`, `x-bz-upload-timestamp`
 
 ### D. Cache Rule
 **Caching → Cache Rules → Create rule:**
