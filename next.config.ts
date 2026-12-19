@@ -1,11 +1,25 @@
 import type { NextConfig } from "next";
 
+function mediaHostname(): string {
+  try {
+    return new URL(process.env.NEXT_PUBLIC_MEDIA_URL || "https://media.festoug.com").hostname;
+  } catch {
+    return "media.festoug.com";
+  }
+}
+
 const nextConfig: NextConfig = {
+  output: "standalone",
   // Parent folders may contain other projects and lockfiles. Resolve this app locally.
   turbopack: { root: process.cwd() },
   outputFileTracingRoot: process.cwd(),
   images: {
     remotePatterns: [
+      {
+        protocol: "https",
+        hostname: mediaHostname(),
+      },
+      // Legacy Cloudinary host — drop after scripts/migrate-cloudinary-to-b2.ts runs in Step 5/6.
       {
         protocol: "https",
         hostname: "res.cloudinary.com",

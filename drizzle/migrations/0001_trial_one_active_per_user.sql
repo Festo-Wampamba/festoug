@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "trial_one_active_per_user" ON "maintenance_trial" USING btree ("user_id") WHERE "maintenance_trial"."status" = 'ACTIVE';

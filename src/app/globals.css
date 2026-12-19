@@ -111,6 +111,10 @@
   --sand: #D8C19A;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --brand-forest: #123B2C;
+  --brand-forest-hover: #0C2B20;
+  --brand-cream: #F6F3E8;
+  --brand-sage: #E4ECDD;
   --brand-mint: #A7F3D0;
   --chart-1: #123B2C;
   --chart-2: #267454;

@@ -5,6 +5,7 @@ import { users, bannedEmails } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import { sendAccountBannedEmail } from "@/lib/email";
 import { revalidateContent } from "@/lib/content";
+import { deleteUserSessions } from "@/lib/session";
 
 export async function PATCH(
   request: Request,
@@ -42,6 +43,8 @@ export async function PATCH(
     await db.update(users).set({ accountStatus: action }).where(eq(users.id, id));
 
     if (action === "BANNED") {
+      // Revoke all active sessions immediately so the ban takes effect on the next request.
+      await deleteUserSessions(id);
       const banReason = reason || "Terms of service violation";
       try {
         await db.insert(bannedEmails).values({

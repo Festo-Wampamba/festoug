@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { authClient } from "@/lib/auth-client";
+import { refreshSession } from "@/lib/auth-client";
 import { Loader2, Camera } from "lucide-react";
 
 const MAX_SIZE = 1_048_576; // 1MB
@@ -52,7 +52,7 @@ export function SettingsAvatarSection({
       }
 
       setPreview(data.imageUrl);
-      await authClient.getSession({ query: { disableCookieCache: true } });
+      await refreshSession();
     } catch {
       setError("An unexpected error occurred.");
       setPreview(initialImage);

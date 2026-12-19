@@ -1,15 +1,14 @@
 import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/auth";
-import { cloudinary, detectImageMime } from "@/lib/cloudinary";
+import {
+  ALLOWED_IMAGE_TYPES,
+  detectImageMime,
+  processPublicImage,
+  type AllowedImageMime,
+} from "@/lib/image";
+import { buildPublicMediaKey, uploadPublicMedia } from "@/lib/storage";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
-// SVG intentionally excluded — SVG can embed executable JavaScript.
-const ALLOWED_TYPES = new Set([
-  "image/jpeg",
-  "image/png",
-  "image/gif",
-  "image/webp",
-]);
 
 export async function POST(req: Request) {
   const session = await requireAdmin();
@@ -17,7 +16,7 @@ export async function POST(req: Request) {
 
   try {
     const formData = await req.formData();
-    const file = formData.get("file") as File;
+    const file = formData.get("file") as File | null;
 
     if (!file) {
       return NextResponse.json({ error: "No file provided" }, { status: 400 });
@@ -30,7 +29,7 @@ export async function POST(req: Request) {
       );
     }
 
-    if (!ALLOWED_TYPES.has(file.type)) {
+    if (!ALLOWED_IMAGE_TYPES.has(file.type as AllowedImageMime)) {
       return NextResponse.json(
         { error: `File type "${file.type}" is not allowed. Accepted: JPEG, PNG, GIF, WebP.` },
         { status: 400 }
@@ -44,21 +43,22 @@ export async function POST(req: Request) {
     // Prevents an attacker (or compromised admin) from uploading non-image
     // payloads with a forged Content-Type header.
     const detectedType = detectImageMime(buffer);
-    if (!detectedType || !ALLOWED_TYPES.has(detectedType)) {
+    if (!detectedType || !ALLOWED_IMAGE_TYPES.has(detectedType)) {
       return NextResponse.json(
         { error: "File contents do not match a supported image format." },
         { status: 400 }
       );
     }
 
-    const base64 = `data:${detectedType};base64,${buffer.toString("base64")}`;
+    const processed = await processPublicImage(buffer, "media");
+    const key = buildPublicMediaKey("upload", { ext: processed.extension });
+    const { url } = await uploadPublicMedia(
+      key,
+      processed.buffer,
+      processed.contentType
+    );
 
-    const result = await cloudinary.uploader.upload(base64, {
-      folder: "festoug",
-      resource_type: "image",
-    });
-
-    return NextResponse.json({ url: result.secure_url }, { status: 201 });
+    return NextResponse.json({ url }, { status: 201 });
   } catch (error: unknown) {
     const message = error instanceof Error ? error.message : String(error);
     // Log full detail server-side; return a generic message so backend/provider

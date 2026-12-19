@@ -8,6 +8,20 @@
       "when": 1780646361050,
       "tag": "0000_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796634792205,
+      "tag": "0001_trial_one_active_per_user",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796646612610,
+      "tag": "0002_zitadel_auth",
+      "breakpoints": true
     }
   ]
 }

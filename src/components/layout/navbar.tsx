@@ -11,6 +11,7 @@ import {
   LayersIcon, LockClosedIcon, ReaderIcon,
 } from "@radix-ui/react-icons";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { BrandMark } from "@/components/brand/brand-logo";
 
 // Portfolio first: the header carries the work. Blog and Store are secondary,
 // reachable from the menu's "More" group and the footer.
@@ -211,8 +212,14 @@ export function Navbar() {
       <MotionConfig reducedMotion="user">
         <header ref={headerRef} className="glass-chrome sticky top-0 z-40" data-scrolled={isScrolled || undefined}>
           <div className="site-header-inner flex min-h-[76px] flex-wrap items-center justify-between gap-4 py-3">
-            <Link href="/" aria-label="Festo Wampamba home" className="max-w-full shrink-0 text-lg font-semibold tracking-tight text-foreground">
-              Festo Wampamba<span className="mt-0.5 block text-xs font-normal tracking-normal text-muted-foreground">Software engineer</span>
+            <Link href="/" aria-label="FestoUG — Festo Wampamba home" className="group inline-flex max-w-full shrink-0 items-center gap-3 text-foreground">
+              <BrandMark variant="tile" className="size-9 shrink-0 transition-transform duration-200 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100" />
+              <span className="min-w-0">
+                <span className="block text-base font-semibold leading-tight tracking-tight text-foreground">FestoUG</span>
+                <span className="mt-0.5 block text-xs font-normal tracking-normal text-muted-foreground">
+                  Festo Wampamba<span className="hidden sm:inline"> · Software engineer</span>
+                </span>
+              </span>
             </Link>
 
             <nav aria-label="Main navigation" className="hidden lg:block">
@@ -253,8 +260,7 @@ export function Navbar() {
                       <m.div id="account-panel" {...MATERIALIZE} style={{ transformOrigin: "top right" }} className="liquid-menu absolute right-0 top-full mt-2 w-60 rounded-2xl p-2 text-popover-foreground">
                         <div className="mb-1 border-b border-border px-3 py-3"><p className="truncate text-sm font-semibold">{session.user.name}</p><p className="truncate text-xs text-muted-foreground">{session.user.email}</p></div>
                         {session.user.role === "ADMIN" ? <Link href="/admin" className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm hover:bg-secondary"><LockClosedIcon aria-hidden />Admin panel</Link> : <><Link href="/dashboard" className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm hover:bg-secondary"><DashboardIcon aria-hidden />Dashboard</Link><Link href="/dashboard/settings" className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm hover:bg-secondary"><GearIcon aria-hidden />Profile settings</Link></>}
-                        {/* eslint-disable-next-line @next/next/no-location-assign-relative-destination -- full reload clears the cached session after sign-out */}
-                        <button type="button" onClick={() => { setAccountOpen(false); signOut().finally(() => { window.location.href = "/"; }); }} className="mt-1 flex min-h-11 w-full items-center gap-3 rounded-xl border-t border-border px-3 text-left text-sm text-destructive hover:bg-destructive/10"><ExitIcon aria-hidden />Sign out</button>
+                        <button type="button" onClick={() => { setAccountOpen(false); void signOut(); }} className="mt-1 flex min-h-11 w-full items-center gap-3 rounded-xl border-t border-border px-3 text-left text-sm text-destructive hover:bg-destructive/10"><ExitIcon aria-hidden />Sign out</button>
                       </m.div>
                     )}
                   </AnimatePresence>
@@ -271,7 +277,7 @@ export function Navbar() {
                   {links.map(link => <MobileLink key={link.href} {...link} isActive={isActive(link.href)} onNavigate={closeMenu} />)}
                   <li aria-hidden className="col-span-full mt-2 border-t border-border px-4 pt-3 text-xs font-medium uppercase tracking-[.08em] text-muted-foreground">More</li>
                   {moreLinks.map(link => <MobileLink key={link.href} {...link} isActive={isActive(link.href)} onNavigate={closeMenu} />)}
-                  {!session?.user && !isPending && <li><Link href="/auth/signup" onClick={closeMenu} className="liquid-press flex min-h-12 items-center rounded-full px-4 text-sm font-medium text-primary hover:bg-secondary">Create account</Link></li>}
+                  {!session?.user && !isPending && <li><Link href="/auth/signin" onClick={closeMenu} className="liquid-press flex min-h-12 items-center rounded-full px-4 text-sm font-medium text-primary hover:bg-secondary">Sign in</Link></li>}
                 </ul>
               </m.nav>
             )}

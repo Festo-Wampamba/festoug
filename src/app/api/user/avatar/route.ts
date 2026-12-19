@@ -3,7 +3,13 @@ import { auth } from "@/lib/auth";
 import { withRetry } from "@/lib/db";
 import { users } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
-import { cloudinary, detectImageMime } from "@/lib/cloudinary";
+import { detectImageMime, processPublicImage } from "@/lib/image";
+import {
+  buildPublicMediaKey,
+  deletePublicMedia,
+  extractPublicMediaKey,
+  uploadPublicMedia,
+} from "@/lib/storage";
 import { avatarUploadSchema } from "@/lib/validations";
 import { revalidateContent } from "@/lib/content";
 
@@ -45,24 +51,45 @@ export async function POST(req: Request) {
     if (!detectedType || detectedType !== file.type) {
       return NextResponse.json({ error: "That file is not a valid image." }, { status: 400 });
     }
-    const base64 = `data:${detectedType};base64,${buffer.toString("base64")}`;
 
-    const result = await cloudinary.uploader.upload(base64, {
-      folder: "festoug/avatars",
-      resource_type: "image",
-      transformation: [{ width: 200, height: 200, crop: "fill", gravity: "face" }],
+    const [existing] = await withRetry((db) =>
+      db
+        .select({ image: users.image })
+        .from(users)
+        .where(eq(users.id, session.user.id))
+        .limit(1)
+    );
+
+    const processed = await processPublicImage(buffer, "avatar");
+    const key = buildPublicMediaKey("avatar", {
+      userId: session.user.id,
+      ext: processed.extension,
     });
+    const { url } = await uploadPublicMedia(
+      key,
+      processed.buffer,
+      processed.contentType
+    );
 
     await withRetry((db) =>
       db
         .update(users)
-        .set({ image: result.secure_url })
+        .set({ image: url })
         .where(eq(users.id, session.user.id))
     );
+
+    // Best-effort cleanup of the previous avatar if it lives in our Public Media bucket.
+    const previousKey = extractPublicMediaKey(existing?.image);
+    if (previousKey && previousKey !== key) {
+      await deletePublicMedia(previousKey).catch((err) => {
+        console.warn("[AVATAR_CLEANUP] Failed to delete previous avatar:", err);
+      });
+    }
+
     // Cached reviews carry the reviewer's photo.
     revalidateContent("reviews");
 
-    return NextResponse.json({ imageUrl: result.secure_url }, { status: 200 });
+    return NextResponse.json({ imageUrl: url }, { status: 200 });
   } catch (error) {
     console.error("[AVATAR_UPLOAD]", error);
     return NextResponse.json({ error: "Upload failed. Please try again." }, { status: 500 });

@@ -1,0 +1,22 @@
+# Local overrides layered on the upstream compose file so that file stays
+# unchanged:
+# - mailpit catches all outgoing Zitadel SMTP mail (mailpit:1025 -> http://localhost:8025)
+# - EMAIL_VERIFICATION=true makes Login V2 send a verification code and require
+#   email verification before completing OIDC login (set the same env var on VPS)
+services:
+  zitadel-login:
+    environment:
+      EMAIL_VERIFICATION: "true"
+
+  mailpit:
+    image: axllent/mailpit:v1.34.0
+    restart: unless-stopped
+    environment:
+      # Zitadel's SMTP wizard requires a User field and sends AUTH over plain
+      # local SMTP; allow Mailpit to accept any local credentials on port 1025.
+      MP_SMTP_AUTH_ACCEPT_ANY: "true"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "true"
+    ports:
+      - 127.0.0.1:8025:8025
+    networks:
+      - zitadel

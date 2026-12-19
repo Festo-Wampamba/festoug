@@ -1,31 +1,22 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { auth } from "@/lib/better-auth";
+import { getSessionFromRequest } from "@/lib/session";
 
 /**
- * Auth gate (Better Auth) — Next 16 proxy convention.
+ * Auth gate (hand-written cookie sessions + Zitadel OIDC) — Next 16 proxy convention.
  *
- * Email/password users cannot obtain a session until verified
- * (requireEmailVerification), so an unverified user simply has no session here.
- * OAuth users are pre-verified by the provider.
+ * Zitadel only issues sessions after email verification (`email_verified === true`
+ * is enforced in /api/auth/callback), so every active session belongs to a verified user.
  */
 export default async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
-  const session = await auth.api.getSession({ headers: req.headers });
-  const user = session?.user as
-    | {
-        role?: "ADMIN" | "CUSTOMER";
-        accountStatus?: "ACTIVE" | "SUSPENDED" | "BANNED";
-        email?: string;
-        emailVerified?: boolean;
-      }
-    | undefined;
+  const session = await getSessionFromRequest(req);
+  const user = session?.user;
 
   const isLoggedIn = !!user;
   const role = user?.role;
   const accountStatus = user?.accountStatus;
-  const emailVerified = !!user?.emailVerified;
 
   const method = req.method.toUpperCase();
   const isMutation = ["POST", "PUT", "PATCH", "DELETE"].includes(method);
@@ -58,31 +49,8 @@ export default async function proxy(req: NextRequest) {
     );
   }
 
-  // ── Unverified users: confined to email verification until verified ──────
-  // OAuth users receive a live session even when unverified (we force
-  // emailVerified=false on signup), so the gate must live here rather than
-  // relying on the absence of a session like email/password users do.
-  if (isLoggedIn && !emailVerified) {
-    if (pathname.startsWith("/auth/verify-email")) return NextResponse.next();
-    if (
-      pathname.startsWith("/dashboard") ||
-      pathname.startsWith("/trial") ||
-      pathname.startsWith("/admin") ||
-      pathname.startsWith("/auth")
-    ) {
-      const verifyUrl = new URL("/auth/verify-email", req.url);
-      if (user?.email) verifyUrl.searchParams.set("email", user.email);
-      return NextResponse.redirect(verifyUrl);
-    }
-  }
-
-  // ── Already signed in → bounce away from auth pages ─────────────────────
-  // Exception: the password reset flow must stay reachable while logged in, so
-  // social sign-in users (who have no password) can set one via Forgot Password.
-  const isPasswordResetRoute =
-    pathname.startsWith("/auth/forgot-password") ||
-    pathname.startsWith("/auth/reset-password");
-  if (isLoggedIn && pathname.startsWith("/auth") && !isPasswordResetRoute) {
+  // ── Already signed in → bounce away from /auth/signin ───────────────────
+  if (isLoggedIn && pathname.startsWith("/auth")) {
     const dest = role === "ADMIN" ? "/admin" : "/dashboard";
     return NextResponse.redirect(new URL(dest, req.url));
   }
@@ -113,14 +81,13 @@ export default async function proxy(req: NextRequest) {
 }
 
 export const config = {
-  // Proxy always runs on the Node.js runtime (required for auth.api.getSession).
-  // Only the paths this gate actually acts on. Public pages no longer pay for a
-  // session lookup (a database round trip) on every request.
+  // Only the paths this gate actually acts on. Public pages do not pay for a
+  // session lookup on every request.
   matcher: [
     "/dashboard/:path*",
     "/trial/:path*",
     "/admin/:path*",
     "/auth/:path*",
-    "/api/((?!auth/).*)",
+    "/api/((?!auth/|health$).*)",
   ],
 };

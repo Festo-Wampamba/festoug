@@ -58,65 +58,43 @@ export const subscriptionStatusEnum = pgEnum("subscription_status", [
   "EXPIRED",
 ]);
 
-// ─── Better Auth Tables ──────────────────────────────────────────────────────
-// JS object keys match Better Auth's model field names (the drizzleAdapter maps
-// by these keys). uuid ids preserve the existing FK references from the app
-// tables (orders, reviews, notifications, …) to user.id.
+// ─── Users & Sessions (Zitadel OIDC + hand-written cookie sessions) ──────────
+// uuid ids preserve the existing FK references from the app tables (orders,
+// reviews, notifications, …) to user.id. Zitadel's `sub` lives in `zitadel_id`.
 export const users = pgTable("user", {
   id: uuid("id").primaryKey().defaultRandom(),
+  zitadelId: text("zitadel_id").unique(),
   name: text("name").notNull(),
   email: text("email").notNull().unique(),
   emailVerified: boolean("email_verified").default(false).notNull(),
   image: text("image"),
-  // App-specific fields, exposed to Better Auth via user.additionalFields.
   role: userRoleEnum("role").default("CUSTOMER").notNull(),
   accountStatus: accountStatusEnum("account_status").default("ACTIVE").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
-export const sessions = pgTable("session", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  expiresAt: timestamp("expires_at").notNull(),
-  token: text("token").notNull().unique(),
-  ipAddress: text("ip_address"),
-  userAgent: text("user_agent"),
-  userId: uuid("user_id")
-    .notNull()
-    .references(() => users.id, { onDelete: "cascade" }),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-  updatedAt: timestamp("updated_at").defaultNow().notNull(),
-});
+// Stores only a SHA-256 hash of the session token so a DB leak cannot hijack
+// live sessions. `id_token` is kept for Zitadel's end-session redirect.
+export const sessions = pgTable(
+  "session",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    expiresAt: timestamp("expires_at").notNull(),
+    tokenHash: text("token_hash").notNull().unique(),
+    idToken: text("id_token"),
+    ipAddress: text("ip_address"),
+    userAgent: text("user_agent"),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at").defaultNow().notNull(),
+  },
+  (t) => ({ userIdx: index("session_user_idx").on(t.userId) })
+);
 
-export const accounts = pgTable("account", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  accountId: text("account_id").notNull(),
-  providerId: text("provider_id").notNull(),
-  userId: uuid("user_id")
-    .notNull()
-    .references(() => users.id, { onDelete: "cascade" }),
-  accessToken: text("access_token"),
-  refreshToken: text("refresh_token"),
-  idToken: text("id_token"),
-  accessTokenExpiresAt: timestamp("access_token_expires_at"),
-  refreshTokenExpiresAt: timestamp("refresh_token_expires_at"),
-  scope: text("scope"),
-  password: text("password"),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-  updatedAt: timestamp("updated_at").defaultNow().notNull(),
-});
-
-export const verifications = pgTable("verification", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  identifier: text("identifier").notNull(),
-  value: text("value").notNull(),
-  expiresAt: timestamp("expires_at").notNull(),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-  updatedAt: timestamp("updated_at").defaultNow().notNull(),
-});
-
-// Better Auth rate-limit storage. Memory storage does not survive Vercel's
-// serverless invocations, so brute-force limits are persisted here instead.
+// Rate-limit storage shared across server instances (persisted in Postgres).
 export const rateLimits = pgTable("rateLimit", {
   id: text("id").primaryKey(),
   key: text("key"),
@@ -262,17 +240,6 @@ export const bannedEmails = pgTable("banned_email", {
   reason: text("reason"),
   bannedAt: timestamp("banned_at").defaultNow().notNull(),
   bannedBy: uuid("banned_by").references(() => users.id, { onDelete: "set null" }),
-});
-
-// ─── Password Reset Tokens ──────────────────────────────────────────────────
-export const passwordResetTokens = pgTable("password_reset_token", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  userId: uuid("user_id")
-    .notNull()
-    .references(() => users.id, { onDelete: "cascade" }),
-  token: text("token").notNull().unique(),
-  expiresAt: timestamp("expires_at").notNull(),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
 // ─── Reviews ─────────────────────────────────────────────────────────────────
@@ -452,7 +419,6 @@ import { relations, sql } from "drizzle-orm";
 export const usersRelations = relations(users, ({ many }) => ({
   orders:             many(orders),
   licenses:           many(licenses),
-  accounts:           many(accounts),
   sessions:           many(sessions),
   blogPosts:          many(blogPosts),
   reviews:            many(reviews),

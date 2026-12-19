@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Sidebar } from "@/components/layout/sidebar";
 import { Navbar } from "@/components/layout/navbar";
 import { ToastProvider } from "@/components/ui/toast-provider";
+import { BrandMark } from "@/components/brand/brand-logo";
 import { Spotlight } from "@/components/ui/spotlight";
 import { BackToTop } from "@/components/ui/back-to-top";
 
@@ -18,7 +19,10 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
         </div>
         <footer className="site-footer flex flex-col items-center gap-3 border-t border-border py-5 text-xs text-muted-foreground sm:flex-row sm:justify-between sm:gap-6 sm:py-6">
           <p className="flex flex-col items-center justify-center gap-x-2 gap-y-1 text-center sm:flex-row sm:flex-wrap sm:justify-start sm:text-left">
-            <span>© {new Date().getFullYear()} Festo Wampamba</span>
+            <span className="inline-flex items-center gap-2">
+              <BrandMark className="size-4 shrink-0 text-primary" />
+              <span>© {new Date().getFullYear()} FestoUG · Festo Wampamba</span>
+            </span>
             <span aria-hidden className="hidden sm:inline">·</span>
             <span>Kampala, Uganda</span>
           </p>
