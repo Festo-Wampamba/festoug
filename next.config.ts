@@ -19,11 +19,6 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: mediaHostname(),
       },
-      // Legacy Cloudinary host — drop after scripts/migrate-cloudinary-to-b2.ts runs in Step 5/6.
-      {
-        protocol: "https",
-        hostname: "res.cloudinary.com",
-      },
     ],
   },
   // Baseline security headers applied to every response.
