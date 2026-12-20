@@ -57,8 +57,12 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const umamiScriptUrl = process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL?.trim();
-  const umamiWebsiteId = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID?.trim();
+  // Dynamic lookup via `env` prevents Next.js from inlining NEXT_PUBLIC_* as
+  // `undefined` during the CI Docker build, so the VPS .env configures Umami
+  // at container runtime without rebuilding the image.
+  const env = process.env;
+  const umamiScriptUrl = (env.UMAMI_SCRIPT_URL || env.NEXT_PUBLIC_UMAMI_SCRIPT_URL)?.trim();
+  const umamiWebsiteId = (env.UMAMI_WEBSITE_ID || env.NEXT_PUBLIC_UMAMI_WEBSITE_ID)?.trim();
 
   return (
     <html lang="en" suppressHydrationWarning>
