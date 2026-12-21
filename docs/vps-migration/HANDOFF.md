@@ -1,8 +1,8 @@
-# Handoff: festoug.com VPS migration, steps 1–3 complete (as of 2026-12-12)
+# Handoff: festoug.com VPS migration — LIVE on `luporatech-vps01` (as of 2026-12-22)
 
-Paste this whole file into a fresh Claude Code session in `/home/festo/festoug`
-to continue. Read `docs/vps-migration/PLAN.md` (the full plan) and
-`infra/zitadel/SETUP.md` (the console runbook) before acting.
+Production cutover (Steps 1–6) is complete and verified end-to-end. Read
+`docs/vps-migration/PLAN.md`, `infra/zitadel/SETUP.md`, and
+`infra/storage/SETUP.md` for full design history.
 
 ---
 
@@ -125,16 +125,21 @@ Action needed. Roles and user info in the ID token. No refresh tokens
 | Roles | `admin` (Admin), `customer` (Customer) |
 | App `festoug-web` | Web, auth method Basic, code / authorization_code, redirect `http://localhost:3000/api/auth/callback`, post-logout `http://localhost:3000` (no trailing slash), dev mode on, roles + userinfo in ID token, Bearer access token, no refresh token |
 
-## 5. Status & Next Steps (as of 2026-12-12)
+## 5. Status & Verified Production State (as of 2026-12-22)
 
-- **Step 2 (Local Zitadel):** Done (orgs, project, app, roles, grants, login policy, Google/GitHub IdPs, Forest Luxe branding, Mailpit SMTP with `MP_SMTP_AUTH_ACCEPT_ANY=true` + `MP_SMTP_AUTH_ALLOW_INSECURE=true`, `EMAIL_VERIFICATION=true` on `zitadel-login`, `festoug-service` PAT + Lupora API test). Actions v2 deferred as optional.
-- **Step 3 (Code on `feat/zitadel-local`):** Done & verified locally:
-  - Hand-written Zitadel OIDC (`src/lib/oidc.ts`, `src/lib/session.ts`, `/api/auth/{login,callback,logout,session}`, `/api/health`) with `openid-client` v6, PKCE S256, `ZITADEL_ORG_ID` org scoping, AES-256-GCM tx cookie, SHA-256 hashed 30-day DB sessions, strict `email_verified`, and MFA-gated `ADMIN`. Better Auth removed completely.
-  - Drizzle migrations `0001_trial_one_active_per_user.sql` and `0002_zitadel_auth.sql` applied on local `festoug-db` (production Neon untouched until Step 6).
-  - VPS readiness: `output: "standalone"`, multi-stage `Dockerfile` + `.dockerignore`, `.github/workflows/docker.yml` (GHCR), `CLIENT_IP_HEADER` in `rate-limit.ts`, Umami script replacing `@vercel/analytics`, `vercel.json` removed.
-  - Backblaze B2 storage (replacing Cloudinary): `src/lib/image.ts` (`sharp` on-upload WebP optimization, 256×256 attention-cropped avatars, 1920px media cap, animated WebP for GIFs, EXIF stripped), `src/lib/storage.ts` (`@aws-sdk/client-s3` + presigner with B2 checksum compatibility flags, immutable UUID keys, auto-cleanup of replaced avatars, Private Asset bucket helpers ready), `scripts/migrate-cloudinary-to-b2.ts` (`--dry-run` / `--apply`), `GLOSSARY.md`, `docs/adr/0001-backblaze-b2-media-storage.md`, and `infra/storage/SETUP.md`.
-  - Verified live: `festo.admin` (TOTP MFA) → `/admin`, Sign out (deletes DB session + Zitadel session), customer self-registration + Mailpit verification → `/dashboard`, Backblaze B2 (`lupora-festoug-media`, `us-west-004`) + Cloudflare `https://media.festoug.com` (`200 image/webp`, `cf-cache-status: HIT`, `x-content-type-options: nosniff`, zero `x-bz-*` headers), `pnpm build`, `tsc --noEmit`, `eslint` (0 warnings), `pnpm test` (27/27), and local `docker build` + Alpine `sharp` WebP smoke test.
-- **Next:** Start **Step 4** (deploy Zitadel at `zit.luporatech.com` with `EMAIL_VERIFICATION=true` + Umami at `stats.luporatech.com` on `luporatech-vps01`). Note open item: check Resend's domain allowance before Step 4 SMTP setup (and optional quick "Forgot password?" test in local Login V2).
+- **Steps 1–3 (Cloudflare DNS/DNSSEC, Local Zitadel, OIDC + Backblaze B2 + Docker):** Merged via PR #56 (`897d0d4`) and PR #57 (`f1183d8`).
+- **Step 4 (Zitadel & Umami on `luporatech-vps01`):**
+  - **Zitadel v4.20.8** (`/opt/lupora/zitadel`, `https://zit.luporatech.com`): `zitadel-api` (1g), `zitadel-login` (512m, `EMAIL_VERIFICATION=true`), `zitadel-db` (postgres:17-alpine, 512m, internal-only). Routed via `/etc/dokploy/traefik/dynamic/zitadel.yml` (`h2c`, `crowdsec-bouncer`, `lupora-aop@file`, existing 15-year `*.luporatech.com` Origin CA cert). `/ui/console` gated by Cloudflare Access (`Festo Only`).
+  - Configured & verified in `zitadel-db`: `Admin` (`IAM_OWNER`, TOTP ready, login org `404163106596519939`), `zitadel-admin` deactivated, `Lupora` org (`404179038593089539`, default), `festo.admin` (`admin` role on `festoug`, TOTP ready), app `festoug-web` (`404198551602659331`, Web / CODE Basic, dev mode OFF), Forest Luxe branding, instance/org login & lockout policies, and **Resend SMTP** (`Resend FestoUG`, `smtp.resend.com:587`, TLS ON, `noreply@festoug.com`, test email verified).
+  - **Umami v3.5.1** (`/opt/lupora/umami`, `https://stats.luporatech.com`): `umami` (512m, `TRACKER_SCRIPT_NAME=pulse.js`, `CLIENT_IP_HEADER=cf-connecting-ip`) + `umami-db` (postgres:17-alpine, 512m, internal-only). Routed via `/etc/dokploy/traefik/dynamic/umami.yml` (`crowdsec-bouncer`, `lupora-aop@file`), dashboard behind Cloudflare Access (`Festo Only`) with public Bypass on `/pulse.js` and `/api/send`. Default password changed; `FestoUG` (`www.festoug.com`, Website ID `fe85ddcc-8492-4d51-9df4-c6d002f01c2f`) live and counting real visitors with GeoIP.
+- **Steps 5–6 (`festoug.com` live on `luporatech-vps01`):**
+  - **App stack** (`/opt/lupora/festoug`, `ghcr.io/festo-wampamba/festoug:latest`): `festoug-web` (1g) + `festoug-db` (postgres:17-alpine, 512m, internal-only). Routed via `/etc/dokploy/traefik/dynamic/festoug.yml` + `tls-festoug.yml` (15-year Cloudflare Origin CA cert + per-hostname AOP client cert for `www.festoug.com` & `staging.festoug.com` + `crowdsec-bouncer`). Apex `festoug.com/*` → `301` → `https://www.festoug.com/*` via Cloudflare Redirect Rule.
+  - **Data & media migration:** Full production Neon Postgres dump restored into VPS `festoug-db` with Drizzle migrations `0001` & `0002` applied (exact 1:1 counts: 6 users, 6 projects, 1 product, 11 blog posts, 5 testimonials, 4 services, 2 inquiries). All 5 legacy `res.cloudinary.com` images migrated to WebP in Backblaze B2 (`lupora-festoug-media`, `https://media.festoug.com/migrated/...webp`, `remaining_cloudinary = 0`, legacy Cloudinary host removed from `next.config.ts` in PR #57).
+  - **Ops & resource footprint:** All 7 new containers total **~615 MiB RAM** (4.8 GiB available RAM, 125 GiB free disk). Daily 09:00 EAT cron (`/opt/lupora/festoug/run-trial-cron.sh`) verified firing on schedule (`2026-12-21T06:00:02Z HTTP 200`). Nightly `lupora-db-dumps.sh` verified dumping `festoug-db` (17K), `zitadel-db` (128K), and `umami-db` (9.0K) cleanly into `/var/backups/lupora-restic-staging/databases` (12/12 DB containers OK). Direct-IP AOP negative controls verified blocked (`AOP_BLOCKED_OK`) on `www.festoug.com`, `zit.luporatech.com`, and `stats.luporatech.com`.
+- **Step 7 (Quiet-week clean-up, awaiting Festo's confirmation):**
+  - Re-baseline `lupora-aop-watch.sh` for `festoug.yml:2`, `umami.yml:1`, `zitadel.yml:4`; store `/opt/lupora/umami/.env` & Umami admin password in Infisical.
+  - After a quiet week: disable/delete Vercel project & Neon Launch plan, turn on Cloudflare HSTS, optionally add Uptime Kuma/UptimeRobot monitors for `zit.luporatech.com` & `stats.luporatech.com`, delete temporary `festoug-aop-upload` Cloudflare token & local scratch DB dump.
+  - Post-migration UX backlog: add show/hide password eye icon to Login V2; optionally configure Google/GitHub IdPs in `Lupora`.
 
 ## 6. Verification commands (run with the sandbox disabled)
 

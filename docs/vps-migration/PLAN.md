@@ -1,7 +1,6 @@
 # festoug.com: move to luporatech-vps01 with Zitadel login
 
-Status: plan, not started. Written 25 Nov 2026, updated 26 Nov with Festo's
-decisions. Sources: the Lupora runbooks (July 22 main runbook, Addendum A of
+Status: **LIVE on `luporatech-vps01` (Steps 0–6 complete, verified 2026-12-22; Step 7 quiet-week clean-up pending Festo's sign-off).** Written 25 Nov 2026, updated 22 Dec 2026 with final verified production state. Sources: the Lupora runbooks (July 22 main runbook, Addendum A of
 Aug 8, the Phases 3–4 addendum, the Nov 21–25 session report), the ZITADEL
 v4 docs, this codebase, and live `free -h` / `docker stats` output from the
 server.
@@ -407,7 +406,9 @@ available**, swap 1.6 of 4 GB in use.
 
 Leaves about 4.5 GB available, more once builds move off the server.
 
-## Open items
+## Open items & post-migration clean-up (Step 7)
 
-1. Resend's domain allowance, before choosing Zitadel's email sender (check at start of Step 4).
-2. Confirm on the local Zitadel that password reset works in Login V2 without the console (optional quick check).
+1. ~~Resend's domain allowance, before choosing Zitadel's email sender~~ — **Resolved (2026-12-20):** root `festoug.com` verified in Resend (`festoug2` workspace); Zitadel SMTP (`Resend FestoUG`, `smtp.resend.com:587`, TLS ON, `noreply@festoug.com`) tested and active, and `festoug-web` configured with `RESEND_FROM_EMAIL=FestoUG <noreply@festoug.com>`.
+2. Re-baseline `/usr/local/bin/lupora-aop-watch.sh` for the 3 new hardened Traefik files (`festoug.yml:2`, `umami.yml:1`, `zitadel.yml:4`) and save `/opt/lupora/umami/.env` + Umami admin password in Infisical.
+3. After a quiet week (with Festo's confirmation): downgrade/delete the Neon project and Vercel deployment, enable Cloudflare HSTS, optionally swap Resend API key to a `Sending access`-only key scoped to `festoug.com`, and delete local scratch DB dumps.
+4. Post-migration UX backlog: add a show/hide password eye icon toggle to Login V2, and optionally wire Google + GitHub Identity Providers in `Lupora → Settings → Identity Providers` (`https://zit.luporatech.com/idps/callback`).
