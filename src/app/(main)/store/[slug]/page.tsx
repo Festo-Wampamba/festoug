@@ -185,7 +185,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             </h2>
             {product.description ? (
               <div
-                className="prose prose-invert prose-orange max-w-none text-light-gray font-light leading-relaxed prose-a:text-orange-yellow-crayola prose-a:underline hover:prose-a:text-orange-yellow-crayola/80"
+                className="prose dark:prose-invert max-w-none text-muted-foreground font-light leading-relaxed prose-headings:text-foreground prose-strong:text-foreground prose-a:text-primary prose-a:underline hover:prose-a:opacity-80"
                 dangerouslySetInnerHTML={{ __html: sanitizeHtml(product.description) }}
               />
             ) : (

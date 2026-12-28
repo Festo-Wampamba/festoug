@@ -80,7 +80,7 @@ export default async function AdminProductsPage() {
                     <td className="px-6 py-4">
                       <span
                         className={`w-2.5 h-2.5 rounded-full inline-block ${
-                          product.isActive ? "bg-green-400" : "bg-red-400"
+                          product.isActive ? "bg-emerald-600 dark:bg-emerald-400" : "bg-red-600 dark:bg-red-400"
                         }`}
                       />
                     </td>

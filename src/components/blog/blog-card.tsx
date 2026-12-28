@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Star } from "lucide-react";
+import { resolveMediaUrl } from "@/lib/media-url";
 
 interface BlogCardProps {
   title: string;
@@ -21,7 +22,7 @@ export function BlogCard({ title, category, date, image, description, link, isFe
 
           <figure className="relative w-full aspect-video rounded-t-[14px] overflow-hidden bg-bg-gradient-onyx">
             <Image
-              src={image}
+              src={resolveMediaUrl(image, "/images/blog-placeholder.jpg")}
               alt={title}
               fill
               className="object-cover transition-transform duration-500 group-hover:scale-110"

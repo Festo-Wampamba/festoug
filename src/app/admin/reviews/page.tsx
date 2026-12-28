@@ -45,7 +45,7 @@ export default async function AdminReviewsPage({
           <h2 className="text-2xl font-bold text-white-2">
             Reviews Management
             {pendingCount > 0 && (
-              <span className="ml-3 text-sm bg-orange-400/10 text-orange-400 border border-orange-400/20 px-2.5 py-1 rounded-full">
+              <span className="ml-3 text-sm bg-orange-500/10 text-orange-700 dark:text-orange-400 border border-orange-500/25 px-2.5 py-1 rounded-full">
                 {pendingCount} pending
               </span>
             )}
@@ -102,10 +102,10 @@ export default async function AdminReviewsPage({
                     <span
                       className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${
                         review.status === "APPROVED"
-                          ? "bg-green-500/10 text-green-500 border border-green-500/20"
+                          ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25"
                           : review.status === "PENDING"
-                          ? "bg-orange-400/10 text-orange-400 border border-orange-400/20"
-                          : "bg-red-500/10 text-red-500 border border-red-500/20"
+                          ? "bg-orange-500/10 text-orange-700 dark:text-orange-400 border border-orange-500/25"
+                          : "bg-red-500/10 text-red-700 dark:text-red-400 border border-red-500/25"
                       }`}
                     >
                       {review.status}

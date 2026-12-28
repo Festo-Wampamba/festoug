@@ -13,15 +13,15 @@ export const metadata = { title: "Admin | Project Inquiries" };
 export const dynamic = "force-dynamic";
 
 const STATUS_COLORS: Record<string, string> = {
-  NEW:      "bg-orange-400/10 text-orange-400 border-orange-400/20",
-  REVIEWED: "bg-blue-500/10 text-blue-400 border-blue-500/20",
+  NEW:      "bg-orange-500/10 text-orange-700 dark:text-orange-400 border-orange-500/25",
+  REVIEWED: "bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/25",
   CLOSED:   "bg-jet text-light-gray-70 border-jet",
 };
 
 const PAYMENT_COLORS: Record<string, string> = {
   PENDING:          "bg-jet text-light-gray-70 border-jet",
-  DEPOSIT_RECEIVED: "bg-yellow-500/10 text-yellow-400 border-yellow-500/20",
-  PAID_IN_FULL:     "bg-green-500/10 text-green-400 border-green-500/20",
+  DEPOSIT_RECEIVED: "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/25",
+  PAID_IN_FULL:     "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/25",
 };
 
 const PAYMENT_LABELS: Record<string, string> = {
@@ -60,12 +60,12 @@ export default async function AdminInquiriesPage() {
             <p className="text-light-gray-70 text-sm mt-1 flex flex-wrap gap-x-3">
               <span>{allInquiries.length} total</span>
               {newCount > 0 ? (
-                <span className="text-orange-400 font-semibold">{newCount} new</span>
+                <span className="text-orange-700 dark:text-orange-400 font-semibold">{newCount} new</span>
               ) : (
                 <span>all reviewed</span>
               )}
               {unpaidCount > 0 && (
-                <span className="text-yellow-400 font-semibold">{unpaidCount} awaiting payment</span>
+                <span className="text-amber-700 dark:text-amber-400 font-semibold">{unpaidCount} awaiting payment</span>
               )}
             </p>
           </div>
@@ -130,7 +130,7 @@ export default async function AdminInquiriesPage() {
                     </div>
                     {inquiry.paymentNote && (
                       <div className="mt-3 bg-yellow-500/5 border border-yellow-500/20 rounded-xl px-4 py-3">
-                        <p className="text-xs text-yellow-400/70 uppercase tracking-wider mb-1">Payment Note</p>
+                        <p className="text-xs text-amber-700 dark:text-amber-400/80 uppercase tracking-wider mb-1">Payment Note</p>
                         <p className="text-light-gray text-sm">{inquiry.paymentNote}</p>
                       </div>
                     )}

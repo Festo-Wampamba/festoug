@@ -45,7 +45,7 @@ export default async function AdminBlogPage() {
                 <div className="flex-1 min-w-0 mr-4">
                   <div className="flex items-center gap-2 mb-1">
                     {post.isPublished ? (
-                      <Eye className="w-3.5 h-3.5 text-green-400 shrink-0" />
+                      <Eye className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                     ) : (
                       <EyeOff className="w-3.5 h-3.5 text-light-gray-70 shrink-0" />
                     )}
@@ -76,8 +76,8 @@ export default async function AdminBlogPage() {
                     <span
                       className={`text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded-full ${
                         post.isPublished
-                          ? "bg-green-500/10 text-green-400"
-                          : "bg-yellow-500/10 text-yellow-400"
+                          ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                          : "bg-amber-500/10 text-amber-700 dark:text-amber-400"
                       }`}
                     >
                       {post.isPublished ? "Published" : "Draft"}

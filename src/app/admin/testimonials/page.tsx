@@ -3,6 +3,7 @@ import { testimonials } from "@/lib/db/schema";
 import { asc } from "drizzle-orm";
 import Link from "next/link";
 import { Plus, Pencil, ChevronLeft } from "lucide-react";
+import { resolveMediaUrl } from "@/lib/media-url";
 
 export const metadata = { title: "Admin | Testimonials" };
 
@@ -77,7 +78,7 @@ export default async function AdminTestimonialsPage() {
                         {t.avatar && (
                           // eslint-disable-next-line @next/next/no-img-element -- arbitrary or blob: source; next/image allows Cloudinary only
                           <img
-                            src={t.avatar}
+                            src={resolveMediaUrl(t.avatar)}
                             alt={t.name}
                             className="w-8 h-8 rounded-full object-cover border border-jet"
                           />
@@ -108,7 +109,7 @@ export default async function AdminTestimonialsPage() {
                     <td className="px-6 py-4">
                       <span
                         className={`w-2.5 h-2.5 rounded-full inline-block ${
-                          t.isActive ? "bg-green-400" : "bg-red-400"
+                          t.isActive ? "bg-emerald-600 dark:bg-emerald-400" : "bg-red-600 dark:bg-red-400"
                         }`}
                       />
                     </td>

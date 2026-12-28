@@ -23,8 +23,8 @@ export default async function TrialSubscribePage({ searchParams }: Props) {
 
   if (!id) {
     return (
-      <div className="max-w-xl mx-auto text-center py-20">
-        <AlertTriangle className="w-10 h-10 text-orange-400 mx-auto mb-4" />
+      <div className="max-w-xl mx-auto px-5 sm:px-8 text-center py-20">
+        <AlertTriangle className="w-10 h-10 text-amber-700 dark:text-amber-400 mx-auto mb-4" />
         <h1 className="text-white-2 text-2xl font-semibold mb-3">Invalid link</h1>
         <p className="text-light-gray text-sm mb-6">This subscribe link is missing a trial ID.</p>
         <Link href="/services" className="text-orange-yellow-crayola hover:underline text-sm">← Back to Services</Link>
@@ -41,8 +41,8 @@ export default async function TrialSubscribePage({ searchParams }: Props) {
 
   if (!trial) {
     return (
-      <div className="max-w-xl mx-auto text-center py-20">
-        <AlertTriangle className="w-10 h-10 text-red-400 mx-auto mb-4" />
+      <div className="max-w-xl mx-auto px-5 sm:px-8 text-center py-20">
+        <AlertTriangle className="w-10 h-10 text-red-700 dark:text-red-400 mx-auto mb-4" />
         <h1 className="text-white-2 text-2xl font-semibold mb-3">Trial not found</h1>
         <p className="text-light-gray text-sm mb-6">This link doesn&apos;t match your account.</p>
         <Link href="/dashboard/subscription" className="text-orange-yellow-crayola hover:underline text-sm">Go to Dashboard →</Link>
@@ -56,13 +56,13 @@ export default async function TrialSubscribePage({ searchParams }: Props) {
 
   if (trial.status === "EXPIRED" || new Date() > trial.trialEndsAt) {
     return (
-      <div className="max-w-xl mx-auto text-center py-20">
-        <AlertTriangle className="w-10 h-10 text-orange-400 mx-auto mb-4" />
+      <div className="max-w-xl mx-auto px-5 sm:px-8 text-center py-20">
+        <AlertTriangle className="w-10 h-10 text-amber-700 dark:text-amber-400 mx-auto mb-4" />
         <h1 className="text-white-2 text-2xl font-semibold mb-3">Trial expired</h1>
         <p className="text-light-gray text-sm mb-6">Your 14-day trial has ended. Start a new trial to continue.</p>
         <Link
           href="/trial/onboarding"
-          className="inline-flex items-center justify-center bg-green-500 text-white px-6 py-3 rounded-xl font-medium hover:bg-green-600 transition-colors"
+          className="inline-flex items-center justify-center bg-primary text-primary-foreground px-6 py-3 rounded-full font-medium hover:opacity-90 transition-opacity"
         >
           Start a New Trial
         </Link>
@@ -84,8 +84,8 @@ export default async function TrialSubscribePage({ searchParams }: Props) {
     );
   } catch (err) {
     return (
-      <div className="max-w-xl mx-auto text-center py-20">
-        <AlertTriangle className="w-10 h-10 text-red-400 mx-auto mb-4" />
+      <div className="max-w-xl mx-auto px-5 sm:px-8 text-center py-20">
+        <AlertTriangle className="w-10 h-10 text-red-700 dark:text-red-400 mx-auto mb-4" />
         <h1 className="text-white-2 text-2xl font-semibold mb-3">Checkout unavailable</h1>
         <p className="text-light-gray text-sm mb-2">
           We couldn&apos;t generate your checkout link. This is usually a configuration issue on our end.
@@ -98,7 +98,7 @@ export default async function TrialSubscribePage({ searchParams }: Props) {
         </p>
         <Link
           href="/contact"
-          className="inline-flex items-center justify-center bg-green-500 text-white px-6 py-3 rounded-xl font-medium hover:bg-green-600 transition-colors"
+          className="inline-flex items-center justify-center bg-primary text-primary-foreground px-6 py-3 rounded-full font-medium hover:opacity-90 transition-opacity"
         >
           Contact Us →
         </Link>

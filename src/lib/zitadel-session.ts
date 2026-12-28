@@ -17,20 +17,20 @@ export function isCustomLoginEnabled(): boolean {
   );
 }
 
-function getZitadelBase(): { baseUrl: string; pat: string; orgId: string; hostHeader: string } {
+function getZitadelBase(): { baseUrl: string; pat: string; orgId: string; projectId: string } {
   const issuer = process.env.ZITADEL_ISSUER?.trim();
   const pat = process.env.ZITADEL_LOGIN_PAT?.trim();
   const orgId = process.env.ZITADEL_ORG_ID?.trim();
+  const projectId = process.env.ZITADEL_PROJECT_ID?.trim() ?? "";
   if (!issuer || !pat || !orgId) {
     throw new Error("ZITADEL_ISSUER, ZITADEL_LOGIN_PAT, and ZITADEL_ORG_ID are required.");
   }
-  const parsed = new URL(issuer);
   const internalUrl = process.env.ZITADEL_INTERNAL_API_URL?.trim();
   return {
     baseUrl: (internalUrl || issuer).replace(/\/+$/, ""),
     pat,
     orgId,
-    hostHeader: parsed.host,
+    projectId,
   };
 }
 
@@ -38,14 +38,14 @@ async function zitadelFetch<T>(
   path: string,
   init: { method?: string; body?: unknown } = {}
 ): Promise<{ ok: true; data: T } | { ok: false; status: number; message: string }> {
-  const { baseUrl, pat, hostHeader } = getZitadelBase();
+  const { baseUrl, pat } = getZitadelBase();
+  // Node fetch drops forbidden `Host` headers, so ZITADEL_INTERNAL_API_URL should only be
+  // set when pointing at a proxy that preserves the issuer Host; otherwise calls hit ZITADEL_ISSUER directly.
   const res = await fetch(`${baseUrl}${path}`, {
     method: init.method ?? "GET",
     headers: {
       Authorization: `Bearer ${pat}`,
       "Content-Type": "application/json",
-      Host: hostHeader,
-      "X-Forwarded-Proto": "https",
     },
     body: init.body !== undefined ? JSON.stringify(init.body) : undefined,
     cache: "no-store",
@@ -118,37 +118,50 @@ export async function getUserAuthMethods(userId: string): Promise<string[]> {
 }
 
 export async function hasAdminProjectGrant(userId: string): Promise<boolean> {
-  const { orgId } = getZitadelBase();
-  const res = await zitadelFetch<{ result?: Array<{ roleKeys?: string[]; state?: string }> }>(
-    "/management/v1/users/grants/_search",
-    {
-      method: "POST",
-      body: {
-        queries: [
-          { userIdQuery: { userId } },
-          { projectGrantQuery: undefined },
-        ],
-      },
-    }
-  );
+  const { orgId, projectId } = getZitadelBase();
+  // Fail closed when ZITADEL_PROJECT_ID is unset so an `admin` role on an unrelated
+  // Lupora Tech project in the same Zitadel instance can never grant FestoUG admin access.
+  if (!projectId) return false;
+
+  const res = await zitadelFetch<{
+    result?: Array<{ projectId?: string; roleKeys?: string[]; state?: string }>;
+  }>("/management/v1/users/grants/_search", {
+    method: "POST",
+    body: {
+      queries: [
+        { userIdQuery: { userId } },
+        { projectIdQuery: { projectId } },
+      ],
+    },
+  });
   if (!res.ok) {
     // Fallback: try v2/authorizations if management v1 isn't enabled
-    const v2 = await zitadelFetch<{ result?: Array<{ roles?: string[]; organizationId?: string }> }>(
-      "/v2/authorizations",
-      {
-        method: "POST",
-        body: {
-          filters: [
-            { userId: { id: userId } },
-            { organizationId: { id: orgId } },
-          ],
-        },
-      }
-    );
+    const v2 = await zitadelFetch<{
+      result?: Array<{ projectId?: string; roles?: string[]; organizationId?: string; state?: string }>;
+    }>("/v2/authorizations", {
+      method: "POST",
+      body: {
+        filters: [
+          { userId: { id: userId } },
+          { organizationId: { id: orgId } },
+          { projectId: { id: projectId } },
+        ],
+      },
+    });
     if (!v2.ok) return false;
-    return (v2.data.result ?? []).some((a) => (a.roles ?? []).includes("admin"));
+    return (v2.data.result ?? []).some(
+      (a) =>
+        a.projectId === projectId &&
+        (!a.state || a.state === "AUTHORIZATION_STATE_ACTIVE") &&
+        (a.roles ?? []).includes("admin")
+    );
   }
-  return (res.data.result ?? []).some((g) => (g.roleKeys ?? []).includes("admin"));
+  return (res.data.result ?? []).some(
+    (g) =>
+      g.projectId === projectId &&
+      g.state === "USER_GRANT_STATE_ACTIVE" &&
+      (g.roleKeys ?? []).includes("admin")
+  );
 }
 
 export async function createPasswordSession(loginName: string, password: string) {

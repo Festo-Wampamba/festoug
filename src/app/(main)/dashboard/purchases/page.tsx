@@ -4,6 +4,7 @@ import { orders, reviews } from "@/lib/db/schema";
 import { eq, desc } from "drizzle-orm";
 import { Download, ExternalLink, Star, Pencil } from "lucide-react";
 import Link from "next/link";
+import { resolveMediaUrl } from "@/lib/media-url";
 
 export const dynamic = "force-dynamic";
 
@@ -57,7 +58,7 @@ export default async function PurchasesPage() {
                   <div className="w-20 h-20 rounded-xl bg-eerie-black-2 border border-jet flex items-center justify-center shrink-0">
                     {product?.thumbnailUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element -- arbitrary or blob: source; next/image allows Cloudinary only
-                      <img src={product.thumbnailUrl} alt={product.name} className="w-full h-full object-cover rounded-xl" />
+                      <img src={resolveMediaUrl(product.thumbnailUrl)} alt={product.name} className="w-full h-full object-cover rounded-xl" />
                     ) : (
                       <span className="text-orange-yellow-crayola text-2xl font-bold">{product?.name.charAt(0)}</span>
                     )}
@@ -76,8 +77,8 @@ export default async function PurchasesPage() {
                     <div className="mt-3">
                       <span className={`px-3 py-1 rounded-full text-xs font-medium ${
                         isCompleted
-                          ? "bg-green-500/10 text-green-500 border border-green-500/20" 
-                          : "bg-orange-400/10 text-orange-400 border border-orange-400/20"
+                          ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25" 
+                          : "bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/25"
                       }`}>
                         {order.status}
                       </span>

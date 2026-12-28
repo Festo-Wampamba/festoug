@@ -8,7 +8,7 @@ export default function BannedPage() {
     <main className="min-h-dvh flex items-center justify-center bg-smoky-black p-6">
       <div className="max-w-md w-full text-center space-y-6">
         <div className="mx-auto w-20 h-20 rounded-full bg-red-500/10 flex items-center justify-center">
-          <Ban className="w-10 h-10 text-red-400" />
+          <Ban className="w-10 h-10 text-red-700 dark:text-red-400" />
         </div>
 
         <h1 className="text-white-2 text-2xl font-bold">Account Permanently Banned</h1>
@@ -19,7 +19,7 @@ export default function BannedPage() {
         </p>
 
         <div className="bg-red-500/5 border border-red-500/20 rounded-xl p-4">
-          <p className="text-red-400 text-sm">
+          <p className="text-red-700 dark:text-red-400 text-sm">
             If you believe this is an error, please contact support at{" "}
             <a href="mailto:support@festoug.com" className="underline font-medium">
               support@festoug.com

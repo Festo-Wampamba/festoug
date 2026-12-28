@@ -54,7 +54,7 @@ export function ReviewAdminActions({
         <button
           onClick={() => handleAction("APPROVED")}
           disabled={loading}
-          className="p-2 rounded-lg hover:bg-green-500/10 text-green-500 transition-colors"
+          className="p-2 rounded-lg hover:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 transition-colors"
           title="Approve"
         >
           <CheckCircle2 className="w-5 h-5" />
@@ -64,7 +64,7 @@ export function ReviewAdminActions({
         <button
           onClick={() => handleAction("REJECTED")}
           disabled={loading}
-          className="p-2 rounded-lg hover:bg-orange-400/10 text-orange-400 transition-colors"
+          className="p-2 rounded-lg hover:bg-orange-500/10 text-orange-700 dark:text-orange-400 transition-colors"
           title="Reject"
         >
           <XCircle className="w-5 h-5" />
@@ -73,7 +73,7 @@ export function ReviewAdminActions({
       <button
         onClick={() => handleAction("delete")}
         disabled={loading}
-        className="p-2 rounded-lg hover:bg-red-500/10 text-red-400 transition-colors"
+        className="p-2 rounded-lg hover:bg-red-500/10 text-red-700 dark:text-red-400 transition-colors"
         title="Delete"
       >
         <Trash2 className="w-5 h-5" />
