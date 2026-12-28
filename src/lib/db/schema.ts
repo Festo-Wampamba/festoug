@@ -57,6 +57,27 @@ export const subscriptionStatusEnum = pgEnum("subscription_status", [
   "CANCELLED",
   "EXPIRED",
 ]);
+export const projectStatusEnum = pgEnum("project_status", [
+  "SHIPPED",
+  "IN_PROGRESS",
+  "QUEUED",
+]);
+export const productAvailabilityEnum = pgEnum("product_availability", [
+  "AVAILABLE",
+  "COMING_SOON",
+]);
+export const skillLayerEnum = pgEnum("skill_layer", [
+  "apps",
+  "backend",
+  "infra",
+]);
+export const proofKindEnum = pgEnum("proof_kind", [
+  "Product",
+  "Client",
+  "Open source",
+  "Role",
+  "Coursework",
+]);
 
 // ─── Users & Sessions (Zitadel OIDC + hand-written cookie sessions) ──────────
 // uuid ids preserve the existing FK references from the app tables (orders,
@@ -115,8 +136,10 @@ export const products = pgTable(
     category: productCategoryEnum("category").default("OTHER").notNull(),
     variantId: text("variant_id"), // Lemon Squeezy Variant ID
     downloadUrl: text("download_url"),
+    previewUrl: text("preview_url"),
     thumbnailUrl: text("thumbnail_url"),
     screenshots: text("screenshots").array().default([]).notNull(),
+    availability: productAvailabilityEnum("availability").default("AVAILABLE").notNull(),
     isActive: boolean("is_active").default(true).notNull(),
     createdAt: timestamp("created_at").defaultNow().notNull(),
     updatedAt: timestamp("updated_at").defaultNow().notNull(),
@@ -197,8 +220,14 @@ export const projects = pgTable(
     title: text("title").notNull(),
     slug: text("slug").notNull().unique(),
     category: text("category").notNull(),
+    status: projectStatusEnum("status").default("SHIPPED").notNull(),
+    clientName: text("client_name"),
+    year: text("year"),
+    techStack: text("tech_stack").array().default([]).notNull(),
     image: text("image"),
-    description: text("description"),
+    description: text("description"), // What it does
+    aim: text("aim"), // Why it was built / problem solved
+    impact: text("impact"), // Concrete improvements & help provided to the client
     liveUrl: text("live_url"),
     repoUrl: text("repo_url"),
     isFeatured: boolean("is_featured").default(false).notNull(),
@@ -207,7 +236,96 @@ export const projects = pgTable(
     createdAt: timestamp("created_at").defaultNow().notNull(),
     updatedAt: timestamp("updated_at").defaultNow().notNull(),
   },
-  (t) => ({ slugIdx: index("project_slug_idx").on(t.slug) })
+  (t) => ({
+    slugIdx: index("project_slug_idx").on(t.slug),
+    statusIdx: index("project_status_idx").on(t.status),
+  })
+);
+
+// ─── Client Logos (verified clients only) ────────────────────────────────────
+export const clientLogos = pgTable("client_logo", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  name: text("name").notNull(),
+  logoUrl: text("logo_url").notNull(),
+  websiteUrl: text("website_url"),
+  wordmark: text("wordmark"),
+  sortOrder: integer("sort_order").default(0).notNull(),
+  isActive: boolean("is_active").default(true).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+// ─── Education Entries (dynamic resume CMS) ──────────────────────────────────
+export const educationEntries = pgTable("education", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  institution: text("institution").notNull(),
+  program: text("program").notNull(),
+  period: text("period").notNull(),
+  statusLabel: text("status_label"), // e.g. "In progress", "Completed"
+  description: text("description"),
+  sortOrder: integer("sort_order").default(0).notNull(),
+  isActive: boolean("is_active").default(true).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+// ─── Work Experience Entries (dynamic resume CMS) ────────────────────────────
+export const workExperiences = pgTable("work_experience", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  role: text("role").notNull(),
+  organization: text("organization").notNull(),
+  location: text("location"),
+  period: text("period").notNull(),
+  description: text("description"),
+  sortOrder: integer("sort_order").default(0).notNull(),
+  isActive: boolean("is_active").default(true).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+// ─── Skills & Skill Proofs (proof-backed, zero percentage bars) ──────────────
+export const skills = pgTable("skill", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  name: text("name").notNull().unique(),
+  layer: skillLayerEnum("layer").notNull(),
+  context: text("context").notNull(),
+  sortOrder: integer("sort_order").default(0).notNull(),
+  isActive: boolean("is_active").default(true).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const skillProofs = pgTable("skill_proof", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  title: text("title").notNull().unique(),
+  kind: proofKindEnum("kind").notNull(),
+  years: text("years").notNull(),
+  startYear: integer("start_year").notNull(),
+  summary: text("summary").notNull(),
+  liveUrl: text("live_url"),
+  codeUrl: text("code_url"),
+  projectId: uuid("project_id").references(() => projects.id, { onDelete: "set null" }),
+  sortOrder: integer("sort_order").default(0).notNull(),
+  isActive: boolean("is_active").default(true).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const skillProofLinks = pgTable(
+  "skill_proof_link",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    skillId: uuid("skill_id")
+      .notNull()
+      .references(() => skills.id, { onDelete: "cascade" }),
+    proofId: uuid("proof_id")
+      .notNull()
+      .references(() => skillProofs.id, { onDelete: "cascade" }),
+  },
+  (t) => ({
+    pairUniq: uniqueIndex("skill_proof_pair_uniq").on(t.skillId, t.proofId),
+    skillIdx: index("skill_proof_link_skill_idx").on(t.skillId),
+    proofIdx: index("skill_proof_link_proof_idx").on(t.proofId),
+  })
 );
 
 // ─── Testimonials ─────────────────────────────────────────────────────────────
@@ -504,4 +622,22 @@ export const maintenanceTrialsRelations = relations(maintenanceTrials, ({ one })
 export const subscriptionsRelations = relations(subscriptions, ({ one }) => ({
   user: one(users, { fields: [subscriptions.userId], references: [users.id] }),
   trial: one(maintenanceTrials, { fields: [subscriptions.trialId], references: [maintenanceTrials.id] }),
+}));
+
+export const projectsRelations = relations(projects, ({ many }) => ({
+  skillProofs: many(skillProofs),
+}));
+
+export const skillsRelations = relations(skills, ({ many }) => ({
+  proofLinks: many(skillProofLinks),
+}));
+
+export const skillProofsRelations = relations(skillProofs, ({ one, many }) => ({
+  project: one(projects, { fields: [skillProofs.projectId], references: [projects.id] }),
+  skillLinks: many(skillProofLinks),
+}));
+
+export const skillProofLinksRelations = relations(skillProofLinks, ({ one }) => ({
+  skill: one(skills, { fields: [skillProofLinks.skillId], references: [skills.id] }),
+  proof: one(skillProofs, { fields: [skillProofLinks.proofId], references: [skillProofs.id] }),
 }));

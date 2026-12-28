@@ -44,6 +44,7 @@ export default async function AdminPortfolioPage() {
               <thead>
                 <tr className="border-b border-jet text-light-gray-70 text-xs uppercase tracking-wider">
                   <th className="px-6 py-3">Title</th>
+                  <th className="px-6 py-3">Status</th>
                   <th className="px-6 py-3">Category</th>
                   <th className="px-6 py-3">Order</th>
                   <th className="px-6 py-3">Featured</th>
@@ -67,8 +68,21 @@ export default async function AdminPortfolioPage() {
                             {project.title}
                           </Link>
                         </p>
-                        <p className="text-light-gray-70 text-xs">{project.slug}</p>
+                        <p className="text-light-gray-70 text-xs">{project.clientName || project.slug}</p>
                       </div>
+                    </td>
+                    <td className="px-6 py-4">
+                      <span
+                        className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                          project.status === "SHIPPED"
+                            ? "bg-primary/15 text-primary"
+                            : project.status === "IN_PROGRESS"
+                              ? "bg-secondary text-secondary-foreground"
+                              : "bg-muted text-muted-foreground"
+                        }`}
+                      >
+                        {project.status === "SHIPPED" ? "Shipped" : project.status === "IN_PROGRESS" ? "In progress" : "Queued"}
+                      </span>
                     </td>
                     <td className="px-6 py-4">
                       <span className="bg-jet/60 text-light-gray text-xs font-medium px-2.5 py-1 rounded-full">

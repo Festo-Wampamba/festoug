@@ -41,8 +41,10 @@ export default async function EditProductPage({
           category: product.category,
           variantId: product.variantId || "",
           downloadUrl: product.downloadUrl || "",
+          previewUrl: product.previewUrl || "",
           thumbnailUrl: product.thumbnailUrl || "",
           screenshots: product.screenshots ?? [],
+          availability: product.availability,
           isActive: product.isActive,
         }}
       />

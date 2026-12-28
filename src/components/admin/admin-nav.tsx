@@ -15,6 +15,8 @@ import {
   MessageSquareQuote,
   RefreshCw,
   Inbox,
+  Building2,
+  GraduationCap,
   type LucideIcon,
 } from "lucide-react";
 
@@ -40,7 +42,9 @@ const NAV_GROUPS: { label: string | null; items: NavItem[] }[] = [
     items: [
       { label: "Blog", href: "/admin/blog", icon: FileText },
       { label: "Portfolio", href: "/admin/portfolio", icon: FolderKanban },
+      { label: "Clients", href: "/admin/clients", icon: Building2 },
       { label: "Testimonials", href: "/admin/testimonials", icon: MessageSquareQuote },
+      { label: "Resume & Skills", href: "/admin/resume", icon: GraduationCap },
     ],
   },
 ];

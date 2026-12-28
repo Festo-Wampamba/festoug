@@ -16,8 +16,10 @@ export const productSchema = z.object({
   category: z.enum(["SCRIPT", "TEMPLATE", "PLUGIN", "SERVICE", "OTHER"]),
   variantId: z.string().max(100).nullable().optional(),
   downloadUrl: z.string().url("Must be a valid URL").max(500).nullable().optional(),
+  previewUrl: z.string().url("Must be a valid URL").max(500).nullable().optional(),
   thumbnailUrl: z.string().max(500).nullable().optional(),
   screenshots: z.array(z.string().url()).optional().default([]),
+  availability: z.enum(["AVAILABLE", "COMING_SOON"]).optional().default("AVAILABLE"),
   isActive: z.boolean().optional().default(true),
 });
 
@@ -70,7 +72,13 @@ export const projectSchema = z.object({
     .min(1, "Slug is required")
     .max(200)
     .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Slug must be lowercase alphanumeric with hyphens"),
+  status: z.enum(["SHIPPED", "IN_PROGRESS", "QUEUED"]).optional().default("SHIPPED"),
+  clientName: z.string().max(150).nullable().optional(),
+  year: z.string().max(40).nullable().optional(),
+  techStack: z.array(z.string().trim().min(1).max(40)).max(20).optional().default([]),
   description: z.string().max(5000).nullable().optional(),
+  aim: z.string().max(3000).nullable().optional(),
+  impact: z.string().max(3000).nullable().optional(),
   image: z.string().max(500).nullable().optional(),
   liveUrl: z.string().max(500).nullable().optional(),
   repoUrl: z.string().max(500).nullable().optional(),
@@ -81,6 +89,72 @@ export const projectSchema = z.object({
 });
 
 export type ProjectInput = z.infer<typeof projectSchema>;
+
+// ─── Client Logo Schemas ─────────────────────────────────────────────────────
+
+export const clientLogoSchema = z.object({
+  name: z.string().min(1, "Name is required").max(120).trim(),
+  logoUrl: z.string().min(1, "Logo URL is required").max(500).trim(),
+  websiteUrl: z.string().max(500).nullable().optional(),
+  wordmark: z.string().max(120).nullable().optional(),
+  sortOrder: z.number().int().optional().default(0),
+  isActive: z.boolean().optional().default(true),
+});
+
+export type ClientLogoInput = z.infer<typeof clientLogoSchema>;
+
+// ─── Resume Schemas (Education, Work Experience, Skills & Proofs) ────────────
+
+export const educationSchema = z.object({
+  institution: z.string().min(1, "Institution is required").max(200).trim(),
+  program: z.string().min(1, "Program is required").max(200).trim(),
+  period: z.string().min(1, "Period is required").max(80).trim(),
+  statusLabel: z.string().max(60).nullable().optional(),
+  description: z.string().max(3000).nullable().optional(),
+  sortOrder: z.number().int().optional().default(0),
+  isActive: z.boolean().optional().default(true),
+});
+
+export type EducationInput = z.infer<typeof educationSchema>;
+
+export const workExperienceSchema = z.object({
+  role: z.string().min(1, "Role is required").max(150).trim(),
+  organization: z.string().min(1, "Organization is required").max(200).trim(),
+  location: z.string().max(120).nullable().optional(),
+  period: z.string().min(1, "Period is required").max(80).trim(),
+  description: z.string().max(4000).nullable().optional(),
+  sortOrder: z.number().int().optional().default(0),
+  isActive: z.boolean().optional().default(true),
+});
+
+export type WorkExperienceInput = z.infer<typeof workExperienceSchema>;
+
+export const skillSchema = z.object({
+  name: z.string().min(1, "Skill name is required").max(100).trim(),
+  layer: z.enum(["apps", "backend", "infra"]),
+  context: z.string().min(1, "Context is required").max(500).trim(),
+  sortOrder: z.number().int().optional().default(0),
+  isActive: z.boolean().optional().default(true),
+  proofIds: z.array(z.string().uuid()).optional(),
+});
+
+export type SkillInput = z.infer<typeof skillSchema>;
+
+export const skillProofSchema = z.object({
+  title: z.string().min(1, "Proof title is required").max(150).trim(),
+  kind: z.enum(["Product", "Client", "Open source", "Role", "Coursework"]),
+  years: z.string().min(1, "Years label is required").max(40).trim(),
+  startYear: z.number().int().min(2000).max(2100),
+  summary: z.string().min(1, "Summary is required").max(500).trim(),
+  liveUrl: z.string().max(500).nullable().optional(),
+  codeUrl: z.string().max(500).nullable().optional(),
+  projectId: z.string().uuid().nullable().optional(),
+  sortOrder: z.number().int().optional().default(0),
+  isActive: z.boolean().optional().default(true),
+  skillIds: z.array(z.string().uuid()).optional(),
+});
+
+export type SkillProofInput = z.infer<typeof skillProofSchema>;
 
 // ─── Testimonial Schemas ────────────────────────────────────────────────────
 

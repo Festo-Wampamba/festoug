@@ -24,7 +24,7 @@ export default async function BlogPage(props: { searchParams?: Promise<{ page?: 
   const posts = await getPublishedPosts(postsPerPage, offset);
 
   return (
-    <div>
+    <div className="mx-auto max-w-[1280px] px-5 py-12 sm:px-8 sm:py-16">
       <header className="mb-8 relative pb-[15px]">
         <h1 className="text-white-2 text-[32px] font-semibold capitalize tracking-tight">
           Blog

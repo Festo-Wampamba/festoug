@@ -15,8 +15,10 @@ interface ProductFormProps {
     category: string;
     variantId: string;
     downloadUrl: string;
+    previewUrl?: string;
     thumbnailUrl: string;
     screenshots: string[];
+    availability?: "AVAILABLE" | "COMING_SOON";
     isActive: boolean;
   };
 }
@@ -125,8 +127,10 @@ export function ProductForm({ initialData }: ProductFormProps) {
       category: fd.get("category"),
       variantId: fd.get("variantId") || null,
       downloadUrl: fd.get("downloadUrl") || null,
+      previewUrl: fd.get("previewUrl") || null,
       thumbnailUrl: thumbnailUrl || null,
       screenshots,
+      availability: (fd.get("availability") as "AVAILABLE" | "COMING_SOON") || "AVAILABLE",
       isActive: fd.get("isActive") === "on",
     };
 
@@ -370,6 +374,35 @@ export function ProductForm({ initialData }: ProductFormProps) {
               {uploadingShot ? "Uploading…" : "Add"}
             </span>
           </button>
+        </div>
+      </div>
+
+      {/* Availability + Preview URL + Download URL */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div>
+          <label htmlFor="product-availability" className="text-light-gray text-xs font-medium uppercase tracking-wider mb-1.5 block">
+            Availability
+          </label>
+          <select
+            id="product-availability"
+            name="availability"
+            defaultValue={initialData?.availability || "AVAILABLE"}
+            className={inputClass}
+          >
+            <option value="AVAILABLE" className="bg-card">Available to buy</option>
+            <option value="COMING_SOON" className="bg-card">Coming soon (Early access)</option>
+          </select>
+        </div>
+        <div>
+          <label className="text-light-gray text-xs font-medium uppercase tracking-wider mb-1.5 block">
+            Live Preview URL
+          </label>
+          <input
+            name="previewUrl"
+            defaultValue={initialData?.previewUrl}
+            className={inputClass}
+            placeholder="https://..."
+          />
         </div>
       </div>
 
