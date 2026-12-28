@@ -343,7 +343,7 @@ async function main() {
   if (!url) throw new Error("DATABASE_URL is required");
 
   console.log(`Mode: ${APPLY ? "APPLY (writing changes)" : "DRY RUN (no changes written)"}`);
-  console.log(`Will remove ${DEMO_PROJECT_SLUGS.length} demo projects, ${DEMO_PRODUCT_SLUGS.length} demo products, and clear unverified demo testimonials.`);
+  console.log(`Will remove ${DEMO_PROJECT_SLUGS.length} demo projects and ${DEMO_PRODUCT_SLUGS.length} demo products (preserving all existing verified testimonials).`);
   console.log(`Will upsert ${REAL_PROJECTS.length} shipped case studies, ${REAL_CLIENTS.length} verified client logos, ${REAL_PRODUCTS.length} coming-soon templates, ${REAL_EDUCATION.length} education entries, ${REAL_EXPERIENCE.length} work roles, ${REAL_PROOFS.length} skill proofs, and ${REAL_SKILLS.length} skills.`);
 
   if (!APPLY) return;
@@ -357,9 +357,8 @@ async function main() {
       await tx.delete(schema.projects).where(inArray(schema.projects.slug, DEMO_PROJECT_SLUGS));
       await tx.delete(schema.products).where(inArray(schema.products.slug, DEMO_PRODUCT_SLUGS));
 
-      // 2. Purge demo testimonials (unverified placeholders) — real ones can be added in /admin/testimonials
-      const demoNames = ["Edrine K", "Kamariza Hellena", "Jenny Eden", "Bakeine Grace", "Danie T"];
-      await tx.delete(schema.testimonials).where(inArray(schema.testimonials.name, demoNames));
+      // 2. Preserve existing testimonials — Festo confirmed all 5 current rows are real clients.
+      // (Manage or edit quotes anytime in /admin/testimonials.)
 
       // 3. Upsert real shipped Case Studies
       const projectIdBySlug = new Map<string, string>();
