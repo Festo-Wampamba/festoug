@@ -9,8 +9,11 @@ import { createSession, isHttpsOrigin, setSessionCookie } from "@/lib/session";
 import {
   createPasswordSession,
   findHumanByEmail,
+  findHumanByUsername,
   getMfaTxCookieName,
+  getSessionInfo,
   getUserAuthMethods,
+  getUserById,
   isCustomLoginEnabled,
   MFA_TX_TTL_SECONDS,
   sealMfaChallenge,
@@ -41,8 +44,10 @@ export async function POST(req: NextRequest) {
   const identifier = parsed.data.email.toLowerCase();
   const callbackUrl = safeCallbackUrl(parsed.data.callbackUrl);
 
-  // If the visitor typed an email, look up the matching human in the Lupora org first.
-  const human = identifier.includes("@") ? await findHumanByEmail(identifier) : null;
+  // Support signing in with either email or Zitadel username (e.g. `festo.admin`).
+  const human = identifier.includes("@")
+    ? await findHumanByEmail(identifier)
+    : await findHumanByUsername(identifier);
   const loginName = human?.username || identifier;
 
   const sessionRes = await createPasswordSession(loginName, parsed.data.password);
@@ -50,7 +55,12 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid email or password." }, { status: 401 });
   }
 
-  const targetUser = human ?? (await findHumanByEmail(identifier));
+  let targetUser = human;
+  if (!targetUser?.userId) {
+    const info = await getSessionInfo(sessionRes.data.sessionId);
+    const uid = info.ok ? info.data.session?.factors?.user?.id : undefined;
+    if (uid) targetUser = await getUserById(uid);
+  }
   if (!targetUser?.userId) {
     return NextResponse.json({ error: "Invalid email or password." }, { status: 401 });
   }

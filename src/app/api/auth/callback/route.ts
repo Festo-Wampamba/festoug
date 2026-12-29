@@ -34,8 +34,13 @@ export async function GET(req: NextRequest) {
     }
 
     const sealedCookie = req.cookies.get(getOidcTxCookieName())?.value;
+    if (!sealedCookie) {
+      console.warn("[auth/callback] missing OIDC transaction cookie:", getOidcTxCookieName());
+      return redirectError("callback");
+    }
     const result = await completeLoginCallback(req.nextUrl, sealedCookie);
     if (!result) {
+      console.warn("[auth/callback] completeLoginCallback returned null (expired/invalid tx or missing claims)");
       return redirectError("callback");
     }
 

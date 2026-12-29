@@ -14,7 +14,7 @@ festoug.com is a personal platform: portfolio + services showcase + digital stor
 
 ## Brand Personality
 
-Direct, engineered, grounded. Quiet confidence over flash: Forest Luxe palette (warm cream `#F3EAD4`/`#F6F3E8`, deep forest `#123B2C`, restrained brass gold `#B78B45`, night forest `#071F18` in dark mode), grid-locked `F>>` brand mark (Allan Peters story-first discipline), and Geist / Geist Mono typography. Copy in first person, direct and warm but never salesy. See `founder/brand.md` and `DESIGN.md` for full brand and design tokens.
+Direct, engineered, grounded. Quiet confidence over flash: Editorial 70/20/10 palette (warm ivory `#F6F2EA`, pure obsidian `#0A0A0B`, one deep emerald accent `#145C43` / `#29A87A`), the pure monochrome Sculpted Blade `F` emblem + wide-tracked `F E S T O U G` wordmark, and Instrument Serif / Inter / Geist Mono typography. Copy in first person, direct and warm but never salesy. See `founder/brand.md` and `DESIGN.md` for full brand and design tokens.
 
 ## Anti-references
 
@@ -28,7 +28,7 @@ Direct, engineered, grounded. Quiet confidence over flash: Forest Luxe palette (
 
 1. **The site is the work sample.** Every detail — loading states, motion easing, empty states — is evidence of how Festo builds for clients. Practice what you preach.
 2. **Motion is engineered, not decorated.** Purposeful, exponential-ease-out reveals that fit what they reveal; no uniform fade-on-scroll reflex; reduced-motion always honored.
-3. **One identity everywhere.** Forest Luxe tokens (`DESIGN.md`) and the `F>>` FestoUG brand mark (`founder/brand.md`) govern every surface — main pages, auth, store, dashboard, admin, and client collateral. Corporate blue and purple never sneak in.
+3. **One identity everywhere.** Editorial 70/20/10 tokens (`DESIGN.md`) and the monochrome Sculpted Blade `F` (`FESTOUG`) brand mark (`founder/brand.md`) govern every surface — main pages, auth, store, dashboard, admin, and client collateral. Corporate blue and purple never sneak in.
 4. **Show real proof, not claims.** Real projects (GitHub-sourced), real testimonials, concrete services. Replace self-ratings with verifiable substance.
 5. **Calm conversion.** Every page offers a quiet, obvious next step toward Get Started/Contact without shouting.
 

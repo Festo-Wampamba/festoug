@@ -7,15 +7,15 @@ description: Editorial 70/20/10 design system — warm ivory & pure obsidian wit
 
 The portfolio shows the same craft as the engineering work behind it. It borrows the calm editorial rhythm of human-designed hybrid portfolio and studio sites: full-bleed warm ivory and pure obsidian bands, expressive serif headlines paired with crisp neo-grotesque body copy, real project screenshots, verifiable proofs, and zero fabricated metrics or robotic lighting effects.
 
-## Brand mark and interlocking rings motif
+## Brand mark — Sculpted Blade `F`
 
-- **Primary symbol (Interlock Coupling):** Two precision overlapping circles (`C1(24,32,r=16)` and `C2(40,32,r=16)`) meeting in an exact Vesica Piscis lens with a crisp vertical diamond core (`public/brand/logo-mark.svg`, React components `<BrandMark />` and `<BrandLockup />` in `src/components/brand/brand-logo.tsx`). Represents Software + Infrastructure locked into one dependable system.
-- **Wordmark:** Outlined lowercase **`festoug.`** set in `League Spartan Bold` (SIL OFL 1.1) with a Brass Gold terminal period (`.`), inspired by the timeless geometric restraint of Mastercard and Intel — no literal letter monogram.
-- **Flat vector discipline:** Never add gradients, drop shadows, or glows to the mark. Light surfaces pair Forest `#123B2C` + Brass Gold `#B78B45` + Deep Pine lens `#08251D` + Cream core `#F6F3E8`; dark surfaces flip to Cream `#F6F3E8` + Light Gold `#D8B46A` + Mint lens `#A7F3D0` + Night Forest core `#071F18`. Single-color print uses the solid-disc + stroked-ring monochrome master.
+- **Primary symbol (Sculpted Blade `F`):** Pure monochrome aerospace-precision uppercase `F` built from three clean cubic-Bézier shapes on a `64×64` grid (`public/brand/logo-mark.svg`, React components `<BrandMark />` and `<BrandLockup />` in `src/components/brand/brand-logo.tsx`): arched floating crown wing, nested upper spine, and sweeping forward mid-blade tapering smoothly to a razor point.
+- **Wordmark:** Wide-tracked uppercase **`F E S T O U G`** outlined from `League Spartan SemiBold` (SIL OFL 1.1).
+- **Single-color discipline:** Never add gradients, drop shadows, or glows to the mark. Use `#111110` (Obsidian) on light surfaces, `#F5F3EF` (Alabaster) on dark surfaces, `currentColor` inside theme-aware UI, and Alabaster on a `#145C43` (Deep Emerald) rounded tile for app icons and browser favicons.
 
 ## 70 / 20 / 10 Palette — Pure Dark Mode + One Emerald Accent
 
-One single accent color (**Emerald**, aligned with the `festoug.` brand and the ByZagid palette swatch) carries every brand highlight. Dark mode is **pure neutral obsidian** (`#0A0A0B`), never green-tinted.
+One single accent color (**Emerald**, aligned with the `FESTOUG` brand and the ByZagid palette swatch) carries every brand highlight. Dark mode is **pure neutral obsidian** (`#0A0A0B`), never green-tinted.
 
 - **70%** calm primary canvas (warm ivory in light mode; pure obsidian in dark mode)
 - **20%** neutral contrast structure (crisp white/charcoal surfaces, ink text, hairlines, high-contrast bands, footer)
@@ -48,10 +48,10 @@ Semantic Tailwind tokens (`background`, `foreground`, `card`, `primary`, `primar
 
 ## Layout & Anti-Robotic Discipline
 
-- **Full-width editorial layout on public pages:** No outer boxed `.glass-panel` shell and no permanent left sidebar card. Clean sticky top navbar (`festoug.` Interlock lockup left · `Home · Work · Services · Resume · More ▾` center · `Let's Talk →` pill + theme toggle + account icon right).
-- **Alternating calm bands on Home:** Warm ivory canvas interspersed with crisp obsidian charcoal bands (Skills/Impact strip, Footer) — zero neon gradients, zero radial glows, zero spotlight-tracking box borders.
+- **Signature sidebar + floating pill navbar layout:** Keeps Festo's left profile sidebar and main `.glass-panel` (with Clear Liquid Glass specular refraction rims in pure obsidian dark mode), paired with a clean 2-column Case Studies grid (real covers, Aim/Impact detail pages) and the pure-obsidian Production Stack / Tools band.
+- **Alternating calm bands inside the main panel:** Warm ivory canvas in light mode and pure obsidian `#0A0A0B` in dark mode with crisp hairline borders and zero robotic spotlight-tracking cursor glows or idle icon loops.
 - **No fake claims or clichés:** Zero self-rated skill percentage bars, zero fabricated counters (`50+`, `200%`, `98%`), zero generic `Client 1–6` logos. Every **Skill** links to a real **Skill Proof**; every **Case Study** states *What it does*, *Aim*, and *Client Impact*; `QUEUED` work sits cleanly in its own compact strip below `SHIPPED` work.
-- **Human-crafted Login UI (`/auth/signin`):** Full-bleed golden-hour architectural forest cabin photograph (`/brand/login-cabin-backdrop.webp`) with a single centered dark frosted-glass card, the Interlock Coupling tile mark, `Sign In` / `Sign Up` underline tabs, leading mail/lock icons, inline **show/hide password eye toggle**, warm cream `#EFECE6` solid primary button, and outlined OAuth triggers — powered directly by Zitadel Session API v2 (see `docs/adr/0002-custom-login-ui-session-api.md`).
+- **iOS Clear Liquid Glass Login UI (`/auth/signin`):** Full-viewport blurred transparent surface adapting to light and pure dark mode (zero forest photo), glowing specular-rimmed `.liquid-glass` card, Sculpted Blade `F` mark, `Sign In` / `Sign Up` underline tabs, inline **show/hide password eye toggle**, Forgot password, TOTP step, and Google/GitHub triggers — powered directly by Zitadel Session API v2 once `ZITADEL_LOGIN_PAT` and `ZITADEL_PROJECT_ID` are set (see `docs/adr/0002-custom-login-ui-session-api.md`).
 
 ## Motion & Accessibility
 
