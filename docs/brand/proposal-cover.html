@@ -3,25 +3,26 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>FestoUG — Client Proposal Template (A4)</title>
+  <title>FESTOUG — Client Proposal Template (A4)</title>
   <style>
     :root {
-      --brand-forest: #123B2C;
-      --brand-forest-mid: #1B4E3B;
-      --brand-cream: #F6F3E8;
-      --brand-ivory: #FFFDF7;
-      --brand-sage: #E4ECDD;
-      --brand-ink: #08251D;
-      --brand-muted: #465A50;
-      --brand-border: #D3C6A7;
-      --brand-gold: #B78B45;
-      --brand-mint: #A7F3D0;
+      --obsidian: #0A0A0B;
+      --obsidian-ink: #111110;
+      --ivory: #F6F2EA;
+      --surface: #FFFFFF;
+      --alabaster: #F5F3EF;
+      --emerald: #145C43;
+      --emerald-bright: #29A87A;
+      --emerald-soft: #E7F2EC;
+      --muted: #52524E;
+      --muted-dark: #A1A1AA;
+      --border: #E4DDD0;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: "Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #E8E2D2;
-      color: var(--brand-ink);
+      font-family: "Helvetica Neue", Inter, system-ui, -apple-system, sans-serif;
+      background: #E8E2D6;
+      color: var(--obsidian-ink);
       padding: 32px 16px;
       display: flex;
       flex-direction: column;
@@ -33,22 +34,24 @@
       width: 210mm;
       min-height: 297mm;
       overflow: hidden;
-      box-shadow: 0 24px 60px -28px rgba(8, 37, 29, 0.35);
+      box-shadow: 0 24px 60px -28px rgba(10, 10, 11, 0.38);
     }
-    /* PAGE 1 — COVER */
+    /* PAGE 1 — PURE OBSIDIAN COVER */
     .cover {
-      background: var(--brand-forest);
-      color: var(--brand-cream);
+      background: var(--obsidian);
+      color: var(--alabaster);
       padding: 22mm 20mm;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      border-bottom: 2.5mm solid var(--emerald);
     }
-    .cover-chevrons {
+    .cover-watermark {
       position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      right: -28mm;
+      top: 40mm;
+      width: 175mm;
+      height: 175mm;
       pointer-events: none;
     }
     .cover-header, .cover-hero, .cover-footer { position: relative; z-index: 1; }
@@ -57,14 +60,14 @@
       align-items: center;
       justify-content: space-between;
     }
-    .cover-lockup { height: 14mm; width: auto; }
+    .cover-lockup { height: 13mm; width: auto; }
     .doc-tag {
       font-family: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
       font-size: 9pt;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--brand-mint);
-      border: 1px solid rgba(167, 243, 208, 0.3);
+      color: var(--emerald-bright);
+      border: 1px solid rgba(41, 168, 122, 0.35);
       padding: 2mm 4mm;
       border-radius: 2mm;
     }
@@ -72,10 +75,10 @@
       max-width: 132mm;
       margin-top: 24mm;
     }
-    .gold-rule {
-      width: 24mm;
+    .emerald-rule {
+      width: 22mm;
       height: 1mm;
-      background: var(--brand-gold);
+      background: var(--emerald-bright);
       margin-bottom: 10mm;
     }
     .cover-eyebrow {
@@ -83,7 +86,7 @@
       font-size: 9.5pt;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--brand-mint);
+      color: var(--emerald-bright);
       margin-bottom: 5mm;
     }
     .cover-title {
@@ -91,17 +94,17 @@
       font-weight: 700;
       line-height: 1.12;
       letter-spacing: -0.03em;
-      color: var(--brand-cream);
+      color: var(--alabaster);
     }
     .cover-subtitle {
       margin-top: 7mm;
       font-size: 12.5pt;
       line-height: 1.6;
-      color: #C7D8CD;
+      color: var(--muted-dark);
       max-width: 118mm;
     }
     .cover-footer {
-      border-top: 1px solid rgba(246, 243, 232, 0.18);
+      border-top: 1px solid rgba(245, 243, 239, 0.14);
       padding-top: 8mm;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -113,15 +116,15 @@
       display: block;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: #9CB4A4;
+      color: var(--muted-dark);
       font-size: 7.5pt;
       margin-bottom: 1.5mm;
     }
-    .meta-v { color: var(--brand-cream); font-weight: 600; }
+    .meta-v { color: var(--alabaster); font-weight: 600; }
 
     /* PAGE 2 — INTERIOR SCOPE SAMPLE */
     .interior {
-      background: var(--brand-ivory);
+      background: var(--surface);
       padding: 18mm 20mm 22mm;
       display: flex;
       flex-direction: column;
@@ -131,14 +134,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid var(--brand-border);
+      border-bottom: 1px solid var(--border);
       padding-bottom: 5mm;
       margin-bottom: 10mm;
     }
     .int-header-title {
       font-family: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
       font-size: 8.5pt;
-      color: var(--brand-muted);
+      color: var(--muted);
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
@@ -146,14 +149,14 @@
     .int-section h2 {
       font-size: 13pt;
       font-weight: 700;
-      color: var(--brand-forest);
+      color: var(--obsidian-ink);
       letter-spacing: -0.02em;
       margin-bottom: 3mm;
     }
     .int-section p {
       font-size: 10pt;
       line-height: 1.65;
-      color: var(--brand-ink);
+      color: var(--obsidian-ink);
     }
     .scope-table {
       width: 100%;
@@ -163,25 +166,25 @@
     }
     .scope-table th {
       text-align: left;
-      background: var(--brand-sage);
-      color: var(--brand-forest);
+      background: var(--emerald-soft);
+      color: var(--emerald);
       font-weight: 600;
       padding: 3mm 3.5mm;
-      border-bottom: 1px solid var(--brand-border);
+      border-bottom: 1px solid var(--border);
     }
     .scope-table td {
       padding: 3.2mm 3.5mm;
-      border-bottom: 1px solid #E9E2CE;
+      border-bottom: 1px solid #EEE9DF;
       vertical-align: top;
     }
     .int-footer {
-      border-top: 1px solid var(--brand-border);
+      border-top: 1px solid var(--border);
       padding-top: 4mm;
       display: flex;
       justify-content: space-between;
       font-family: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
       font-size: 8pt;
-      color: var(--brand-muted);
+      color: var(--muted);
     }
     @page { size: A4; margin: 0; }
     @media print {
@@ -193,25 +196,26 @@
 <body>
   <!-- COVER PAGE -->
   <section class="page cover">
-    <svg class="cover-chevrons" viewBox="0 0 210 297" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-      <g fill="#1B4E3B" opacity="0.58">
-        <polygon points="118,0 144,0 218,148.5 144,297 118,297 192,148.5" />
-        <polygon points="164,0 190,0 264,148.5 190,297 164,297 238,148.5" />
+    <svg class="cover-watermark" viewBox="0 0 64 64" aria-hidden="true">
+      <g fill="#141417">
+        <path d="M9 13.8 C22.5 7.4, 41.5 7.4, 55 13.8 L51.4 19.8 C39.8 14.8, 24.2 14.8, 12.6 19.8 Z" />
+        <path d="M20.5 23.4 C28.8 20.6, 38.2 20.6, 46.8 22.8 C38.5 24.4, 31.8 26.2, 28.4 29.0 L28.4 31.0 L20.5 34.4 Z" />
+        <path d="M20.5 37.8 C24.2 34.0, 29.4 32.0, 35.8 32.0 L46.4 32.0 L43.0 38.6 L30.2 38.6 C29.0 38.6, 28.4 39.3, 28.4 40.6 L28.4 44.5 C28.4 50.8, 25.4 55.4, 20.5 58.6 Z" />
       </g>
     </svg>
 
     <header class="cover-header">
-      <img class="cover-lockup" src="../../public/brand/logo-lockup-horizontal-dark.svg" alt="FestoUG" />
+      <img class="cover-lockup" src="../../public/brand/logo-lockup-horizontal-dark.svg" alt="FESTOUG" />
       <span class="doc-tag">Proposal · v1.0</span>
     </header>
 
     <div class="cover-hero">
-      <div class="gold-rule"></div>
+      <div class="emerald-rule"></div>
       <div class="cover-eyebrow">Project Scope &amp; Architecture</div>
       <h1 class="cover-title">Software built around your business.</h1>
       <p class="cover-subtitle">
         Technical architecture, delivery milestones, and infrastructure plan prepared for
-        <strong>[Client Company Name]</strong>.
+        <strong style="color:#F5F3EF;">[Client Company Name]</strong>.
       </p>
     </div>
 
@@ -222,7 +226,7 @@
       </div>
       <div>
         <span class="meta-k">Prepared By</span>
-        <span class="meta-v">Festo Wampamba · FestoUG</span>
+        <span class="meta-v">Festo Wampamba · FESTOUG</span>
       </div>
       <div>
         <span class="meta-k">Date &amp; Web</span>
@@ -235,11 +239,12 @@
   <section class="page interior">
     <div>
       <header class="int-header">
-        <span class="int-header-title">FestoUG · Technical Proposal — [Project Name]</span>
-        <svg width="24" height="24" viewBox="0 0 64 64" aria-label="FestoUG">
-          <g fill="#123B2C">
-            <path d="M8 8H56V20H21V26H36L42 32L36 38H21V56H8Z" />
-            <path d="M43 26H50L56 32L50 38H43L49 32Z" />
+        <span class="int-header-title">FESTOUG · Technical Proposal — [Project Name]</span>
+        <svg width="26" height="26" viewBox="0 0 64 64" aria-label="FESTOUG">
+          <g fill="#111110">
+            <path d="M9 13.8 C22.5 7.4, 41.5 7.4, 55 13.8 L51.4 19.8 C39.8 14.8, 24.2 14.8, 12.6 19.8 Z" />
+            <path d="M20.5 23.4 C28.8 20.6, 38.2 20.6, 46.8 22.8 C38.5 24.4, 31.8 26.2, 28.4 29.0 L28.4 31.0 L20.5 34.4 Z" />
+            <path d="M20.5 37.8 C24.2 34.0, 29.4 32.0, 35.8 32.0 L46.4 32.0 L43.0 38.6 L30.2 38.6 C29.0 38.6, 28.4 39.3, 28.4 40.6 L28.4 44.5 C28.4 50.8, 25.4 55.4, 20.5 58.6 Z" />
           </g>
         </svg>
       </header>

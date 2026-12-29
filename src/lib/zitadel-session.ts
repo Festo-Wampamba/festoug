@@ -103,6 +103,21 @@ export async function findHumanByEmail(email: string): Promise<ZitadelUserRecord
   return res.data.result?.[0] ?? null;
 }
 
+export async function findHumanByUsername(username: string): Promise<ZitadelUserRecord | null> {
+  const { orgId } = getZitadelBase();
+  const res = await zitadelFetch<{ result?: ZitadelUserRecord[] }>("/v2/users", {
+    method: "POST",
+    body: {
+      queries: [
+        { organizationIdQuery: { organizationId: orgId } },
+        { userNameQuery: { userName: username, method: "TEXT_QUERY_METHOD_EQUALS_IGNORE_CASE" } },
+      ],
+    },
+  });
+  if (!res.ok) return null;
+  return res.data.result?.[0] ?? null;
+}
+
 export async function getUserById(userId: string): Promise<ZitadelUserRecord | null> {
   const res = await zitadelFetch<{ user?: ZitadelUserRecord }>(`/v2/users/${encodeURIComponent(userId)}`);
   if (!res.ok) return null;

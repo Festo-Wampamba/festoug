@@ -1,8 +1,10 @@
 <div align="center">
 
-# FestoUG
+<img src="public/brand/brand-banner-dark.png" alt="FESTOUG — Software built around your business" width="100%" />
 
-**Full-Stack Developer Portfolio, Digital Storefront & Services Platform**
+# FESTOUG
+
+**Software built around your business · Full-Stack Portfolio, Digital Storefront & Services Platform**
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://typescriptlang.org/)

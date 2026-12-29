@@ -184,30 +184,31 @@ export function CabinAuthCard({
     "h-12 w-full rounded-2xl border border-foreground/12 bg-background/45 pl-11 pr-4 text-sm text-foreground placeholder:text-muted-foreground outline-none backdrop-blur-md transition-colors focus:border-primary/60 focus:bg-background/70 dark:border-white/15 dark:bg-white/[0.05] dark:placeholder:text-white/45 dark:focus:border-white/40 dark:focus:bg-white/[0.09]";
 
   return (
-    <div className="relative flex min-h-dvh w-full items-center justify-center overflow-hidden bg-background/70 px-4 py-16 backdrop-blur-3xl">
-      {/* Subtle transparent frosted-glass atmosphere (zero photo, zero green tint) */}
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10">
-        <div className="absolute -left-24 -top-24 size-[28rem] rounded-full bg-foreground/[0.04] blur-3xl dark:bg-white/[0.05]" />
-        <div className="absolute -bottom-28 -right-24 size-[30rem] rounded-full bg-primary/[0.06] blur-3xl dark:bg-white/[0.04]" />
-        <div className="absolute inset-0 bg-background/45 backdrop-blur-[90px]" />
+    <div className="relative flex min-h-dvh w-full items-center justify-center overflow-hidden bg-background px-4 py-16">
+      {/* Subtle luminous refraction shapes so Clear iOS Liquid Glass glows crisply in both light & dark modes */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div className="absolute left-[12%] top-[8%] size-[26rem] rounded-full bg-foreground/[0.06] blur-[90px] dark:bg-white/[0.11]" />
+        <div className="absolute right-[10%] top-[22%] size-[28rem] rounded-full bg-primary/[0.11] blur-[110px] dark:bg-[#29A87A]/[0.20]" />
+        <div className="absolute bottom-[6%] left-[38%] size-[30rem] rounded-full bg-foreground/[0.05] blur-[110px] dark:bg-white/[0.08]" />
+        <div className="absolute inset-0 bg-background/35 backdrop-blur-[60px] dark:bg-[#0A0A0B]/45" />
       </div>
 
       {/* Minimal top controls: return home + light/dark toggle */}
       <div className="fixed inset-x-0 top-0 z-20 flex items-center justify-between px-5 py-4 sm:px-8">
         <Link
           href="/"
-          className="inline-flex min-h-10 items-center gap-2 rounded-full border border-foreground/10 bg-white/45 px-4 text-xs font-medium text-foreground shadow-sm backdrop-blur-2xl backdrop-saturate-[180%] transition-colors hover:bg-white/65 dark:border-white/15 dark:bg-white/[0.06] dark:hover:bg-white/[0.11]"
+          className="liquid-glass inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-xs font-medium text-foreground transition-opacity hover:opacity-85"
         >
           <ArrowLeft className="size-3.5" aria-hidden />
           Back to home
         </Link>
-        <div className="rounded-full border border-foreground/10 bg-white/45 p-0.5 shadow-sm backdrop-blur-2xl backdrop-saturate-[180%] dark:border-white/15 dark:bg-white/[0.06]">
+        <div className="liquid-glass rounded-full p-0.5">
           <ThemeToggle />
         </div>
       </div>
 
-      {/* Clear iOS-style Liquid Glass card */}
-      <div className="relative z-10 w-full max-w-[410px] rounded-[30px] border border-white/75 bg-white/45 p-7 text-foreground shadow-[0_28px_72px_-28px_rgba(0,0,0,0.18),inset_0_1px_0_rgba(255,255,255,0.92)] backdrop-blur-3xl backdrop-saturate-[180%] dark:border-white/18 dark:bg-white/[0.06] dark:shadow-[0_32px_80px_-24px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.18)] sm:p-9">
+      {/* Clear iOS-style glowing Liquid Glass card */}
+      <div className="liquid-glass relative z-10 w-full max-w-[410px] rounded-[32px] p-7 text-foreground sm:p-9">
         {/* Centered brand mark */}
         <div className="mb-7 flex justify-center">
           <Link href="/" aria-label="FestoUG Home" className="text-foreground transition-opacity hover:opacity-80">

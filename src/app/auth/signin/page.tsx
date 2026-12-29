@@ -9,6 +9,8 @@ const ERROR_MESSAGES: Record<string, string> = {
   login: "Could not reach the sign-in service. Please try again shortly.",
 };
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "Sign In",
   description: "Sign in or create your FestoUG account.",
