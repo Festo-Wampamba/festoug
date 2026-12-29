@@ -40,7 +40,7 @@ function OnboardingForm() {
   }
 
   return (
-    <div className="max-w-xl mx-auto">
+    <div className="mx-auto max-w-xl py-4">
       <Link
         href="/services"
         className="inline-flex items-center gap-2 text-light-gray-70 hover:text-white-2 transition-colors mb-8 text-sm"
@@ -50,10 +50,10 @@ function OnboardingForm() {
 
       <header className="mb-10">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 rounded-lg bg-green-500/10 border border-green-500/20 flex items-center justify-center">
-            <Shield className="w-5 h-5 text-green-400" />
+          <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/25 flex items-center justify-center">
+            <Shield className="w-5 h-5 text-primary" />
           </div>
-          <span className="text-green-400 text-sm font-medium tracking-wide uppercase">14-Day Free Trial</span>
+          <span className="text-primary text-sm font-medium tracking-wide uppercase">14-Day Free Trial</span>
         </div>
         <h1 className="text-white-2 text-3xl font-semibold mb-3">Start your free trial</h1>
         <p className="text-light-gray text-sm leading-relaxed">
@@ -72,7 +72,7 @@ function OnboardingForm() {
                 onClick={() => setPlan(p)}
                 className={`p-4 rounded-xl border text-left transition-all ${
                   plan === p
-                    ? "border-green-500 bg-green-500/10 text-white-2"
+                    ? "border-primary bg-primary/10 text-foreground"
                     : "border-jet bg-eerie-black-1 text-light-gray-70 hover:border-light-gray-70"
                 }`}
               >
@@ -94,12 +94,12 @@ function OnboardingForm() {
             placeholder="https://yourwebsite.com"
             value={websiteUrl}
             onChange={(e) => setWebsiteUrl(e.target.value)}
-            className="w-full px-4 py-3 rounded-xl bg-eerie-black-1 border border-jet text-white-2 placeholder:text-light-gray-70 focus:outline-none focus:border-green-500 transition-colors text-sm"
+            className="w-full px-4 py-3 rounded-xl bg-eerie-black-1 border border-jet text-white-2 placeholder:text-light-gray-70 focus:outline-none focus:border-primary transition-colors text-sm"
           />
         </div>
 
         {error && (
-          <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
+          <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/25 text-red-700 dark:text-red-400 text-sm">
             {error}
           </div>
         )}
@@ -107,7 +107,7 @@ function OnboardingForm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-3 rounded-xl bg-green-500 text-white font-semibold hover:bg-green-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full py-3 rounded-full bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {loading ? "Starting trial…" : "Start Free Trial — No Card Required"}
         </button>

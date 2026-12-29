@@ -1,110 +1,60 @@
 ---
 name: FestoUG
-description: Forest Luxe — deep forest, sand and gold on cream for a clear, personal business portfolio.
+description: Editorial 70/20/10 design system — warm ivory & pure obsidian with one emerald accent, Instrument Serif display + Helvetica Neue / Inter body, and zero robotic clutter.
 ---
 
 # FestoUG design system
 
-The portfolio should show the same care as the engineering work it presents.
-Use clear language, real project evidence, the original Festo03 photograph,
-the grid-locked `F>>` brand mark, and a restrained visual hierarchy. Do not
-fabricate client results or metrics.
+The portfolio shows the same craft as the engineering work behind it. It borrows the calm editorial rhythm of human-designed hybrid portfolio and studio sites: full-bleed warm ivory and pure obsidian bands, expressive serif headlines paired with crisp neo-grotesque body copy, real project screenshots, verifiable proofs, and zero fabricated metrics or robotic lighting effects.
 
-## Brand mark and 45° chevron motif
+## Brand mark and interlocking rings motif
 
-- **Primary symbol (`F>>`):** Built on a strict 64×64 geometric grid with exact
-  45° forward angles (`public/brand/logo-mark.svg`, React component in
-  `src/components/brand/brand-logo.tsx`). `F` (Festo / Foundation) fused with
-  `>>` (forward execution / shipping code / pipelines).
-- **Single-color discipline:** Never add gradients, drop shadows, or glows to
-  the mark. Use `#123B2C` (Forest) on light surfaces, `#F6F3E8` (Warm Cream) on
-  dark surfaces, or `currentColor` inside theme-aware UI components.
-- **Directional rule:** Every brand chevron points right (`>`). Full brand
-  profile, lockups, print specs, and touchpoints live in `founder/brand.md`.
+- **Primary symbol (Interlock Coupling):** Two precision overlapping circles (`C1(24,32,r=16)` and `C2(40,32,r=16)`) meeting in an exact Vesica Piscis lens with a crisp vertical diamond core (`public/brand/logo-mark.svg`, React components `<BrandMark />` and `<BrandLockup />` in `src/components/brand/brand-logo.tsx`). Represents Software + Infrastructure locked into one dependable system.
+- **Wordmark:** Outlined lowercase **`festoug.`** set in `League Spartan Bold` (SIL OFL 1.1) with a Brass Gold terminal period (`.`), inspired by the timeless geometric restraint of Mastercard and Intel — no literal letter monogram.
+- **Flat vector discipline:** Never add gradients, drop shadows, or glows to the mark. Light surfaces pair Forest `#123B2C` + Brass Gold `#B78B45` + Deep Pine lens `#08251D` + Cream core `#F6F3E8`; dark surfaces flip to Cream `#F6F3E8` + Light Gold `#D8B46A` + Mint lens `#A7F3D0` + Night Forest core `#071F18`. Single-color print uses the solid-disc + stroked-ring monochrome master.
 
-## Palette and balance
+## 70 / 20 / 10 Palette — Pure Dark Mode + One Emerald Accent
 
-Cream is the default canvas, washed with soft sand, forest and gold gradients.
-Frosted card surfaces and deep forest text carry most of the interface. Forest
-green identifies primary actions and active navigation. Gold is a decorative
-accent only (heading rules, attention markers); use `gold-ink` when gold must
-carry text. Sage is supporting emphasis, never a large competing accent.
+One single accent color (**Emerald**, aligned with the `festoug.` brand and the ByZagid palette swatch) carries every brand highlight. Dark mode is **pure neutral obsidian** (`#0A0A0B`), never green-tinted.
 
-| Role | Light | Dark |
+- **70%** calm primary canvas (warm ivory in light mode; pure obsidian in dark mode)
+- **20%** neutral contrast structure (crisp white/charcoal surfaces, ink text, hairlines, high-contrast bands, footer)
+- **10%** one standout Emerald accent (active states, links, key highlights, subtle status dots)
+
+| Role | Light | Dark (Pure Obsidian) |
 | --- | --- | --- |
-| Canvas | #F3EAD4 | #071F18 |
-| Surface | #FFFDF7 | #113427 |
-| Main text | #08251D | #F6F3E8 |
-| Supporting text | #465A50 | #B7C8BA |
-| Primary action | #123B2C | #A7F3D0 |
-| Text on primary | #FFFDF7 | #10261D |
-| Supporting surface | #E4ECDD | #234332 |
-| Text on supporting surface | #123B2C | #C7EED9 |
-| Structural border | #D3C6A7 | #3F594B |
-| Gold accent (decorative) | #B78B45 | #D8B46A |
-| Gold ink (text-safe) | #7A5620 | #E3C88F |
-| Sand wash | #D8C19A | #B78B45 |
-| Input boundary | #819184 | #6D8977 |
+| Canvas (70%) | `#F6F2EA` | `#0A0A0B` |
+| Surface / Card (20%) | `#FFFFFF` | `#141416` |
+| Elevated / Muted | `#ECE6DA` | `#1B1B1F` |
+| Contrast Band / Footer | `#111110` | `#0F0F11` |
+| Main Text | `#111110` | `#F5F3EF` |
+| Supporting Text | `#52524E` | `#A1A1AA` |
+| Structural Border | `#E4DDD0` | `#26262A` |
+| Input Border | `#B8B0A0` | `#3A3A40` |
+| **Accent — Emerald (10%)** | `#145C43` | `#29A87A` |
+| Accent Ink (text-safe AA) | `#145C43` | `#34D399` |
+| Accent Soft Surface | `#E7F2EC` | `#122921` |
+| Text on Accent / Dark CTA | `#FFFFFF` | `#081611` |
+| Destructive | `#B42318` | `#F87171` |
 
-Use semantic Tailwind tokens (`background`, `foreground`, `card`, `primary`,
-`primary-foreground`, `secondary`, `muted-foreground`, `border`, `input`).
-The old portfolio color names remain compatibility aliases in globals.css.
-They must not introduce purple or any accent beyond forest and gold.
-Real client logos, project screenshots, language colors and meaningful error
-or status colors retain their original purpose.
+Semantic Tailwind tokens (`background`, `foreground`, `card`, `primary`, `primary-foreground`, `secondary`, `muted`, `muted-foreground`, `border`, `input`, `ring`) are the sole source of truth. Legacy aliases (`orange-yellow-crayola`, `eerie-black-1`, `jet`, `white-2`, etc.) map cleanly to these neutral + emerald tokens so older dashboard/admin surfaces inherit pure dark mode and one accent automatically.
 
-## Typography and geometry
+## Typography
 
-- Geist for headings, body, navigation and controls. Geist Mono for code.
-- Body copy uses 16px on phones up to 375px wide and 17px on larger phones,
-  uses 16px from 640px through
-  laptop and desktop widths, and increases to 21px at 2400px. Page headings
-  on medium screens use a restrained 34–40px scale. Viewport width
-  approximates extra-wide displays; physical monitor inches cannot be detected.
-  Use rem units so labels, controls and
-  headings follow the reading scale. Supporting metadata may be smaller.
-- Body copy uses comfortable line spacing and a readable line length.
-- Use weight, spacing and hierarchy before increasing heading size.
-- Let the page grow within a 2000px shell, with fluid outer gutters.
-- Stack the profile above content below 1280px, and use a menu below 1536px.
-- Choose card columns from the space inside the content panel, not just the
-  screen width. Form fields must have room for their complete selected value.
-- Public content uses a profile column and a wider work column on desktop;
-  stack them on small screens. Use two project columns where space permits.
-- Use quiet borders and restrained 8–16px corner radii. Avoid decorative glows,
-  gradient underlines and giant background numbers.
-- Layered panels are frosted glass: `.glass` (blur on the element) for cards,
-  nav and chrome; `.glass-panel` (blur on a ::before layer) for containers that
-  hold `position: fixed` children. Never stack glass on glass — cards inside a
-  glass panel stay solid. Both fall back to solid under
-  `prefers-reduced-transparency`.
-- Refreshed components use Radix icons from @radix-ui/react-icons.
+- **Display / Editorial headlines:** `Instrument Serif` (loaded via `next/font/google`, regular + italic) — used selectively for hero statements and section titles (with at most one italic emphasis word per headline, e.g., *"Software that **ships** and lasts."*).
+- **Body, navigation & UI controls:** `"Helvetica Neue", var(--font-inter), ui-sans-serif, system-ui, sans-serif` (`Inter` loaded via `next/font/google` for cross-OS consistency with Helvetica Neue metrics).
+- **Code, stack tags & metadata:** `Geist Mono` (`--font-geist-mono`).
+- Minimum body size `16px` with generous `1.65` line height and `<= 68ch` line length on prose.
 
-## Interaction
+## Layout & Anti-Robotic Discipline
 
-- One dominant action per section, with subordinate secondary links.
-- Navigation stays labeled and visible on desktop. Smaller screens have a
-  labeled, keyboard-operable menu instead of an overloaded bottom dock.
-- Touch targets are at least 44px. Focus must remain visible in both themes.
-- Account menus close on outside click, Escape and route changes.
-- Preserve real auth, purchase, contact and assistant functionality.
-- The AI assistant remains honestly labeled as AI; do not imply a human agent
-  is online or that a network service is healthy without checking it.
+- **Full-width editorial layout on public pages:** No outer boxed `.glass-panel` shell and no permanent left sidebar card. Clean sticky top navbar (`festoug.` Interlock lockup left · `Home · Work · Services · Resume · More ▾` center · `Let's Talk →` pill + theme toggle + account icon right).
+- **Alternating calm bands on Home:** Warm ivory canvas interspersed with crisp obsidian charcoal bands (Skills/Impact strip, Footer) — zero neon gradients, zero radial glows, zero spotlight-tracking box borders.
+- **No fake claims or clichés:** Zero self-rated skill percentage bars, zero fabricated counters (`50+`, `200%`, `98%`), zero generic `Client 1–6` logos. Every **Skill** links to a real **Skill Proof**; every **Case Study** states *What it does*, *Aim*, and *Client Impact*; `QUEUED` work sits cleanly in its own compact strip below `SHIPPED` work.
+- **Human-crafted Login UI (`/auth/signin`):** Full-bleed golden-hour architectural forest cabin photograph (`/brand/login-cabin-backdrop.webp`) with a single centered dark frosted-glass card, the Interlock Coupling tile mark, `Sign In` / `Sign Up` underline tabs, leading mail/lock icons, inline **show/hide password eye toggle**, warm cream `#EFECE6` solid primary button, and outlined OAuth triggers — powered directly by Zitadel Session API v2 (see `docs/adr/0002-custom-login-ui-session-api.md`).
 
-## Motion and accessibility
+## Motion & Accessibility
 
-Use short, purposeful hover and press feedback. Avoid decorative continuous
-motion; the one exception is the contact Send button, whose plane loops only
-while hovered or sending. Shared curves live in `--ease-out` / `--ease-in-out`. Carousels must honor reduced-motion preferences and support pausing.
-Never hide content behind an entrance animation when reduced motion is active.
-
-Verify light and dark color pairs separately. Normal text should meet WCAG AA
-contrast (4.5:1), and interaction meaning must not depend on color alone.
-Contrast checks for individual pairs do not establish full accessibility.
-
-## Delivery checks
-
-Check desktop, tablet, small phone and landscape layouts; navigation, theme
-persistence, keyboard controls, forms, project links and empty states. Run
-lint, typecheck and production build. Verify the actual deployed public site
-before claiming a visual update is live.
+- Short, purposeful hover/press transitions using `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` only on interactive controls and subtle reveals.
+- **Banned:** continuous floating icons (`work-float`), scanning line loops (`edu-scan`), spotlight border-lighting boxes (`.spotlight-card`), bouncing dots, or unprompted ambient shimmer.
+- WCAG 2.1 AA contrast (`>= 4.5:1`) verified separately in light mode and pure dark mode. Full keyboard navigation, visible focus rings, `>= 44px` touch targets, `prefers-reduced-motion` honored everywhere.

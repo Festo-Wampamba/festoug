@@ -76,54 +76,59 @@
   --color-cm-text: var(--theme-cm-text);
   --color-cm-muted: var(--theme-cm-muted);
 
-  /* One sans family and one mono family keep the visual system coherent. */
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-head: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  /* 70/20/10 Editorial System: Instrument Serif display + Helvetica Neue / Inter body + Geist Mono. */
+  --font-sans: "Helvetica Neue", var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Helvetica Neue", var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-head: "Helvetica Neue", var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-instrument-serif), Georgia, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-/* Forest Luxe: deep forest, sand and gold on cream. Semantic pairs are the source of truth. */
+/* 70/20/10 Light Mode: 70% warm ivory, 20% crisp white & obsidian charcoal, 10% one Emerald accent. */
 :root {
   color-scheme: light;
-  --background: #F3EAD4;
-  --foreground: #08251D;
-  --card: #FFFDF7;
-  --card-foreground: #08251D;
-  --popover: #FFFDF7;
-  --popover-foreground: #08251D;
-  --primary: #123B2C;
-  --primary-foreground: #FFFDF7;
-  --secondary: #E4ECDD;
-  --secondary-foreground: #123B2C;
-  --muted: #EDE3CB;
-  --muted-foreground: #465A50;
-  --accent: #E4ECDD;
-  --accent-foreground: #123B2C;
-  --destructive: #A32D32;
-  --border: #D3C6A7;
-  --input: #819184;
-  --ring: #123B2C;
+  --background: #F6F2EA;
+  --foreground: #111110;
+  --card: #FFFFFF;
+  --card-foreground: #111110;
+  --popover: #FFFFFF;
+  --popover-foreground: #111110;
+  --primary: #145C43;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E7F2EC;
+  --secondary-foreground: #145C43;
+  --muted: #ECE6DA;
+  --muted-foreground: #52524E;
+  --accent: #E7F2EC;
+  --accent-foreground: #145C43;
+  --destructive: #B42318;
+  --border: #E4DDD0;
+  --input: #B8B0A0;
+  --ring: #145C43;
   --radius: 0.75rem;
-  --gold: #B78B45;
-  --gold-ink: #7A5620;
-  --sand: #D8C19A;
+  --gold: #145C43;
+  --gold-ink: #145C43;
+  --sand: #E4DDD0;
+  --contrast-band: #111110;
+  --contrast-band-foreground: #F5F3EF;
+  --contrast-band-muted: #A1A1AA;
+  --contrast-band-surface: #1A1A1C;
+  --contrast-band-border: #2A2A2E;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --brand-forest: #123B2C;
-  --brand-forest-hover: #0C2B20;
-  --brand-cream: #F6F3E8;
-  --brand-sage: #E4ECDD;
-  --brand-mint: #A7F3D0;
-  --chart-1: #123B2C;
-  --chart-2: #267454;
-  --chart-3: #51846A;
-  --chart-4: #81966B;
-  --chart-5: #A7B77E;
+  --brand-forest: #145C43;
+  --brand-forest-hover: #0F4734;
+  --brand-cream: #F6F2EA;
+  --brand-sage: #E7F2EC;
+  --brand-mint: #29A87A;
+  --chart-1: #145C43;
+  --chart-2: #29A87A;
+  --chart-3: #52524E;
+  --chart-4: #91DDB5;
+  --chart-5: #D3CEC2;
   --theme-jet: var(--border);
   --theme-onyx: var(--muted);
-  --theme-eerie-black-1: #F6F1E3;
+  --theme-eerie-black-1: #FFFFFF;
   --theme-eerie-black-2: var(--card);
   --theme-smoky-black: var(--background);
   --theme-accent: var(--primary);
@@ -132,7 +137,7 @@
   --theme-accent-4: var(--primary);
   --theme-vegas-gold: var(--primary);
   --theme-light-gray: var(--muted-foreground);
-  --theme-light-gray-70: #55675C;
+  --theme-light-gray-70: #63635E;
   --theme-bittersweet: var(--destructive);
   --theme-white-1: var(--foreground);
   --theme-white-2: var(--foreground);
@@ -153,36 +158,42 @@
   --sidebar-ring: var(--ring);
 }
 
+/* 70/20/10 Pure Dark Mode: 70% neutral obsidian #0A0A0B (zero green tint!), 20% charcoal, 10% Emerald #29A87A. */
 .dark {
   color-scheme: dark;
-  --background: #071F18;
-  --foreground: #F6F3E8;
-  --card: #113427;
-  --card-foreground: #F6F3E8;
-  --popover: #123B2C;
-  --popover-foreground: #F6F3E8;
-  --primary: #A7F3D0;
-  --primary-foreground: #10261D;
-  --secondary: #234332;
-  --secondary-foreground: #C7EED9;
-  --muted: #20392D;
-  --muted-foreground: #B7C8BA;
-  --accent: #234332;
-  --accent-foreground: #C7EED9;
-  --destructive: #F5B1B1;
-  --border: #3F594B;
-  --input: #6D8977;
-  --ring: #A7F3D0;
-  --gold: #D8B46A;
-  --gold-ink: #E3C88F;
-  --sand: #B78B45;
-  --theme-eerie-black-1: #15382B;
-  --theme-light-gray-70: #ADBFAD;
-  --chart-1: #A7F3D0;
-  --chart-2: #81CFAC;
-  --chart-3: #65AC8C;
-  --chart-4: #ACBE86;
-  --chart-5: #D0DDB2;
+  --background: #0A0A0B;
+  --foreground: #F5F3EF;
+  --card: #141416;
+  --card-foreground: #F5F3EF;
+  --popover: #18181B;
+  --popover-foreground: #F5F3EF;
+  --primary: #29A87A;
+  --primary-foreground: #071912;
+  --secondary: #1B1B1F;
+  --secondary-foreground: #F5F3EF;
+  --muted: #1B1B1F;
+  --muted-foreground: #A1A1AA;
+  --accent: #122921;
+  --accent-foreground: #34D399;
+  --destructive: #F87171;
+  --border: #26262A;
+  --input: #3A3A40;
+  --ring: #29A87A;
+  --gold: #29A87A;
+  --gold-ink: #34D399;
+  --sand: #26262A;
+  --contrast-band: #111113;
+  --contrast-band-foreground: #F5F3EF;
+  --contrast-band-muted: #A1A1AA;
+  --contrast-band-surface: #1A1A1D;
+  --contrast-band-border: #2A2A2E;
+  --theme-eerie-black-1: #141416;
+  --theme-light-gray-70: #9E9EA7;
+  --chart-1: #29A87A;
+  --chart-2: #34D399;
+  --chart-3: #A1A1AA;
+  --chart-4: #145C43;
+  --chart-5: #52525B;
 }
 
 /* ─── Testimonial carousel slide animations ─── */
@@ -203,23 +214,19 @@
   min-height: 220px;
 }
 
-/* ─── Education icon — scanning text lines ─── */
-@keyframes edu-scan {
-  0%   { stroke-dashoffset: 20;  opacity: 0.25; }
-  50%  { stroke-dashoffset: 0;   opacity: 1;    }
-  100% { stroke-dashoffset: -20; opacity: 0.25; }
+/* Editorial display helper — Instrument Serif with crisp tight tracking. */
+.font-editorial {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
 }
-.edu-line          { stroke-dasharray: 20; animation: edu-scan 2.4s ease-in-out infinite; }
-.edu-line-0        { animation-delay: 0ms;   }
-.edu-line-1        { animation-delay: 220ms; }
-.edu-line-2        { animation-delay: 440ms; }
-
-/* ─── Work icon — gentle float ─── */
-@keyframes work-float {
-  0%, 100% { transform: translateY(0);     }
-  50%       { transform: translateY(-3px); }
+.contrast-band {
+  background: var(--contrast-band);
+  color: var(--contrast-band-foreground);
 }
-.work-icon-float { animation: work-float 2s ease-in-out infinite; }
+/* Idle decorative icon loops removed per DESIGN.md (zero robotic motion). */
+.edu-line { stroke-dasharray: none; }
+.work-icon-float { animation: none; }
 
 /* ─── Timeline item scroll reveal ─── */
 .reveal-item {
@@ -338,7 +345,7 @@
 .bounce-d150 { animation-delay: 150ms; }
 .bounce-d300 { animation-delay: 300ms; }
 
-/* A separate outer lane keeps the floating tire clear of both content panels. */
+/* Keep the floating AI launcher clear of the main panel and footer on desktop. */
 .portfolio-body, .site-footer, .site-header-inner { margin-inline-end: 72px; }
 /* Skills Blueprint: capability layers on drafting paper, with a gold trace through
    the tools one project shipped together. Draws in once; nothing moves while idle. */
@@ -744,10 +751,7 @@
   }
 }
 
-/* ─── Forest Luxe atmosphere ───
-   Soft sand, forest and gold washes sit behind everything so the frosted
-   panels have something to pick up. Fixed pseudo-element: cheaper than
-   background-attachment: fixed on mobile. */
+/* Subtle neutral depth (zero green tint) so glass panels and iOS frosted cards read cleanly. */
 body::before {
   content: "";
   position: fixed;
@@ -755,15 +759,13 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(62rem 40rem at 90% -10%, color-mix(in oklab, var(--sand) 60%, transparent), transparent 70%),
-    radial-gradient(46rem 36rem at -8% 36%, color-mix(in oklab, var(--primary) 18%, transparent), transparent 70%),
-    radial-gradient(54rem 40rem at 72% 112%, color-mix(in oklab, var(--gold) 26%, transparent), transparent 70%);
+    radial-gradient(56rem 36rem at 88% -6%, color-mix(in oklab, #E8E1D2 70%, transparent), transparent 68%),
+    radial-gradient(48rem 34rem at -6% 42%, color-mix(in oklab, #FFFFFF 55%, transparent), transparent 68%);
 }
 .dark body::before {
   background:
-    radial-gradient(62rem 40rem at 90% -10%, color-mix(in oklab, var(--sand) 22%, transparent), transparent 70%),
-    radial-gradient(46rem 36rem at -8% 36%, color-mix(in oklab, var(--primary) 9%, transparent), transparent 70%),
-    radial-gradient(54rem 40rem at 72% 112%, color-mix(in oklab, var(--gold) 12%, transparent), transparent 70%);
+    radial-gradient(56rem 36rem at 88% -6%, color-mix(in oklab, #FFFFFF 5%, transparent), transparent 68%),
+    radial-gradient(48rem 34rem at -6% 42%, color-mix(in oklab, #27272A 32%, transparent), transparent 68%);
 }
 
 /* ─── Frosted glass ───
@@ -819,14 +821,9 @@ body::before {
 .glass-chrome[data-scrolled]::before { background: color-mix(in oklab, var(--background) 86%, transparent); border-bottom-color: color-mix(in oklab, var(--primary) 22%, var(--border)); }
 .glass-chrome[data-scrolled] .site-header-inner { transform: scale(.96); }
 
-/* Cursor spotlight (spotlight.tsx): a soft gold light on the border of cards near the pointer. */
+/* Robotic spotlight border glow removed — quiet hairline borders only. */
 .spotlight-card::after {
-  content: ""; position: absolute; inset: 0; z-index: 20; border-radius: inherit; padding: 1px; pointer-events: none;
-  background: radial-gradient(220px circle at var(--spot-x, 50%) var(--spot-y, 50%), var(--gold), transparent 70%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  opacity: var(--spot-o, 0); transition: opacity .3s var(--ease-out);
+  content: none;
 }
 
 /* Magnetic CTA wrapper (magnetic.tsx): JS sets the lean, this eases it back. */

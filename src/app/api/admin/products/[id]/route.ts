@@ -49,8 +49,10 @@ export async function PATCH(
       category: data.category,
       variantId: data.variantId || null,
       downloadUrl: data.downloadUrl || null,
+      previewUrl: data.previewUrl || null,
       thumbnailUrl: data.thumbnailUrl || null,
       screenshots: data.screenshots ?? [],
+      availability: data.availability ?? "AVAILABLE",
       isActive: data.isActive ?? true,
       updatedAt: new Date(),
     })

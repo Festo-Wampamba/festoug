@@ -1,8 +1,8 @@
-import { getProjectBySlug } from "@/lib/content";
-import { notFound } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
-import { ChevronLeft, ExternalLink, Github, Star } from "lucide-react";
+import { notFound } from "next/navigation";
+import { ArrowLeftIcon, ArrowTopRightIcon, GitHubLogoIcon } from "@radix-ui/react-icons";
+import { getProjectBySlug } from "@/lib/content";
+import { resolveMediaUrl } from "@/lib/media-url";
 import { isHttpUrl } from "@/lib/sanitize";
 
 export const dynamic = "force-dynamic";
@@ -14,9 +14,9 @@ export async function generateMetadata({
 }) {
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
-  if (!project || !project.isActive) return { title: "Project Not Found" };
+  if (!project || !project.isActive) return { title: "Case Study Not Found" };
   return {
-    title: `${project.title} | Work`,
+    title: `${project.title} | Case Study`,
     description: project.description?.slice(0, 160) || `${project.title} — ${project.category}`,
   };
 }
@@ -27,62 +27,56 @@ export default async function ProjectDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-
   const project = await getProjectBySlug(slug);
-
   if (!project || !project.isActive) notFound();
 
+  const statusLabel =
+    project.status === "SHIPPED"
+      ? "Shipped"
+      : project.status === "IN_PROGRESS"
+        ? "In progress"
+        : "Queued";
+
   return (
-    <div>
+    <article className="max-w-4xl">
       <Link
         href="/portfolio"
-        className="inline-flex items-center gap-2 text-light-gray hover:text-orange-yellow-crayola transition-colors text-sm font-medium mb-6"
+        className="mb-8 inline-flex min-h-10 items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
       >
-        <ChevronLeft className="w-4 h-4" /> Back to Work
+        <ArrowLeftIcon className="size-4" aria-hidden />
+        Back to Work
       </Link>
 
-      {/* Hero image */}
-      {project.image && (
-        <div className="relative rounded-2xl overflow-hidden mb-8 border border-jet shadow-1">
-          <Image
-            src={`/${project.image}`}
-            alt={project.title}
-            width={1200}
-            height={675}
-            className="w-full h-auto object-cover"
-            priority
-          />
-        </div>
-      )}
-
-      {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
-        <div>
-          <div className="flex items-center gap-3 mb-2">
-            <h1 className="text-white-2 text-2xl md:text-3xl font-bold capitalize">
-              {project.title}
-            </h1>
-            {project.isFeatured && (
-              <span className="flex items-center gap-1 bg-orange-yellow-crayola/10 text-orange-yellow-crayola text-xs font-semibold px-2.5 py-1 rounded-full border border-orange-yellow-crayola/20">
-                <Star className="w-3 h-3 fill-orange-yellow-crayola" /> Featured
-              </span>
-            )}
-          </div>
-          <span className="bg-jet/60 text-light-gray text-sm font-medium px-3 py-1 rounded-full">
+      <header className="mb-8">
+        <div className="mb-4 flex flex-wrap items-center gap-2 text-xs font-medium">
+          <span className="rounded-full bg-accent px-3 py-1 text-primary">{statusLabel}</span>
+          <span className="rounded-full border border-border bg-card px-3 py-1 text-muted-foreground">
             {project.category}
           </span>
+          {project.year && (
+            <span className="font-mono text-muted-foreground">{project.year}</span>
+          )}
         </div>
 
-        {/* Action links */}
-        <div className="flex items-center gap-3">
+        <h1 className="font-editorial text-4xl text-foreground sm:text-6xl">
+          {project.title}
+        </h1>
+
+        {project.clientName && (
+          <p className="mt-3 text-sm text-muted-foreground">
+            Client / Context: <span className="font-medium text-foreground">{project.clientName}</span>
+          </p>
+        )}
+
+        <div className="mt-6 flex flex-wrap items-center gap-3">
           {isHttpUrl(project.liveUrl) && (
             <a
               href={project.liveUrl!}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 bg-orange-yellow-crayola text-smoky-black px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-orange-yellow-crayola/90 transition-colors"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-foreground px-5 text-sm font-medium text-background transition-opacity hover:opacity-90"
             >
-              <ExternalLink className="w-4 h-4" /> Live Demo
+              Visit Live Site <ArrowTopRightIcon className="size-4" aria-hidden />
             </a>
           )}
           {isHttpUrl(project.repoUrl) && (
@@ -90,23 +84,98 @@ export default async function ProjectDetailPage({
               href={project.repoUrl!}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 bg-jet text-light-gray px-4 py-2.5 rounded-xl text-sm font-semibold hover:text-white-2 transition-colors border border-jet"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-card px-5 text-sm font-medium text-foreground transition-colors hover:border-foreground/40"
             >
-              <Github className="w-4 h-4" /> Source Code
+              <GitHubLogoIcon className="size-4" aria-hidden /> Source Code
             </a>
           )}
         </div>
-      </div>
+      </header>
 
-      {/* Description */}
-      {project.description && (
-        <div className="bg-eerie-black-1 border border-jet rounded-2xl p-6 md:p-8">
-          <h2 className="text-white-2 text-lg font-semibold mb-4">About This Project</h2>
-          <div className="max-w-[72ch] text-light-gray text-base leading-relaxed whitespace-pre-line">
-            {project.description}
-          </div>
+      {project.image && (
+        <div className="mb-10 overflow-hidden rounded-3xl border border-border bg-muted">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={resolveMediaUrl(project.image)}
+            alt={project.title}
+            className="aspect-[16/9] w-full object-cover"
+          />
         </div>
       )}
-    </div>
+
+      {/* Structured Case Study Narrative */}
+      <div className="space-y-6">
+        {project.description && (
+          <section className="rounded-2xl border border-border bg-card p-6 sm:p-8">
+            <h2 className="font-mono text-xs uppercase tracking-[0.1em] text-primary">
+              01 · What It Does
+            </h2>
+            <p className="mt-3 max-w-[68ch] whitespace-pre-line text-base leading-relaxed text-foreground">
+              {project.description}
+            </p>
+          </section>
+        )}
+
+        {(project.aim || project.impact) && (
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {project.aim && (
+              <section className="rounded-2xl border border-border bg-card p-6 sm:p-8">
+                <h2 className="font-mono text-xs uppercase tracking-[0.1em] text-primary">
+                  02 · Aim &amp; Problem Solved
+                </h2>
+                <p className="mt-3 whitespace-pre-line text-base leading-relaxed text-muted-foreground">
+                  {project.aim}
+                </p>
+              </section>
+            )}
+            {project.impact && (
+              <section className="rounded-2xl border border-border bg-card p-6 sm:p-8">
+                <h2 className="font-mono text-xs uppercase tracking-[0.1em] text-primary">
+                  03 · Client Impact &amp; Value
+                </h2>
+                <p className="mt-3 whitespace-pre-line text-base leading-relaxed text-muted-foreground">
+                  {project.impact}
+                </p>
+              </section>
+            )}
+          </div>
+        )}
+
+        {project.techStack && project.techStack.length > 0 && (
+          <section className="rounded-2xl border border-border bg-card p-6 sm:p-8">
+            <h2 className="font-mono text-xs uppercase tracking-[0.1em] text-primary">
+              Stack &amp; Infrastructure
+            </h2>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {project.techStack.map((tech) => (
+                <li
+                  key={tech}
+                  className="rounded-full border border-border bg-muted px-3.5 py-1.5 font-mono text-xs text-foreground"
+                >
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+
+      <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl border border-border bg-card p-6 sm:flex-row sm:items-center sm:p-8">
+        <div>
+          <h2 className="font-editorial text-2xl text-foreground sm:text-3xl">
+            Need something <em className="italic">similar</em>?
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Share your goals and timeline — let&apos;s plan the right solution.
+          </p>
+        </div>
+        <Link
+          href="/get-started"
+          className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-foreground px-5 text-sm font-medium text-background"
+        >
+          Discuss a project <ArrowTopRightIcon className="size-4" aria-hidden />
+        </Link>
+      </div>
+    </article>
   );
 }

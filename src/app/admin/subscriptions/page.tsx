@@ -14,14 +14,14 @@ const PLAN_LABEL: Record<string, string> = { BASIC: "Basic", PRO: "Pro", ENTERPR
 const CYCLE_LABEL: Record<string, string> = { MONTHLY: "Monthly", ANNUAL: "Annual" };
 
 const TRIAL_COLORS: Record<string, string> = {
-  ACTIVE:    "bg-orange-400/10 text-orange-400 border-orange-400/20",
-  EXPIRED:   "bg-red-500/10 text-red-400 border-red-500/20",
-  CONVERTED: "bg-green-500/10 text-green-400 border-green-500/20",
+  ACTIVE:    "bg-orange-500/10 text-orange-700 dark:text-orange-400 border-orange-500/25",
+  EXPIRED:   "bg-red-500/10 text-red-700 dark:text-red-400 border-red-500/25",
+  CONVERTED: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/25",
 };
 
 const SUB_COLORS: Record<string, string> = {
-  ACTIVE:    "bg-green-500/10 text-green-400 border-green-500/20",
-  CANCELLED: "bg-red-500/10 text-red-400 border-red-500/20",
+  ACTIVE:    "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/25",
+  CANCELLED: "bg-red-500/10 text-red-700 dark:text-red-400 border-red-500/25",
   EXPIRED:   "bg-jet text-light-gray-70 border-jet",
 };
 
@@ -61,7 +61,7 @@ export default async function AdminSubscriptionsPage() {
       {/* ── Active Subscriptions ── */}
       <section>
         <h3 className="text-white-2 font-semibold text-base mb-4 flex items-center gap-2">
-          <CheckCircle className="w-4 h-4 text-green-400" /> Subscriptions
+          <CheckCircle className="w-4 h-4 text-emerald-700 dark:text-emerald-400" /> Subscriptions
         </h3>
         <div className="bg-eerie-black-1 border border-jet rounded-2xl overflow-hidden">
           {allSubs.length === 0 ? (
@@ -133,7 +133,7 @@ export default async function AdminSubscriptionsPage() {
       {/* ── Trials ── */}
       <section>
         <h3 className="text-white-2 font-semibold text-base mb-4 flex items-center gap-2">
-          <Clock className="w-4 h-4 text-orange-400" /> Trials
+          <Clock className="w-4 h-4 text-orange-700 dark:text-orange-400" /> Trials
         </h3>
         <div className="bg-eerie-black-1 border border-jet rounded-2xl overflow-hidden">
           {allTrials.length === 0 ? (
@@ -173,7 +173,7 @@ export default async function AdminSubscriptionsPage() {
                         </td>
                         <td className="px-5 py-4">
                           {trial.status === "ACTIVE" ? (
-                            <span className={`text-sm font-bold ${daysLeft <= 2 ? "text-red-400" : daysLeft <= 5 ? "text-orange-400" : "text-white-2"}`}>
+                            <span className={`text-sm font-bold ${daysLeft <= 2 ? "text-red-700 dark:text-red-400" : daysLeft <= 5 ? "text-orange-700 dark:text-orange-400" : "text-white-2"}`}>
                               {daysLeft}d
                             </span>
                           ) : (
@@ -192,7 +192,7 @@ export default async function AdminSubscriptionsPage() {
                         </td>
                         <td className="px-5 py-4 text-xs">
                           {trial.notifiedAt ? (
-                            <span className="text-green-400">✓ Sent</span>
+                            <span className="text-emerald-700 dark:text-emerald-400">✓ Sent</span>
                           ) : (
                             <span className="text-light-gray-70">Pending</span>
                           )}

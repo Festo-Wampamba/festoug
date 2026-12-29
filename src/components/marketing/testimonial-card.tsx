@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { QuoteIcon, StarFilledIcon, StarIcon } from "@radix-ui/react-icons";
+import { resolveMediaUrl } from "@/lib/media-url";
 
 interface TestimonialCardProps {
   name: string;
@@ -23,7 +24,7 @@ export function TestimonialCard({ name, avatar, role, rating, testimonial, isAct
         {/* Avatar overlapping top-left */}
         <figure className="absolute -top-5 left-4 w-11 h-11">
           <Image
-            src={avatar}
+            src={resolveMediaUrl(avatar, "/images/avatar-1.png")}
             alt={name}
             width={48}
             height={48}

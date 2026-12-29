@@ -56,12 +56,12 @@ export default async function AdminOrdersPage() {
                     <td className="px-6 py-4">
                       <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${
                         order.status === "COMPLETED"
-                          ? "bg-green-500/10 text-green-400"
+                          ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
                           : order.status === "PENDING"
-                          ? "bg-yellow-500/10 text-yellow-400"
+                          ? "bg-amber-500/10 text-amber-700 dark:text-amber-400"
                           : order.status === "REFUNDED"
-                          ? "bg-blue-500/10 text-blue-400"
-                          : "bg-red-500/10 text-red-400"
+                          ? "bg-blue-500/10 text-blue-700 dark:text-blue-400"
+                          : "bg-red-500/10 text-red-700 dark:text-red-400"
                       }`}>
                         {order.status}
                       </span>

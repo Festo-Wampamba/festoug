@@ -2,26 +2,41 @@ import { revalidateTag, unstable_cache } from "next/cache";
 import { and, asc, count, desc, eq } from "drizzle-orm";
 
 import { withRetry } from "@/lib/db";
-import { blogPosts, products, projects, reviews, services, testimonials } from "@/lib/db/schema";
+import {
+  blogPosts,
+  clientLogos,
+  educationEntries,
+  products,
+  projects,
+  reviews,
+  services,
+  skillProofLinks,
+  skillProofs,
+  skills,
+  testimonials,
+  workExperiences,
+} from "@/lib/db/schema";
 import { reviveDates } from "@/lib/revive-dates";
 
 /**
  * Cached reads for the public content pages. Each query runs against the
- * database at most once per hour (or until an admin save clears its tag), so
- * visitors don't wait on a database round trip or a Neon cold start.
- *
- * unstable_cache (not `use cache`) because entries must survive deployments
- * and this app doesn't enable Cache Components. Nothing here may read the
- * request: per-visitor data (session, orders) stays uncached in the page.
+ * database at most once per hour (or until an admin save clears its tag).
  */
-
-export type ContentTag = "projects" | "blog" | "services" | "testimonials" | "products" | "reviews";
+export type ContentTag =
+  | "projects"
+  | "blog"
+  | "services"
+  | "testimonials"
+  | "products"
+  | "reviews"
+  | "clients"
+  | "education"
+  | "experience"
+  | "skills";
 
 const HOUR = 60 * 60;
 
-/** Call after any write that changes what the public pages show. */
 export function revalidateContent(...tags: ContentTag[]) {
-  // expire: 0 so the admin sees their edit on the next load, not a stale copy.
   for (const tag of tags) revalidateTag(tag, { expire: 0 });
 }
 
@@ -44,12 +59,23 @@ export const getActiveTestimonials = cached(
   ["testimonials"],
 );
 
-// ─── Projects ─────────────────────────────────────────────────────────────────
+export const getActiveClientLogos = cached(
+  () => withRetry((db) => db.select().from(clientLogos).where(eq(clientLogos.isActive, true)).orderBy(asc(clientLogos.sortOrder), asc(clientLogos.name))),
+  "active-client-logos",
+  ["clients"],
+);
+
+// ─── Projects / Case Studies ──────────────────────────────────────────────────
 
 export const getFeaturedProjects = cached(
   (limit: number) =>
     withRetry((db) =>
-      db.select().from(projects).where(eq(projects.isActive, true)).orderBy(desc(projects.isFeatured), asc(projects.sortOrder)).limit(limit),
+      db
+        .select()
+        .from(projects)
+        .where(and(eq(projects.isActive, true), eq(projects.status, "SHIPPED")))
+        .orderBy(desc(projects.isFeatured), asc(projects.sortOrder))
+        .limit(limit),
     ),
   "featured-projects",
   ["projects"],
@@ -65,6 +91,106 @@ export const getProjectBySlug = cached(
   async (slug: string) => (await withRetry((db) => db.query.projects.findFirst({ where: eq(projects.slug, slug) }))) ?? null,
   "project-by-slug",
   ["projects"],
+);
+
+// ─── Resume (Education, Work Experience, Skills & Proofs) ─────────────────────
+
+export const getActiveEducation = cached(
+  () => withRetry((db) => db.select().from(educationEntries).where(eq(educationEntries.isActive, true)).orderBy(asc(educationEntries.sortOrder))),
+  "active-education",
+  ["education"],
+);
+
+export const getActiveWorkExperience = cached(
+  () => withRetry((db) => db.select().from(workExperiences).where(eq(workExperiences.isActive, true)).orderBy(asc(workExperiences.sortOrder))),
+  "active-work-experience",
+  ["experience"],
+);
+
+export interface SkillsBlueprintData {
+  skills: {
+    id: string;
+    name: string;
+    layer: "apps" | "backend" | "infra";
+    context: string;
+    sinceYear: number | null;
+    proofIds: string[];
+  }[];
+  proofs: {
+    id: string;
+    title: string;
+    kind: "Product" | "Client" | "Open source" | "Role" | "Coursework";
+    years: string;
+    startYear: number;
+    summary: string;
+    liveUrl: string | null;
+    codeUrl: string | null;
+    projectSlug: string | null;
+    skillIds: string[];
+  }[];
+}
+
+export const getActiveSkillsBlueprint = cached(
+  async (): Promise<SkillsBlueprintData> => {
+    const [skillRows, proofRows, linkRows, projectRows] = await withRetry((db) =>
+      Promise.all([
+        db.select().from(skills).where(eq(skills.isActive, true)).orderBy(asc(skills.sortOrder), asc(skills.name)),
+        db.select().from(skillProofs).where(eq(skillProofs.isActive, true)).orderBy(asc(skillProofs.sortOrder), asc(skillProofs.startYear)),
+        db.select().from(skillProofLinks),
+        db.select({ id: projects.id, slug: projects.slug }).from(projects).where(eq(projects.isActive, true)),
+      ]),
+    );
+
+    const activeSkillIds = new Set(skillRows.map((s) => s.id));
+    const activeProofIds = new Set(proofRows.map((p) => p.id));
+    const proofById = new Map(proofRows.map((p) => [p.id, p]));
+    const projectSlugById = new Map(projectRows.map((p) => [p.id, p.slug]));
+
+    const proofIdsBySkill = new Map<string, string[]>();
+    const skillIdsByProof = new Map<string, string[]>();
+
+    for (const link of linkRows) {
+      if (!activeSkillIds.has(link.skillId) || !activeProofIds.has(link.proofId)) continue;
+      const pList = proofIdsBySkill.get(link.skillId) ?? [];
+      pList.push(link.proofId);
+      proofIdsBySkill.set(link.skillId, pList);
+
+      const sList = skillIdsByProof.get(link.proofId) ?? [];
+      sList.push(link.skillId);
+      skillIdsByProof.set(link.proofId, sList);
+    }
+
+    return {
+      skills: skillRows.map((s) => {
+        const pIds = proofIdsBySkill.get(s.id) ?? [];
+        const years = pIds
+          .map((pid) => proofById.get(pid)?.startYear)
+          .filter((y): y is number => typeof y === "number");
+        return {
+          id: s.id,
+          name: s.name,
+          layer: s.layer,
+          context: s.context,
+          sinceYear: years.length > 0 ? Math.min(...years) : null,
+          proofIds: pIds,
+        };
+      }),
+      proofs: proofRows.map((p) => ({
+        id: p.id,
+        title: p.title,
+        kind: p.kind,
+        years: p.years,
+        startYear: p.startYear,
+        summary: p.summary,
+        liveUrl: p.liveUrl,
+        codeUrl: p.codeUrl,
+        projectSlug: p.projectId ? (projectSlugById.get(p.projectId) ?? null) : null,
+        skillIds: skillIdsByProof.get(p.id) ?? [],
+      })),
+    };
+  },
+  "active-skills-blueprint",
+  ["skills", "projects"],
 );
 
 // ─── Blog ─────────────────────────────────────────────────────────────────────
@@ -98,7 +224,7 @@ export const getPostBySlug = cached(
   ["blog"],
 );
 
-// ─── Store ────────────────────────────────────────────────────────────────────
+// ─── Store / Templates ────────────────────────────────────────────────────────
 
 export const getActiveProducts = cached(
   () => withRetry((db) => db.query.products.findMany({ where: eq(products.isActive, true), orderBy: [desc(products.createdAt)] })),

@@ -128,7 +128,7 @@ const SERVICE_AREAS: Array<{
 
 export default async function ServicesPage() {
   return (
-    <div className="space-y-14 sm:space-y-20">
+    <div className="space-y-14 sm:space-y-16">
       <section className="engineering-hero service-reveal" aria-label="Services introduction">
         <div className="service-hero-grid">
           <header className="min-w-0">

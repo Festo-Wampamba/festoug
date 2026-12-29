@@ -3,7 +3,6 @@ import { Sidebar } from "@/components/layout/sidebar";
 import { Navbar } from "@/components/layout/navbar";
 import { ToastProvider } from "@/components/ui/toast-provider";
 import { BrandMark } from "@/components/brand/brand-logo";
-import { Spotlight } from "@/components/ui/spotlight";
 import { BackToTop } from "@/components/ui/back-to-top";
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {
@@ -34,7 +33,6 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
             <Link href="/contact" className="inline-flex min-h-11 items-center rounded-sm transition-colors hover:text-primary">Get in touch</Link>
           </nav>
         </footer>
-        <Spotlight />
         <BackToTop />
       </div>
     </ToastProvider>

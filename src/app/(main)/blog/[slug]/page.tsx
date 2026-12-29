@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { sanitizeHtml } from "@/lib/sanitize";
+import { resolveMediaUrl } from "@/lib/media-url";
 
 export const dynamic = "force-dynamic";
 
@@ -52,11 +53,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   `;
 
   return (
-    <article className="max-w-3xl mx-auto pb-10">
+    <article className="max-w-3xl mx-auto">
       <div className="mb-8">
         <Link
           href="/blog"
-          className="inline-flex items-center gap-2 text-orange-yellow-crayola hover:text-orange-400 font-medium text-sm transition-colors mb-6"
+          className="inline-flex items-center gap-2 text-primary hover:opacity-80 font-medium text-sm transition-opacity mb-6"
         >
           <ChevronLeft className="w-4 h-4" /> Back to all articles
         </Link>
@@ -75,7 +76,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       {post.coverImage && (
         <div className="w-full mb-12 rounded-2xl overflow-hidden border border-jet bg-eerie-black-1 flex items-center justify-center">
           <Image
-            src={post.coverImage}
+            src={resolveMediaUrl(post.coverImage)}
             alt={post.title}
             width={900}
             height={600}

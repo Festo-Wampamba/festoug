@@ -1,96 +1,122 @@
-import { TimelineItem } from "@/components/marketing/timeline-item";
-import { SkillsBlueprint } from "@/components/marketing/skills-blueprint";
-import { AnimatedBookIcon } from "@/components/marketing/animated-book-icon";
-import { AnimatedBriefcaseIcon } from "@/components/marketing/animated-briefcase-icon";
+import { DownloadIcon } from "@radix-ui/react-icons";
+import {
+  getActiveEducation,
+  getActiveSkillsBlueprint,
+  getActiveWorkExperience,
+} from "@/lib/content";
+import { CmsSkillsBlueprint } from "@/components/marketing/cms-skills-blueprint";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Resume",
-  description: "Education, experience, and technical skills of Festo Wampamba — Full-Stack Software Engineer.",
+  title: "Resume & Skills",
+  description: "Education, work history, and proof-backed technical skills of Festo Wampamba.",
 };
 
-export default function ResumePage() {
+export default async function ResumePage() {
+  const [education, experience, skillsBlueprint] = await Promise.all([
+    getActiveEducation(),
+    getActiveWorkExperience(),
+    getActiveSkillsBlueprint(),
+  ]);
+
   return (
-    <div>
-      <header className="mb-8 relative pb-[15px]">
-        <h1 className="text-white-2 text-[32px] font-semibold capitalize tracking-tight">
-          Resume
-        </h1>
-        <div className="absolute bottom-0 left-0 w-10 h-1 bg-gold rounded-full" />
+    <div className="space-y-10">
+      <header className="mb-12 flex flex-wrap items-end justify-between gap-6 border-b border-border pb-8">
+        <div>
+          <p className="font-mono text-xs uppercase tracking-[0.1em] text-primary">Resume</p>
+          <h1 className="font-editorial mt-2 text-4xl text-foreground sm:text-6xl">
+            Experience &amp; <em className="italic">verified</em> skills.
+          </h1>
+          <p className="mt-4 max-w-[58ch] text-base leading-relaxed text-muted-foreground">
+            Education, real engineering roles, and a skills map where every tool links directly to shipped production work instead of arbitrary percentage bars.
+          </p>
+        </div>
+        <a
+          href="/festoug.pdf"
+          download
+          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-card px-5 text-sm font-medium text-foreground transition-colors hover:border-foreground/40"
+        >
+          <DownloadIcon className="size-4" aria-hidden />
+          Download PDF
+        </a>
       </header>
 
-      {/* Education */}
-      <div className="mb-10">
-        <div className="flex flex-wrap items-center gap-3 mb-6">
-          <div className="grid place-items-center w-10 h-10 rounded-xl bg-orange-yellow-crayola/12 text-orange-yellow-crayola ring-1 ring-orange-yellow-crayola/25">
-            <AnimatedBookIcon className="w-[18px] h-[18px]" />
-          </div>
-          <div>
-            <h2 className="text-white-2 text-xl font-bold uppercase tracking-wide font-head leading-none">Education</h2>
-            <div className="mt-1.5 h-1 w-10 rounded-full bg-primary" />
-          </div>
-        </div>
+      {/* Education + Experience */}
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
+        <section aria-labelledby="education-heading">
+          <h2 id="education-heading" className="font-editorial mb-6 text-3xl text-foreground">
+            Education
+          </h2>
+          <ol className="space-y-4">
+            {education.map((edu) => (
+              <li key={edu.id} className="rounded-2xl border border-border bg-card p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-xs text-primary">{edu.period}</span>
+                  {edu.statusLabel && (
+                    <span className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-medium text-primary">
+                      {edu.statusLabel}
+                    </span>
+                  )}
+                </div>
+                <h3 className="mt-2 text-lg font-semibold text-foreground">{edu.program}</h3>
+                <p className="mt-0.5 text-sm text-muted-foreground">{edu.institution}</p>
+                {edu.description && (
+                  <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
+                    {edu.description}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ol>
+        </section>
 
-        <ol className="list-none">
-          <TimelineItem
-            institution="Makerere University Business School - Nakawa, Uganda"
-            program="Bachelor's Degree in Business Computing"
-            period="2023 - Current"
-            description={`This program focuses on integrating business principles with modern computing techniques, preparing me for a dynamic career in business and technology.\nThe curriculum includes courses in data analysis, information systems, and business management, providing a strong foundation for roles that require both technical and business acumen.`}
-          />
-          <TimelineItem
-            institution="University of the People - Online"
-            program="Bachelor's Degree in Computer Science"
-            period="2025 - Current"
-            description={`This program provides a comprehensive foundation in computer science, covering software engineering, algorithms, data structures, and systems design.\nThe curriculum emphasizes practical problem-solving and prepares graduates for careers in software development, data science, and technology leadership.`}
-          />
-          <TimelineItem
-            institution="ALX - Nairobi, Kenya"
-            program="Certificate in Software Engineering"
-            period="2023 - 2024"
-            description={`This intensive program focused on hands-on learning and real-world problem-solving, covering key areas such as coding, system design, and project management.\nThe program was designed to rapidly build technical skills and prepare me for a successful career in software engineering.`}
-          />
-        </ol>
+        <section aria-labelledby="experience-heading">
+          <h2 id="experience-heading" className="font-editorial mb-6 text-3xl text-foreground">
+            Work History
+          </h2>
+          <ol className="space-y-4">
+            {experience.map((job) => (
+              <li key={job.id} className="rounded-2xl border border-border bg-card p-6">
+                <span className="font-mono text-xs text-primary">{job.period}</span>
+                <h3 className="mt-2 text-lg font-semibold text-foreground">{job.role}</h3>
+                <p className="mt-0.5 text-sm text-muted-foreground">
+                  {job.organization}
+                  {job.location ? ` · ${job.location}` : ""}
+                </p>
+                {job.description && (
+                  <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted-foreground">
+                    {job.description
+                      .split("\n")
+                      .map((line) => line.trim())
+                      .filter(Boolean)
+                      .map((line, i) => (
+                        <li key={i} className="flex gap-2.5">
+                          <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
+                          <span>{line}</span>
+                        </li>
+                      ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ol>
+        </section>
       </div>
 
-      {/* Work History */}
-      <div className="mb-10">
-        <div className="flex flex-wrap items-center gap-3 mb-6">
-          <div className="grid place-items-center w-10 h-10 rounded-xl bg-accent-2/12 text-accent-2 ring-1 ring-accent-2/25">
-            <AnimatedBriefcaseIcon className="w-[18px] h-[18px]" />
-          </div>
-          <div>
-            <h2 className="text-white-2 text-xl font-bold uppercase tracking-wide font-head leading-none">Work History</h2>
-            <div className="mt-1.5 h-1 w-10 rounded-full bg-primary" />
-          </div>
+      {/* Proof-backed Skills Blueprint */}
+      <section id="skills" aria-labelledby="skills-heading" className="mt-16 border-t border-border pt-12">
+        <div className="mb-8">
+          <p className="font-mono text-xs uppercase tracking-[0.1em] text-primary">Capabilities</p>
+          <h2 id="skills-heading" className="font-editorial mt-1 text-3xl text-foreground sm:text-5xl">
+            Skills &amp; <em className="italic">proofs</em>.
+          </h2>
+          <p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-muted-foreground">
+            Select any tool below to see the exact shipped projects, client systems, and roles backing it.
+          </p>
         </div>
-
-        <ol className="list-none">
-          <TimelineItem
-            role="Software Developer"
-            institution="Freelance — Remote"
-            period="2022 — Present"
-            description={`Optimized application performance by regularly conducting code reviews and refactoring, leading to a 25% improvement in system efficiency across major projects like NextEvent UG.\nEnhanced user experience by designing and implementing intuitive user interfaces, which improved customer satisfaction ratings by 35% according to user feedback surveys.\nBoosted customer satisfaction rates through timely resolution of reported technical issues during the support phase of projects.`}
-          />
-          <TimelineItem
-            role="Programmer"
-            institution="Araknerd Software Development Company, Uganda"
-            period="2019 — 2023"
-            description={`Designed and implemented robust databases and table structures for 5 major web applications, enhancing data retrieval speeds and supporting daily transactions for over 10,000 users.\nEnhanced customer experience by providing timely technical support to end users, successfully resolving over 200+ technical issues per month with a 95% satisfaction rate, contributing to a 20% increase in customer retention.`}
-          />
-        </ol>
-      </div>
-
-      {/* Skills */}
-      <div className="mb-4">
-        <div className="mb-6">
-          <h2 className="text-white-2 text-xl font-bold uppercase tracking-wide font-head leading-none">My Skills</h2>
-          <div className="mt-1.5 h-1 w-10 rounded-full bg-primary" />
-        </div>
-        <p className="mb-6 max-w-[60ch] text-sm leading-relaxed text-muted-foreground">
-          Grouped by what you’d hire me for. Every tool links to shipped work you can open.
-        </p>
-        <SkillsBlueprint />
-      </div>
+        <CmsSkillsBlueprint data={skillsBlueprint} />
+      </section>
     </div>
   );
 }

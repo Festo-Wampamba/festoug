@@ -9,7 +9,8 @@ import Link from "next/link";
 import { Metadata } from "next";
 import { ReviewCard } from "@/components/reviews/review-card";
 import { ProductReviewForm } from "./product-review-form";
-import { sanitizeHtml, stripHtml } from "@/lib/sanitize";
+import { sanitizeHtml, stripHtml, isHttpUrl } from "@/lib/sanitize";
+import { resolveMediaUrl } from "@/lib/media-url";
 
 export const dynamic = "force-dynamic";
 
@@ -93,7 +94,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
   ];
 
   return (
-    <article className="xl:pr-[60px]">
+    <article>
       <Link
         href="/store"
         className="inline-flex items-center gap-2 text-light-gray-70 hover:text-orange-yellow-crayola transition-colors mb-8 text-sm font-medium"
@@ -107,16 +108,37 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             <h1 className="text-3xl font-bold text-white-2 mb-2 line-clamp-2">{product.name}</h1>
             <div className="flex items-baseline gap-2 mb-8">
               <span className="text-4xl font-bold text-orange-yellow-crayola">${product.price}</span>
-              <span className="text-light-gray-70 text-sm">USD</span>
+              <span className="text-light-gray-70 text-sm">
+                {product.availability === "COMING_SOON" ? "USD (est. launch price)" : "USD"}
+              </span>
             </div>
 
-            <div className="space-y-4 mb-8">
-              <Link
-                href={`/api/checkout?productId=${product.id}`}
-                className="block w-full text-center bg-orange-yellow-crayola text-smoky-black py-4 rounded-xl font-bold text-lg hover:bg-orange-yellow-crayola/90 hover:shadow-[0_0_20px_rgba(255,181,63,0.3)] transition-all shadow-md"
-              >
-                Purchase Now
-              </Link>
+            <div className="space-y-3 mb-8">
+              {product.availability === "COMING_SOON" ? (
+                <Link
+                  href="/get-started"
+                  className="block w-full text-center bg-foreground text-background py-3.5 rounded-full font-semibold text-sm hover:opacity-90 transition-opacity"
+                >
+                  Request Early Access
+                </Link>
+              ) : (
+                <Link
+                  href={`/api/checkout?productId=${product.id}`}
+                  className="block w-full text-center bg-primary text-primary-foreground py-3.5 rounded-full font-semibold text-sm hover:opacity-90 transition-opacity"
+                >
+                  Purchase Now
+                </Link>
+              )}
+              {isHttpUrl(product.previewUrl) && (
+                <a
+                  href={product.previewUrl!}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block w-full text-center border border-border bg-card text-foreground py-3 rounded-full font-medium text-sm hover:border-foreground/40 transition-colors"
+                >
+                  Live Preview ↗
+                </a>
+              )}
               <p className="text-center text-xs text-light-gray-70 flex flex-col items-center gap-1">
                 <ShieldCheck className="w-4 h-4 text-green-500/80" />
                 Secure checkout handled by Lemon Squeezy
@@ -139,8 +161,8 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
         <div className="lg:col-span-8 space-y-10">
           <div className="aspect-video bg-eerie-black-1 border border-jet rounded-[20px] overflow-hidden flex items-center justify-center relative shadow-1">
             {product.thumbnailUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element -- arbitrary or blob: source; next/image allows Cloudinary only
-              <img src={product.thumbnailUrl} alt={product.name} className="w-full h-full object-cover" />
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={resolveMediaUrl(product.thumbnailUrl)} alt={product.name} className="w-full h-full object-cover" />
             ) : (
               <div className="text-center p-12">
                 <LayoutTemplate className="w-20 h-20 text-orange-yellow-crayola/20 mx-auto mb-4" />
@@ -163,7 +185,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             </h2>
             {product.description ? (
               <div
-                className="prose prose-invert prose-orange max-w-none text-light-gray font-light leading-relaxed prose-a:text-orange-yellow-crayola prose-a:underline hover:prose-a:text-orange-yellow-crayola/80"
+                className="prose dark:prose-invert max-w-none text-muted-foreground font-light leading-relaxed prose-headings:text-foreground prose-strong:text-foreground prose-a:text-primary prose-a:underline hover:prose-a:opacity-80"
                 dangerouslySetInnerHTML={{ __html: sanitizeHtml(product.description) }}
               />
             ) : (

@@ -72,8 +72,8 @@ export default function GetStartedPage() {
             </ul>
             
             <div className="mt-8 pt-6 border-t border-border">
-              <p className="text-muted-foreground text-base leading-relaxed italic">
-                &quot;Festo delivers more than just code; he provides reliable architecture that scales.&quot;
+              <p className="text-muted-foreground text-sm leading-relaxed">
+                Every engagement starts with clear scope, direct communication, and maintainable handoff — built to run smoothly in production.
               </p>
             </div>
           </aside>

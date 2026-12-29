@@ -21,26 +21,26 @@ export default async function AdminCustomersPage() {
     switch (status) {
       case "BANNED":
         return (
-          <span className="flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-red-500/10 text-red-400 border border-red-500/20 w-fit">
+          <span className="flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-red-500/10 text-red-700 dark:text-red-400 border border-red-500/25 w-fit">
             <Ban className="w-3.5 h-3.5" /> Permanently Banned
           </span>
         );
       case "SUSPENDED":
         return (
-          <span className="flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 w-fit">
+          <span className="flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/25 w-fit">
             <ShieldAlert className="w-3.5 h-3.5" /> Suspended (Read-Only)
           </span>
         );
       default:
         if (!emailVerified) {
           return (
-            <span className="flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-orange-500/10 text-orange-400 border border-orange-500/20 w-fit">
+            <span className="flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-orange-500/10 text-orange-700 dark:text-orange-400 border border-orange-500/25 w-fit">
               <MailWarning className="w-3.5 h-3.5" /> Pending Verification
             </span>
           );
         }
         return (
-          <span className="flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-green-500/10 text-green-400 border border-green-500/20 w-fit">
+          <span className="flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25 w-fit">
             <CheckCircle2 className="w-3.5 h-3.5" /> Active
           </span>
         );
@@ -62,16 +62,16 @@ export default async function AdminCustomersPage() {
       {/* Legend */}
       <div className="flex flex-wrap gap-4 text-xs text-light-gray-70">
         <div className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-orange-400" /> Pending — Awaiting email verification
+          <span className="w-2 h-2 rounded-full bg-orange-600 dark:bg-orange-400" /> Pending — Awaiting email verification
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-green-400" /> Active — Full access
+          <span className="w-2 h-2 rounded-full bg-emerald-600 dark:bg-emerald-400" /> Active — Full access
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-yellow-400" /> Suspended — Read-only, no editing
+          <span className="w-2 h-2 rounded-full bg-amber-600 dark:bg-amber-400" /> Suspended — Read-only, no editing
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-red-400" /> Banned — No access, email blacklisted
+          <span className="w-2 h-2 rounded-full bg-red-600 dark:bg-red-400" /> Banned — No access, email blacklisted
         </div>
       </div>
 

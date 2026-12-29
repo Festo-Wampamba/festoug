@@ -1,4 +1,5 @@
 import { getActiveTestimonials } from "@/lib/content";
+import { resolveMediaUrl } from "@/lib/media-url";
 import Image from "next/image";
 
 export const dynamic = "force-dynamic";
@@ -50,7 +51,7 @@ export default async function TestimonialsPage() {
             {/* Avatar */}
             <figure className="absolute top-0 left-6 -translate-y-1/2 rounded-2xl overflow-hidden shadow-lg border-2 border-jet">
               <Image
-                src={t.avatar || "/images/avatar-1.png"}
+                src={resolveMediaUrl(t.avatar, "/images/avatar-1.png")}
                 alt={t.name}
                 width={56}
                 height={56}
