@@ -220,6 +220,11 @@ export function AiAssistant() {
     sendMessage({ text: action.message });
   };
 
+  // Keep auth and banned screens calm and distraction-free.
+  if (pathname?.startsWith("/auth") || pathname?.startsWith("/banned")) {
+    return null;
+  }
+
   const launcher = (
       <aside ref={wheelRef} className="assistant-wheel" aria-label="AI assistant access">
         <span className="assistant-mobile-label" aria-hidden="true">Festo AI</span>

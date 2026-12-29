@@ -183,18 +183,18 @@ export function CabinAuthCard({
     "h-12 w-full rounded-xl border border-white/15 bg-black/25 pl-11 pr-4 text-sm text-[#F5F3EF] placeholder:text-white/45 outline-none transition-colors focus:border-[#EFECE6]/60 focus:bg-black/35";
 
   return (
-    <div className="relative flex min-h-dvh w-full items-center justify-center overflow-hidden bg-[#0E100C] px-4 py-10">
+    <div className="relative flex min-h-dvh w-full items-end justify-center overflow-hidden bg-[#0E100C] px-4 pb-8 pt-40 sm:pb-12 lg:items-center lg:justify-end lg:px-10 lg:pr-[11vw] lg:py-10">
       {/* Owned golden-hour forest cabin architectural backdrop */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/brand/login-cabin-backdrop.webp"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[48%_24%] lg:object-[32%_28%]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/25 via-black/30 to-black/75"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/20 via-black/20 to-black/75 lg:bg-gradient-to-r lg:from-black/15 lg:via-black/25 lg:to-black/65"
       />
 
       {/* Frosted glass card matching reference composition */}

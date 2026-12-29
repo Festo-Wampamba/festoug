@@ -26,7 +26,7 @@ const REAL_PROJECTS: Array<typeof schema.projects.$inferInsert> = [
     clientName: "CampusHomes Uganda",
     year: "2026",
     techStack: ["Next.js", "NestJS", "PostgreSQL", "Redis", "Docker", "Dokploy"],
-    image: "images/project-1.jpg",
+    image: "/images/projects/campushomes.webp",
     description:
       "A student housing discovery and listing platform built with a decoupled Next.js frontend and NestJS API backend, backed by PostgreSQL and Redis.",
     aim:
@@ -47,7 +47,7 @@ const REAL_PROJECTS: Array<typeof schema.projects.$inferInsert> = [
     clientName: "Akolet Properties",
     year: "2026",
     techStack: ["Next.js", "TypeScript", "PostgreSQL", "Docker", "Dokploy"],
-    image: "images/project-3.jpg",
+    image: "/images/projects/akolet-properties.webp",
     description:
       "A technology-driven real estate web platform showcasing residential and commercial listings in Kampala with streamlined inquiry flows and staging/production VPS pipelines.",
     aim:
@@ -68,7 +68,7 @@ const REAL_PROJECTS: Array<typeof schema.projects.$inferInsert> = [
     clientName: "Afridrop Solutions",
     year: "2025",
     techStack: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Drizzle ORM"],
-    image: "images/project-4.jpg",
+    image: "/images/projects/afridrop-solutions.webp",
     description:
       "A marketing, pool-configuration, and online ordering platform for a swimming-pool construction and equipment company, complete with a client portal.",
     aim:
@@ -89,7 +89,7 @@ const REAL_PROJECTS: Array<typeof schema.projects.$inferInsert> = [
     clientName: "KORE Standards",
     year: "2026",
     techStack: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM", "AI Search", "Docker"],
-    image: "images/project-5.jpg",
+    image: "/images/projects/kore-standards.webp",
     description:
       "An AI-assisted talent gateway connecting Uganda's software engineers with legitimate opportunities using hybrid search and reciprocal rank fusion to filter spam and fake postings.",
     aim:
@@ -110,7 +110,7 @@ const REAL_PROJECTS: Array<typeof schema.projects.$inferInsert> = [
     clientName: "KORE Standards",
     year: "2026",
     techStack: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM", "LLM", "Docker"],
-    image: "images/project-7.jpg",
+    image: "/images/projects/analysts-by-kore.webp",
     description:
       "An AI equity research workspace where users search a stock ticker for structured analyst-style reports that cleanly separate sourced financial data from AI-written narrative.",
     aim:
@@ -131,7 +131,7 @@ const REAL_PROJECTS: Array<typeof schema.projects.$inferInsert> = [
     clientName: "FestoUG (Self-Published)",
     year: "2024–2026",
     techStack: ["Next.js 16", "Zitadel OIDC", "PostgreSQL 17", "Backblaze B2", "Dokploy", "Cloudflare"],
-    image: "images/project-8.jpg",
+    image: "/images/projects/festoug-platform.webp",
     description:
       "My personal portfolio, CMS, digital template store, blog, and AI assistant — self-hosted on Ubuntu VPS behind Cloudflare Authenticated Origin Pulls, CrowdSec, Zitadel SSO, and Backblaze B2.",
     aim:
@@ -152,7 +152,7 @@ const REAL_PROJECTS: Array<typeof schema.projects.$inferInsert> = [
     clientName: "Open Source",
     year: "2026",
     techStack: ["Rust", "Tauri", "React", "TypeScript", "Linux", "GitHub Actions"],
-    image: "images/project-6.jpg",
+    image: "/images/projects/clipvault.webp",
     description:
       "A local-first, cross-platform clipboard manager for Windows and Linux (Wayland, X11, GNOME, KDE, Sway, Hyprland) built with Rust and Tauri and released through automated CI.",
     aim:
@@ -173,7 +173,7 @@ const REAL_PROJECTS: Array<typeof schema.projects.$inferInsert> = [
     clientName: "Phylax",
     year: "2026",
     techStack: ["TypeScript", "Node.js", "MCP", "VS Code API", "CLI"],
-    image: "images/project-2.jpg",
+    image: "/images/projects/phylax-tools.webp",
     description:
       "Package-trust verification tools across CLI (phylax-cli-js), editor (phylax-vscode), and AI assistant workflows (phylax-mcp) that inspect packages and repositories before installation.",
     aim:
@@ -205,7 +205,7 @@ const REAL_PRODUCTS: Array<typeof schema.products.$inferInsert> = [
     availability: "COMING_SOON",
     description:
       "A Next.js 16 editorial portfolio, case-study CMS, blog, and Backblaze B2 media pipeline — pure dark mode, light mode, and Dokploy-ready Docker setup. Join early access via Get Started.",
-    thumbnailUrl: "images/project-8.jpg",
+    thumbnailUrl: "/images/projects/festoug-platform.webp",
     downloadUrl: null,
     previewUrl: "https://www.festoug.com",
     screenshots: [],
@@ -220,7 +220,7 @@ const REAL_PRODUCTS: Array<typeof schema.products.$inferInsert> = [
     availability: "COMING_SOON",
     description:
       "Production-tested Docker Compose configs for Zitadel v4 OIDC, Umami analytics, Traefik with Cloudflare Authenticated Origin Pulls, CrowdSec, and automated restic Postgres backups.",
-    thumbnailUrl: "images/project-9.jpg",
+    thumbnailUrl: "/images/projects/kore-standards.webp",
     downloadUrl: null,
     previewUrl: null,
     screenshots: [],

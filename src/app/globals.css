@@ -216,7 +216,7 @@
 
 /* Editorial display helper — Instrument Serif with crisp tight tracking. */
 .font-editorial {
-  font-family: var(--font-display);
+  font-family: var(--font-instrument-serif), Georgia, serif;
   font-weight: 400;
   letter-spacing: -0.02em;
 }

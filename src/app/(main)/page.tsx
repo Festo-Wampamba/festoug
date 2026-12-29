@@ -2,7 +2,10 @@ import Link from "next/link";
 import {
   ArrowRightIcon,
   ArrowTopRightIcon,
+  CodeIcon,
   DownloadIcon,
+  LockClosedIcon,
+  PersonIcon,
 } from "@radix-ui/react-icons";
 import { ServiceCard } from "@/components/marketing/service-card";
 import { PortfolioGrid } from "@/components/marketing/portfolio-grid";
@@ -113,9 +116,9 @@ export default async function HomePage() {
             </dl>
           </div>
 
-          {/* Portrait inside a calm obsidian arch frame (Aaron Reyes / Arjun Mehta style) */}
+          {/* Portrait inside a calm editorial arch frame (Aaron Reyes / Arjun Mehta style) */}
           <div className="relative mx-auto w-full max-w-[380px] lg:col-span-5 lg:ml-auto lg:mr-0 lg:max-w-[420px]">
-            <div className="relative overflow-hidden rounded-t-full rounded-b-3xl bg-[#141416] pt-6">
+            <div className="relative overflow-hidden rounded-t-full rounded-b-[2rem] border border-border bg-muted shadow-[0_28px_60px_-32px_rgba(0,0,0,0.3)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/festo03-hero.webp"
@@ -123,22 +126,91 @@ export default async function HomePage() {
                 className="aspect-[4/4.6] w-full object-cover object-top"
               />
             </div>
-            <div className="mt-4 flex items-center justify-between px-1 text-xs text-muted-foreground">
-              <span className="font-mono">FestoUG · Kampala, UG</span>
-              <span>Self-hosted on Ubuntu VPS</span>
+            <div className="absolute -bottom-4 left-4 right-4 sm:left-auto sm:right-[-10px] sm:bottom-8 flex items-center gap-3 rounded-2xl border border-border bg-card/95 px-4 py-3 shadow-md backdrop-blur-sm">
+              <span className="size-2.5 shrink-0 rounded-full bg-primary" aria-hidden />
+              <div className="text-xs leading-snug">
+                <p className="font-semibold text-card-foreground">Open for select builds</p>
+                <p className="text-muted-foreground">Kampala, UG · Remote worldwide</p>
+              </div>
             </div>
           </div>
         </div>
 
         {/* Verified client logos strip */}
         {logos.length > 0 && (
-          <div className="mt-16 border-t border-border pt-8">
+          <div className="mt-20 border-t border-border pt-8">
             <p className="mb-4 font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
               Teams &amp; products I have shipped for
             </p>
             <ClientLogos logos={logos} />
           </div>
         )}
+      </section>
+
+      {/* ─── Editorial About / Engineering Philosophy Split ─── */}
+      <section aria-labelledby="about-heading" className="border-t border-border py-16 sm:py-22">
+        <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-5">
+            <div className="contrast-band rounded-3xl p-7 sm:p-9">
+              <p className="font-mono text-xs uppercase tracking-[0.1em] text-[#34D399]">
+                One Engineer · Full Ownership
+              </p>
+              <p className="font-editorial mt-4 text-3xl leading-[1.15] text-[var(--contrast-band-foreground)] sm:text-4xl">
+                From crisp interfaces to the <em className="italic">servers</em> keeping them online.
+              </p>
+              <dl className="mt-8 space-y-3 border-t border-[var(--contrast-band-border)] pt-6 text-sm">
+                <div className="flex items-center justify-between gap-4">
+                  <dt className="text-[var(--contrast-band-muted)]">Frontend &amp; UX</dt>
+                  <dd className="font-mono text-xs text-[var(--contrast-band-foreground)]">Next.js · React · Tailwind</dd>
+                </div>
+                <div className="flex items-center justify-between gap-4">
+                  <dt className="text-[var(--contrast-band-muted)]">APIs &amp; Data</dt>
+                  <dd className="font-mono text-xs text-[var(--contrast-band-foreground)]">Node · Postgres · Drizzle</dd>
+                </div>
+                <div className="flex items-center justify-between gap-4">
+                  <dt className="text-[var(--contrast-band-muted)]">Infrastructure</dt>
+                  <dd className="font-mono text-xs text-[var(--contrast-band-foreground)]">Docker · Dokploy · Zero Trust</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <p className="font-mono text-xs uppercase tracking-[0.1em] text-primary">About Me</p>
+            <h2 id="about-heading" className="font-editorial mt-2 text-3xl leading-[1.12] text-foreground sm:text-5xl">
+              Engineering with clarity, building systems that <em className="italic">last</em>.
+            </h2>
+            <p className="mt-5 max-w-[60ch] text-base leading-relaxed text-muted-foreground">
+              I work directly with founders, teams, and growing Ugandan businesses to turn messy operational problems into dependable software — without bloated handoffs between a designer, a backend developer, and a hosting vendor.
+            </p>
+            <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-3">
+              <div className="space-y-2 border-t border-border pt-4">
+                <CodeIcon className="size-4 text-primary" aria-hidden />
+                <h3 className="text-sm font-semibold text-foreground">Clean Architecture</h3>
+                <p className="text-xs leading-relaxed text-muted-foreground">Typed schemas, readable code, and maintainable deployments from day one.</p>
+              </div>
+              <div className="space-y-2 border-t border-border pt-4">
+                <LockClosedIcon className="size-4 text-primary" aria-hidden />
+                <h3 className="text-sm font-semibold text-foreground">Self-Hosted Ops</h3>
+                <p className="text-xs leading-relaxed text-muted-foreground">Hardened VPS stacks, mTLS origin pulls, SSO, and nightly encrypted backups.</p>
+              </div>
+              <div className="space-y-2 border-t border-border pt-4">
+                <PersonIcon className="size-4 text-primary" aria-hidden />
+                <h3 className="text-sm font-semibold text-foreground">Direct Delivery</h3>
+                <p className="text-xs leading-relaxed text-muted-foreground">Clear scope, staging previews before launch, and honest post-ship support.</p>
+              </div>
+            </div>
+            <div className="mt-8">
+              <Link
+                href="/resume"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-card px-5 text-sm font-medium text-foreground transition-colors hover:border-foreground/40"
+              >
+                Read Experience &amp; Education
+                <ArrowRightIcon className="size-4" aria-hidden />
+              </Link>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* ─── Services ─── */}
@@ -229,6 +301,32 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      {/* ─── How I Work (4-step editorial process strip) ─── */}
+      <section aria-labelledby="process-heading" className="border-t border-border py-16 sm:py-20">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+          <div className="mb-10 max-w-[52ch]">
+            <p className="font-mono text-xs uppercase tracking-[0.1em] text-primary">Process</p>
+            <h2 id="process-heading" className="font-editorial mt-2 text-3xl text-foreground sm:text-5xl">
+              A clear path from <em className="italic">brief</em> to production.
+            </h2>
+          </div>
+          <ol className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { step: "01", title: "Scope & Audit", body: "Align on goals, users, constraints, and what actually needs to ship first." },
+              { step: "02", title: "Build & Stage", body: "Ship working UI, typed APIs, and Postgres migrations onto a private staging preview." },
+              { step: "03", title: "Harden & Launch", body: "Wire TLS, access rules, monitoring, backups, and zero-downtime Docker rollout." },
+              { step: "04", title: "Handover & Support", body: "Clean documentation, full CMS ownership, and optional ongoing maintenance." },
+            ].map((item) => (
+              <li key={item.step} className="border-t border-border pt-5">
+                <span className="font-editorial italic text-4xl text-primary">{item.step}</span>
+                <h3 className="mt-3 text-base font-semibold text-foreground">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
       {/* ─── Verified Testimonials (hidden completely when 0 real rows exist) ─── */}
       {testimonials.length > 0 && (
