@@ -49,6 +49,20 @@ export function PortfolioForm({ project }: PortfolioFormProps) {
   const [slug, setSlug] = useState(project?.slug || "");
   const [slugTouched, setSlugTouched] = useState(false);
 
+  const previewSrc = (() => {
+    const candidate = resolveMediaUrl(imageUrl);
+    if (!candidate) return "";
+    if (candidate.startsWith("/")) {
+      return /^\/[a-zA-Z0-9._\-/%]+$/.test(candidate) ? candidate : "";
+    }
+    try {
+      const parsed = new URL(candidate);
+      return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.href : "";
+    } catch {
+      return "";
+    }
+  })();
+
   async function handleImageUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -219,10 +233,10 @@ export function PortfolioForm({ project }: PortfolioFormProps) {
             {uploading ? "Uploading…" : "Upload"}
             <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" disabled={uploading} />
           </label>
-          {imageUrl && (
+          {previewSrc && (
             <div className="w-14 h-11 rounded-lg overflow-hidden border border-border shrink-0 bg-muted">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={resolveMediaUrl(imageUrl)} alt="Preview" className="w-full h-full object-cover" />
+              <img src={previewSrc} alt="Preview" className="w-full h-full object-cover" />
             </div>
           )}
         </div>
