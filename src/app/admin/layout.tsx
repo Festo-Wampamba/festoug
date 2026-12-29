@@ -1,7 +1,7 @@
 import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { AdminNav } from "@/components/admin/admin-nav";
-import { Shield } from "lucide-react";
+import { BrandMark } from "@/components/brand/brand-logo";
 import { ToastProvider } from "@/components/ui/toast-provider";
 
 export default async function AdminLayout({
@@ -21,9 +21,7 @@ export default async function AdminLayout({
     <ToastProvider>
       <div className="mx-auto min-h-dvh max-w-[1440px] px-4 py-6 sm:px-6 sm:py-8 xl:py-10">
         <header className="mb-6 flex items-center gap-3 sm:mb-8">
-          <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-            <Shield className="size-5" aria-hidden />
-          </div>
+          <BrandMark variant="tile" className="size-11 shrink-0" />
           <div className="min-w-0">
             <h1 className="truncate text-lg font-semibold tracking-tight text-foreground sm:text-xl">Admin</h1>
             <p className="truncate text-sm text-muted-foreground">Signed in as {session.user.name}</p>

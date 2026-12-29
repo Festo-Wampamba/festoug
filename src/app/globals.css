@@ -537,18 +537,44 @@
 .assistant-panel:not([open]) { display: none; }
 .assistant-panel::backdrop { background: rgb(16 34 27 / .28); }
 @media (max-width: 1023px) {
-  .assistant-panel { right: 12px; width: min(400px, calc(100vw - 24px)); }
+  .assistant-wheel {
+    transition: transform .22s var(--ease-out), opacity .2s var(--ease-out);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .assistant-wheel { transition: none; }
+  }
+  .assistant-wheel[data-tucked="true"]:not(:focus-within) {
+    transform: translateY(calc(100% + 28px));
+    opacity: 0;
+    pointer-events: none;
+  }
+  .assistant-launcher {
+    width: 44px;
+    height: 44px;
+    outline: none;
+    box-shadow: 0 0 0 1px var(--border), 0 4px 14px color-mix(in srgb, var(--foreground) 20%, transparent);
+  }
+  .assistant-panel {
+    inset: auto 12px calc(68px + env(safe-area-inset-bottom, 0px)) 12px;
+    width: auto;
+    max-width: 420px;
+    margin-inline-start: auto;
+    height: min(520px, calc(100dvh - 150px - env(safe-area-inset-bottom, 0px)));
+  }
+  .back-to-top {
+    left: max(12px, env(safe-area-inset-left, 0px));
+    bottom: max(12px, calc(env(safe-area-inset-bottom, 0px) + 8px));
+  }
   body:has(.portfolio-shell) .portfolio-body,
   body:has(.portfolio-shell) .site-footer,
   body:has(.portfolio-shell) .site-header-inner { margin-inline-end: 0; }
-  /* The assistant is a floating button here too (it used to be an 80px bar
-     across every screen). The padding lets the last line scroll clear of it. */
-  .portfolio-shell { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+  /* Compact floating launcher; padding lets the last line scroll clear of it. */
+  .portfolio-shell { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
   body:has(.portfolio-shell) .assistant-wheel::before,
   body:has(.portfolio-shell) .assistant-wheel::after { display: none; }
   body:has(.portfolio-shell) .assistant-panel {
-    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
-    height: min(620px, calc(100dvh - 108px - env(safe-area-inset-bottom, 0px)));
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    height: min(520px, calc(100dvh - 150px - env(safe-area-inset-bottom, 0px)));
   }
 }
 @media (max-width: 639px) {

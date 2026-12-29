@@ -133,6 +133,7 @@ export function AiAssistant() {
   }, [session, welcomed, setMessages]);
 
   useEffect(() => {
+    let lastY = window.scrollY;
     let frame = 0;
     const positionWheel = () => {
       const wheel = wheelRef.current;
@@ -140,16 +141,35 @@ export function AiAssistant() {
       // The route layout may stream in after the assistant first mounts.
       const body = document.querySelector(".portfolio-body");
       const footer = document.querySelector(".site-footer");
+      const isCompact = window.innerWidth < 1024;
       const bodyRight = body?.getBoundingClientRect().right;
       // Let 8px of the tire sit inside the panel edge, within its empty padding.
-      const right = bodyRight == null ? 12 : Math.max(12, document.documentElement.clientWidth - bodyRight - 48);
+      const right = isCompact || bodyRight == null
+        ? 12
+        : Math.max(12, document.documentElement.clientWidth - bodyRight - 48);
       const footerTop = footer?.getBoundingClientRect().top;
+      const baseBottom = isCompact ? 12 : 16;
       const bottom = Math.min(
-        Math.max(16, footerTop != null ? window.innerHeight - footerTop + 12 : 16),
-        Math.max(16, window.innerHeight - 168),
+        Math.max(baseBottom, footerTop != null ? window.innerHeight - footerTop + 12 : baseBottom),
+        Math.max(baseBottom, window.innerHeight - 168),
       );
       wheel.style.setProperty("--wheel-right", `${right}px`);
       wheel.style.setProperty("--wheel-bottom", `${bottom}px`);
+
+      // On mobile/tablet, tuck the floating launcher while scrolling down through content
+      // so it never blocks case studies, years, or text; reveal on scroll up, top, or bottom.
+      // Uses dataset to match useWheelDrive and avoid re-rendering on scroll frames.
+      const currentY = window.scrollY;
+      const nearTop = currentY < 80;
+      const nearBottom = document.documentElement.scrollHeight - currentY - window.innerHeight < 140;
+      if (!isCompact || isOpen || nearTop || nearBottom) {
+        delete wheel.dataset.tucked;
+      } else if (currentY - lastY > 12) {
+        wheel.dataset.tucked = "true";
+      } else if (lastY - currentY > 8) {
+        delete wheel.dataset.tucked;
+      }
+      lastY = currentY;
     };
     const schedule = () => {
       cancelAnimationFrame(frame);
@@ -166,7 +186,7 @@ export function AiAssistant() {
       window.removeEventListener("resize", schedule);
       window.removeEventListener("scroll", schedule);
     };
-  }, [pathname]);
+  }, [pathname, isOpen]);
 
   const closeChat = () => {
     dialogRef.current?.close();
