@@ -96,7 +96,7 @@ const REAL_PROJECTS: Array<typeof schema.projects.$inferInsert> = [
       "Combat scam job listings and noise while helping vetted Ugandan tech talent stand out to serious global and local teams.",
     impact:
       "Built an end-to-end discovery and matching platform with structured profiles, automated ranking signals, and isolated staging infrastructure.",
-    liveUrl: "https://korestandard.com",
+    liveUrl: "https://staging.korestandard.com",
     repoUrl: "https://github.com/Festo-Wampamba/kore-standards",
     isFeatured: true,
     isActive: true,
@@ -117,7 +117,7 @@ const REAL_PROJECTS: Array<typeof schema.projects.$inferInsert> = [
       "Eliminate hallucinated investment numbers by enforcing deterministic scoring for rankings while confining the LLM strictly to readable narrative synthesis.",
     impact:
       "Automated daily screening across a curated equity universe and presented clear, auditable research reports through a clean web interface.",
-    liveUrl: "https://analysts.korestandard.com",
+    liveUrl: null,
     repoUrl: "https://github.com/Festo-Wampamba/analysts",
     isFeatured: false,
     isActive: true,
@@ -299,8 +299,8 @@ const REAL_PROOFS: Array<{
   { title: "CampusHomes", kind: "Client", years: "2026", startYear: 2026, summary: "Decoupled Next.js + NestJS housing platform with Postgres and Redis hosted on Dokploy.", liveUrl: "https://campushomes.co.ug", codeUrl: null, projectSlug: "campushomes", sortOrder: 2 },
   { title: "Akolet Properties", kind: "Client", years: "2026", startYear: 2026, summary: "Real estate platform with staging and production environments on self-hosted infrastructure.", liveUrl: "https://www.akolet.co.ug", codeUrl: null, projectSlug: "akolet-properties", sortOrder: 3 },
   { title: "Afridrop Solutions", kind: "Client", years: "2025", startYear: 2025, summary: "Swimming-pool configurator, marketing site, and online checkout built with Next.js and Drizzle.", liveUrl: "https://www.afridropsolutions.com", codeUrl: "https://github.com/Festo-Wampamba/Afridrop", projectSlug: "afridrop-solutions", sortOrder: 4 },
-  { title: "KORE Standards", kind: "Product", years: "2026", startYear: 2026, summary: "AI-assisted talent matching platform using hybrid search and PostgreSQL.", liveUrl: "https://korestandard.com", codeUrl: "https://github.com/Festo-Wampamba/kore-standards", projectSlug: "kore-standards", sortOrder: 5 },
-  { title: "Analysts by KORE", kind: "Product", years: "2026", startYear: 2026, summary: "Deterministic scoring + LLM narrative equity research platform.", liveUrl: "https://analysts.korestandard.com", codeUrl: "https://github.com/Festo-Wampamba/analysts", projectSlug: "analysts-by-kore", sortOrder: 6 },
+  { title: "KORE Standards", kind: "Product", years: "2026", startYear: 2026, summary: "AI-assisted talent matching platform using hybrid search and PostgreSQL.", liveUrl: "https://staging.korestandard.com", codeUrl: "https://github.com/Festo-Wampamba/kore-standards", projectSlug: "kore-standards", sortOrder: 5 },
+  { title: "Analysts by KORE", kind: "Product", years: "2026", startYear: 2026, summary: "Deterministic scoring + LLM narrative equity research platform.", liveUrl: null, codeUrl: "https://github.com/Festo-Wampamba/analysts", projectSlug: "analysts-by-kore", sortOrder: 6 },
   { title: "ClipVault", kind: "Open source", years: "2026", startYear: 2026, summary: "Local-first cross-platform clipboard manager built in Rust, Tauri, and React.", liveUrl: null, codeUrl: "https://github.com/Festo-Wampamba/clipvault", projectSlug: "clipvault", sortOrder: 7 },
   { title: "Phylax Tools", kind: "Open source", years: "2026", startYear: 2026, summary: "CLI, VS Code extension, and MCP server verifying package trust before installation.", liveUrl: null, codeUrl: "https://github.com/Festo-Wampamba/phylax-cli-js", projectSlug: "phylax-tools", sortOrder: 8 },
   { title: "Araknerd", kind: "Role", years: "2019–2023", startYear: 2019, summary: "Programmer maintaining production relational schemas and end-user technical support.", liveUrl: null, codeUrl: null, projectSlug: null, sortOrder: 9 },
