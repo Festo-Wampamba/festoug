@@ -38,7 +38,7 @@ export default async function ProjectDetailPage({
         : "Queued";
 
   return (
-    <article className="mx-auto max-w-[960px] px-5 py-12 sm:px-8 sm:py-16">
+    <article className="max-w-4xl">
       <Link
         href="/portfolio"
         className="mb-8 inline-flex min-h-10 items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"

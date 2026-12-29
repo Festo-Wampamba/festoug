@@ -21,7 +21,7 @@ export default async function ResumePage() {
   ]);
 
   return (
-    <div className="mx-auto max-w-[1280px] px-5 py-12 sm:px-8 sm:py-16">
+    <div className="space-y-10">
       <header className="mb-12 flex flex-wrap items-end justify-between gap-6 border-b border-border pb-8">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.1em] text-primary">Resume</p>

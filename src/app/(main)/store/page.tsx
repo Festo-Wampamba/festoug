@@ -15,7 +15,7 @@ export default async function StorePage() {
   const items = await getActiveProducts();
 
   return (
-    <div className="mx-auto max-w-[1280px] px-5 py-12 sm:px-8 sm:py-16">
+    <div className="space-y-10">
       <header className="mb-12 border-b border-border pb-8">
         <p className="font-mono text-xs uppercase tracking-[0.1em] text-primary">Storefront</p>
         <h1 className="font-editorial mt-2 text-4xl text-foreground sm:text-6xl">

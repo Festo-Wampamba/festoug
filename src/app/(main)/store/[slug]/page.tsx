@@ -94,7 +94,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
   ];
 
   return (
-    <article className="mx-auto max-w-[1280px] px-5 py-12 sm:px-8 sm:py-16">
+    <article>
       <Link
         href="/store"
         className="inline-flex items-center gap-2 text-light-gray-70 hover:text-orange-yellow-crayola transition-colors mb-8 text-sm font-medium"

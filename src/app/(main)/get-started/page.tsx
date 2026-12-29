@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function GetStartedPage() {
   return (
-    <div className="mx-auto max-w-[1280px] px-5 py-12 sm:px-8 sm:py-16">
+    <div>
       
       {/* Page Header */}
       <header className="mb-10 md:mb-16 max-w-[65ch]">

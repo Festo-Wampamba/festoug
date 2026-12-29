@@ -19,7 +19,7 @@ export default async function DashboardLayout({
   const user = session.user;
 
   return (
-    <div className="mx-auto max-w-[1280px] px-5 py-10 sm:px-8 sm:py-12">
+    <div>
 
       {/* Dashboard Header */}
       <header className="mb-8">

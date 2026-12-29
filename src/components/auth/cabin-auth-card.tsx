@@ -3,8 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Eye, EyeOff, Loader2, Lock, Mail, ShieldCheck, User } from "lucide-react";
+import { ArrowLeft, Eye, EyeOff, Loader2, Lock, Mail, ShieldCheck, User } from "lucide-react";
 import { BrandMark } from "@/components/brand/brand-logo";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 type AuthMode = "signin" | "signup" | "forgot" | "totp";
 
@@ -180,69 +181,77 @@ export function CabinAuthCard({
   }
 
   const inputClass =
-    "h-12 w-full rounded-xl border border-white/15 bg-black/25 pl-11 pr-4 text-sm text-[#F5F3EF] placeholder:text-white/45 outline-none transition-colors focus:border-[#EFECE6]/60 focus:bg-black/35";
+    "h-12 w-full rounded-2xl border border-foreground/12 bg-background/45 pl-11 pr-4 text-sm text-foreground placeholder:text-muted-foreground outline-none backdrop-blur-md transition-colors focus:border-primary/60 focus:bg-background/70 dark:border-white/15 dark:bg-white/[0.05] dark:placeholder:text-white/45 dark:focus:border-white/40 dark:focus:bg-white/[0.09]";
 
   return (
-    <div className="relative flex min-h-dvh w-full items-end justify-center overflow-hidden bg-[#0E100C] px-4 pb-8 pt-40 sm:pb-12 lg:items-center lg:justify-end lg:px-10 lg:pr-[11vw] lg:py-10">
-      {/* Owned golden-hour forest cabin architectural backdrop */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/brand/login-cabin-backdrop.webp"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[48%_24%] lg:object-[32%_28%]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/20 via-black/20 to-black/75 lg:bg-gradient-to-r lg:from-black/15 lg:via-black/25 lg:to-black/65"
-      />
+    <div className="relative flex min-h-dvh w-full items-center justify-center overflow-hidden bg-background/70 px-4 py-16 backdrop-blur-3xl">
+      {/* Subtle transparent frosted-glass atmosphere (zero photo, zero green tint) */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10">
+        <div className="absolute -left-24 -top-24 size-[28rem] rounded-full bg-foreground/[0.04] blur-3xl dark:bg-white/[0.05]" />
+        <div className="absolute -bottom-28 -right-24 size-[30rem] rounded-full bg-primary/[0.06] blur-3xl dark:bg-white/[0.04]" />
+        <div className="absolute inset-0 bg-background/45 backdrop-blur-[90px]" />
+      </div>
 
-      {/* Frosted glass card matching reference composition */}
-      <div className="relative z-10 w-full max-w-[400px] rounded-[28px] border border-white/15 bg-[#1B1D17]/70 p-7 text-[#F5F3EF] shadow-[0_32px_80px_-20px_rgba(0,0,0,0.8)] backdrop-blur-2xl sm:p-9">
+      {/* Minimal top controls: return home + light/dark toggle */}
+      <div className="fixed inset-x-0 top-0 z-20 flex items-center justify-between px-5 py-4 sm:px-8">
+        <Link
+          href="/"
+          className="inline-flex min-h-10 items-center gap-2 rounded-full border border-foreground/10 bg-white/45 px-4 text-xs font-medium text-foreground shadow-sm backdrop-blur-2xl backdrop-saturate-[180%] transition-colors hover:bg-white/65 dark:border-white/15 dark:bg-white/[0.06] dark:hover:bg-white/[0.11]"
+        >
+          <ArrowLeft className="size-3.5" aria-hidden />
+          Back to home
+        </Link>
+        <div className="rounded-full border border-foreground/10 bg-white/45 p-0.5 shadow-sm backdrop-blur-2xl backdrop-saturate-[180%] dark:border-white/15 dark:bg-white/[0.06]">
+          <ThemeToggle />
+        </div>
+      </div>
+
+      {/* Clear iOS-style Liquid Glass card */}
+      <div className="relative z-10 w-full max-w-[410px] rounded-[30px] border border-white/75 bg-white/45 p-7 text-foreground shadow-[0_28px_72px_-28px_rgba(0,0,0,0.18),inset_0_1px_0_rgba(255,255,255,0.92)] backdrop-blur-3xl backdrop-saturate-[180%] dark:border-white/18 dark:bg-white/[0.06] dark:shadow-[0_32px_80px_-24px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.18)] sm:p-9">
         {/* Centered brand mark */}
         <div className="mb-7 flex justify-center">
-          <Link href="/" aria-label="FestoUG Home" className="text-[#F5F3EF] transition-opacity hover:opacity-80">
+          <Link href="/" aria-label="FestoUG Home" className="text-foreground transition-opacity hover:opacity-80">
             <BrandMark className="size-9" />
           </Link>
         </div>
 
         {/* Underline Tabs (Sign In / Sign Up) */}
         {(mode === "signin" || mode === "signup") && (
-          <div className="mb-7 grid grid-cols-2 border-b border-white/12">
+          <div className="mb-7 grid grid-cols-2 border-b border-foreground/12 dark:border-white/12">
             <button
               type="button"
               onClick={() => switchMode("signin")}
               className={`relative pb-3 text-center text-sm font-medium transition-colors ${
-                mode === "signin" ? "text-[#F5F3EF]" : "text-white/50 hover:text-white/80"
+                mode === "signin" ? "text-foreground" : "text-muted-foreground hover:text-foreground"
               }`}
             >
               Sign In
               {mode === "signin" && (
-                <span aria-hidden className="absolute inset-x-0 bottom-[-1px] h-[2px] rounded-full bg-[#EFECE6]" />
+                <span aria-hidden className="absolute inset-x-0 bottom-[-1px] h-[2px] rounded-full bg-foreground" />
               )}
             </button>
             <button
               type="button"
               onClick={() => switchMode("signup")}
               className={`relative pb-3 text-center text-sm font-medium transition-colors ${
-                mode === "signup" ? "text-[#F5F3EF]" : "text-white/50 hover:text-white/80"
+                mode === "signup" ? "text-foreground" : "text-muted-foreground hover:text-foreground"
               }`}
             >
               Sign Up
               {mode === "signup" && (
-                <span aria-hidden className="absolute inset-x-0 bottom-[-1px] h-[2px] rounded-full bg-[#EFECE6]" />
+                <span aria-hidden className="absolute inset-x-0 bottom-[-1px] h-[2px] rounded-full bg-foreground" />
               )}
             </button>
           </div>
         )}
 
         {error && (
-          <div role="alert" className="mb-5 rounded-xl border border-red-400/35 bg-red-950/50 px-4 py-2.5 text-center text-xs text-red-200">
+          <div role="alert" className="mb-5 rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-center text-xs text-red-700 backdrop-blur-md dark:text-red-200">
             {error}
           </div>
         )}
         {notice && (
-          <div role="status" className="mb-5 rounded-xl border border-emerald-400/30 bg-emerald-950/45 px-4 py-2.5 text-center text-xs text-emerald-100">
+          <div role="status" className="mb-5 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-center text-xs text-emerald-800 backdrop-blur-md dark:text-emerald-200">
             {notice}
           </div>
         )}
@@ -251,11 +260,11 @@ export function CabinAuthCard({
         {mode === "signin" && (
           <form onSubmit={handleSignIn} className="space-y-4">
             <div>
-              <label htmlFor="auth-email" className="mb-2 block text-xs font-medium text-white/85">
+              <label htmlFor="auth-email" className="mb-2 block text-xs font-medium text-foreground/85">
                 Email
               </label>
               <div className="relative">
-                <Mail className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-white/45" aria-hidden />
+                <Mail className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
                 <input
                   id="auth-email"
                   type="text"
@@ -270,11 +279,11 @@ export function CabinAuthCard({
             </div>
 
             <div>
-              <label htmlFor="auth-password" className="mb-2 block text-xs font-medium text-white/85">
+              <label htmlFor="auth-password" className="mb-2 block text-xs font-medium text-foreground/85">
                 Password
               </label>
               <div className="relative">
-                <Lock className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-white/45" aria-hidden />
+                <Lock className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
                 <input
                   id="auth-password"
                   type={showPassword ? "text" : "password"}
@@ -289,7 +298,7 @@ export function CabinAuthCard({
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-2 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center rounded-lg text-white/55 transition-colors hover:text-[#F5F3EF]"
+                  className="absolute right-2 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground"
                 >
                   {showPassword ? <EyeOff className="size-4" aria-hidden /> : <Eye className="size-4" aria-hidden />}
                 </button>
@@ -300,7 +309,7 @@ export function CabinAuthCard({
               <button
                 type="button"
                 onClick={() => switchMode("forgot")}
-                className="text-xs text-white/75 underline underline-offset-4 transition-colors hover:text-[#F5F3EF]"
+                className="text-xs text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
               >
                 Forgot password?
               </button>
@@ -309,7 +318,7 @@ export function CabinAuthCard({
             <button
               type="submit"
               disabled={busy}
-              className="mt-2 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#EFECE6] text-sm font-semibold text-[#141612] transition-opacity hover:opacity-92 disabled:opacity-60"
+              className="mt-2 inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-foreground text-sm font-semibold text-background shadow-sm transition-opacity hover:opacity-90 disabled:opacity-60"
             >
               {busy && <Loader2 className="size-4 animate-spin" aria-hidden />}
               Sign In
@@ -321,11 +330,11 @@ export function CabinAuthCard({
         {mode === "signup" && (
           <form onSubmit={handleSignUp} className="space-y-4">
             <div>
-              <label htmlFor="auth-name" className="mb-2 block text-xs font-medium text-white/85">
+              <label htmlFor="auth-name" className="mb-2 block text-xs font-medium text-foreground/85">
                 Full Name
               </label>
               <div className="relative">
-                <User className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-white/45" aria-hidden />
+                <User className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
                 <input
                   id="auth-name"
                   type="text"
@@ -340,11 +349,11 @@ export function CabinAuthCard({
             </div>
 
             <div>
-              <label htmlFor="auth-signup-email" className="mb-2 block text-xs font-medium text-white/85">
+              <label htmlFor="auth-signup-email" className="mb-2 block text-xs font-medium text-foreground/85">
                 Email
               </label>
               <div className="relative">
-                <Mail className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-white/45" aria-hidden />
+                <Mail className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
                 <input
                   id="auth-signup-email"
                   type="email"
@@ -359,11 +368,11 @@ export function CabinAuthCard({
             </div>
 
             <div>
-              <label htmlFor="auth-signup-password" className="mb-2 block text-xs font-medium text-white/85">
-                Password <span className="text-white/45">(12+ characters)</span>
+              <label htmlFor="auth-signup-password" className="mb-2 block text-xs font-medium text-foreground/85">
+                Password <span className="text-muted-foreground">(12+ characters)</span>
               </label>
               <div className="relative">
-                <Lock className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-white/45" aria-hidden />
+                <Lock className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
                 <input
                   id="auth-signup-password"
                   type={showPassword ? "text" : "password"}
@@ -379,7 +388,7 @@ export function CabinAuthCard({
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-2 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center rounded-lg text-white/55 transition-colors hover:text-[#F5F3EF]"
+                  className="absolute right-2 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground"
                 >
                   {showPassword ? <EyeOff className="size-4" aria-hidden /> : <Eye className="size-4" aria-hidden />}
                 </button>
@@ -389,7 +398,7 @@ export function CabinAuthCard({
             <button
               type="submit"
               disabled={busy}
-              className="mt-2 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#EFECE6] text-sm font-semibold text-[#141612] transition-opacity hover:opacity-92 disabled:opacity-60"
+              className="mt-2 inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-foreground text-sm font-semibold text-background shadow-sm transition-opacity hover:opacity-90 disabled:opacity-60"
             >
               {busy && <Loader2 className="size-4 animate-spin" aria-hidden />}
               Create Account
@@ -401,11 +410,11 @@ export function CabinAuthCard({
         {mode === "totp" && (
           <form onSubmit={handleTotp} className="space-y-4">
             <div className="text-center">
-              <h1 className="text-lg font-semibold text-[#F5F3EF]">Two-factor verification</h1>
-              <p className="mt-1 text-xs text-white/60">Enter the 6-digit code from your authenticator app.</p>
+              <h1 className="text-lg font-semibold text-foreground">Two-factor verification</h1>
+              <p className="mt-1 text-xs text-muted-foreground">Enter the 6-digit code from your authenticator app.</p>
             </div>
             <div className="relative">
-              <ShieldCheck className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-white/45" aria-hidden />
+              <ShieldCheck className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
               <input
                 type="text"
                 inputMode="numeric"
@@ -421,7 +430,7 @@ export function CabinAuthCard({
             <button
               type="submit"
               disabled={busy || totpCode.length !== 6}
-              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#EFECE6] text-sm font-semibold text-[#141612] transition-opacity hover:opacity-92 disabled:opacity-60"
+              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-foreground text-sm font-semibold text-background shadow-sm transition-opacity hover:opacity-90 disabled:opacity-60"
             >
               {busy && <Loader2 className="size-4 animate-spin" aria-hidden />}
               Verify &amp; Continue
@@ -429,7 +438,7 @@ export function CabinAuthCard({
             <button
               type="button"
               onClick={() => switchMode("signin")}
-              className="w-full text-center text-xs text-white/60 hover:text-[#F5F3EF]"
+              className="w-full text-center text-xs text-muted-foreground hover:text-foreground"
             >
               Back to Sign In
             </button>
@@ -440,11 +449,11 @@ export function CabinAuthCard({
         {mode === "forgot" && (
           <form onSubmit={handleForgot} className="space-y-4">
             <div className="text-center">
-              <h1 className="text-lg font-semibold text-[#F5F3EF]">Reset password</h1>
-              <p className="mt-1 text-xs text-white/60">We&apos;ll email you a secure password reset link.</p>
+              <h1 className="text-lg font-semibold text-foreground">Reset password</h1>
+              <p className="mt-1 text-xs text-muted-foreground">We&apos;ll email you a secure password reset link.</p>
             </div>
             <div className="relative">
-              <Mail className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-white/45" aria-hidden />
+              <Mail className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
               <input
                 type="email"
                 autoComplete="email"
@@ -458,7 +467,7 @@ export function CabinAuthCard({
             <button
               type="submit"
               disabled={busy}
-              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#EFECE6] text-sm font-semibold text-[#141612] transition-opacity hover:opacity-92 disabled:opacity-60"
+              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-foreground text-sm font-semibold text-background shadow-sm transition-opacity hover:opacity-90 disabled:opacity-60"
             >
               {busy && <Loader2 className="size-4 animate-spin" aria-hidden />}
               Send Reset Link
@@ -466,47 +475,47 @@ export function CabinAuthCard({
             <button
               type="button"
               onClick={() => switchMode("signin")}
-              className="w-full text-center text-xs text-white/60 hover:text-[#F5F3EF]"
+              className="w-full text-center text-xs text-muted-foreground hover:text-foreground"
             >
               Back to Sign In
             </button>
           </form>
         )}
 
-        {/* Divider + OAuth buttons (exact visual rhythm of reference) */}
+        {/* Divider + OAuth buttons */}
         {(mode === "signin" || mode === "signup") && (
           <>
-            <div className="my-6 flex items-center gap-3 text-xs text-white/45">
-              <span className="h-px flex-1 bg-white/12" aria-hidden />
+            <div className="my-6 flex items-center gap-3 text-xs text-muted-foreground">
+              <span className="h-px flex-1 bg-foreground/12 dark:bg-white/12" aria-hidden />
               <span>or continue with</span>
-              <span className="h-px flex-1 bg-white/12" aria-hidden />
+              <span className="h-px flex-1 bg-foreground/12 dark:bg-white/12" aria-hidden />
             </div>
 
             <div className="space-y-2.5">
               <a
                 href={oidcHref}
-                className="flex h-11 w-full items-center justify-center gap-2.5 rounded-xl border border-white/18 bg-white/[0.03] text-sm font-medium text-[#F5F3EF] transition-colors hover:bg-white/[0.08]"
+                className="flex h-11 w-full items-center justify-center gap-2.5 rounded-2xl border border-foreground/12 bg-white/35 text-sm font-medium text-foreground backdrop-blur-md transition-colors hover:bg-white/60 dark:border-white/15 dark:bg-white/[0.04] dark:hover:bg-white/[0.1]"
               >
                 <GoogleIcon />
                 Continue with Google
               </a>
               <a
                 href={oidcHref}
-                className="flex h-11 w-full items-center justify-center gap-2.5 rounded-xl border border-white/18 bg-white/[0.03] text-sm font-medium text-[#F5F3EF] transition-colors hover:bg-white/[0.08]"
+                className="flex h-11 w-full items-center justify-center gap-2.5 rounded-2xl border border-foreground/12 bg-white/35 text-sm font-medium text-foreground backdrop-blur-md transition-colors hover:bg-white/60 dark:border-white/15 dark:bg-white/[0.04] dark:hover:bg-white/[0.1]"
               >
                 <GitHubIcon />
                 Continue with GitHub
               </a>
             </div>
 
-            <p className="mt-7 text-center text-xs text-white/60">
+            <p className="mt-7 text-center text-xs text-muted-foreground">
               {mode === "signin" ? (
                 <>
                   Don&apos;t have an account?{" "}
                   <button
                     type="button"
                     onClick={() => switchMode("signup")}
-                    className="font-semibold text-[#F5F3EF] hover:underline underline-offset-4"
+                    className="font-semibold text-foreground hover:underline underline-offset-4"
                   >
                     Sign up
                   </button>
@@ -517,7 +526,7 @@ export function CabinAuthCard({
                   <button
                     type="button"
                     onClick={() => switchMode("signin")}
-                    className="font-semibold text-[#F5F3EF] hover:underline underline-offset-4"
+                    className="font-semibold text-foreground hover:underline underline-offset-4"
                   >
                     Sign in
                   </button>

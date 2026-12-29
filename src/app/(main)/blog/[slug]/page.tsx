@@ -53,7 +53,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   `;
 
   return (
-    <article className="mx-auto max-w-3xl px-5 py-12 sm:px-8 sm:py-16">
+    <article className="max-w-3xl mx-auto">
       <div className="mb-8">
         <Link
           href="/blog"

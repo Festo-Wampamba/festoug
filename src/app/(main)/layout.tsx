@@ -1,71 +1,37 @@
 import Link from "next/link";
+import { Sidebar } from "@/components/layout/sidebar";
 import { Navbar } from "@/components/layout/navbar";
 import { ToastProvider } from "@/components/ui/toast-provider";
-import { BrandLockup } from "@/components/brand/brand-logo";
+import { BrandMark } from "@/components/brand/brand-logo";
 import { BackToTop } from "@/components/ui/back-to-top";
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {
   return (
     <ToastProvider>
-      <div className="flex min-h-dvh flex-col bg-background text-foreground">
+      <div className="portfolio-shell">
         <Navbar />
-        <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
-          {children}
-        </main>
-        <footer className="contrast-band mt-16 border-t border-[var(--contrast-band-border)]">
-          <div className="mx-auto max-w-[1280px] px-5 py-14 sm:px-8">
-            <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="sm:col-span-2 lg:col-span-1">
-                <Link href="/" aria-label="FestoUG Home" className="inline-flex items-center text-[var(--contrast-band-foreground)]">
-                  <BrandLockup className="h-8 w-auto" />
-                </Link>
-                <p className="mt-4 max-w-[32ch] text-sm leading-relaxed text-[var(--contrast-band-muted)]">
-                  Full-stack software engineering, systems administration, and reliable self-hosted infrastructure from Kampala, Uganda.
-                </p>
-              </div>
-
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--contrast-band-foreground)]">
-                  Explore
-                </p>
-                <ul className="mt-4 space-y-2.5 text-sm text-[var(--contrast-band-muted)]">
-                  <li><Link href="/" className="hover:text-[var(--contrast-band-foreground)] transition-colors">Home</Link></li>
-                  <li><Link href="/portfolio" className="hover:text-[var(--contrast-band-foreground)] transition-colors">Work &amp; Case Studies</Link></li>
-                  <li><Link href="/services" className="hover:text-[var(--contrast-band-foreground)] transition-colors">Services</Link></li>
-                  <li><Link href="/resume" className="hover:text-[var(--contrast-band-foreground)] transition-colors">Resume &amp; Skills</Link></li>
-                </ul>
-              </div>
-
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--contrast-band-foreground)]">
-                  Resources
-                </p>
-                <ul className="mt-4 space-y-2.5 text-sm text-[var(--contrast-band-muted)]">
-                  <li><Link href="/store" className="hover:text-[var(--contrast-band-foreground)] transition-colors">Templates &amp; Kits</Link></li>
-                  <li><Link href="/blog" className="hover:text-[var(--contrast-band-foreground)] transition-colors">Blog</Link></li>
-                  <li><Link href="/get-started" className="hover:text-[var(--contrast-band-foreground)] transition-colors">Start a Project</Link></li>
-                  <li><Link href="/auth/signin" className="hover:text-[var(--contrast-band-foreground)] transition-colors">Sign In</Link></li>
-                </ul>
-              </div>
-
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--contrast-band-foreground)]">
-                  Connect
-                </p>
-                <ul className="mt-4 space-y-2.5 text-sm text-[var(--contrast-band-muted)]">
-                  <li><Link href="/contact" className="hover:text-[var(--contrast-band-foreground)] transition-colors">Contact Page</Link></li>
-                  <li><a href="https://github.com/Festo-Wampamba" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--contrast-band-foreground)] transition-colors">GitHub</a></li>
-                  <li><a href="https://www.youtube.com/channel/UCSiPOa3Vowwi42t1BysexmQ" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--contrast-band-foreground)] transition-colors">YouTube</a></li>
-                  <li>Kampala, Uganda · Remote worldwide</li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-[var(--contrast-band-border)] pt-6 text-xs text-[var(--contrast-band-muted)] sm:flex-row">
-              <p>© {new Date().getFullYear()} FestoUG · Festo Wampamba. Built &amp; self-hosted in Kampala.</p>
-              <p>Zero fabricated metrics. Real shipped work.</p>
-            </div>
-          </div>
+        <div className="portfolio-body grid grid-cols-1 items-start gap-6 py-6 sm:py-8 xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-8 2xl:grid-cols-[18rem_minmax(0,1fr)]">
+          <Sidebar />
+          <main id="main-content" tabIndex={-1} className="portfolio-content glass-panel relative min-w-0 rounded-2xl border p-5 outline-none sm:p-8 2xl:p-10">
+            {children}
+          </main>
+        </div>
+        <footer className="site-footer flex flex-col items-center gap-3 border-t border-border py-5 text-xs text-muted-foreground sm:flex-row sm:justify-between sm:gap-6 sm:py-6">
+          <p className="flex flex-col items-center justify-center gap-x-2 gap-y-1 text-center sm:flex-row sm:flex-wrap sm:justify-start sm:text-left">
+            <span className="inline-flex items-center gap-2">
+              <BrandMark className="size-4 shrink-0 text-primary" />
+              <span>© {new Date().getFullYear()} FestoUG · Festo Wampamba</span>
+            </span>
+            <span aria-hidden className="hidden sm:inline">·</span>
+            <span>Kampala, Uganda</span>
+          </p>
+          <nav aria-label="Footer navigation" className="flex shrink-0 items-center justify-center flex-wrap gap-x-5 gap-y-1">
+            <a href="https://github.com/Festo-Wampamba" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm transition-colors hover:text-primary">GitHub</a>
+            <a href="https://www.youtube.com/channel/UCSiPOa3Vowwi42t1BysexmQ" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm transition-colors hover:text-primary">YouTube</a>
+            <Link href="/blog" className="inline-flex min-h-11 items-center rounded-sm transition-colors hover:text-primary">Blog</Link>
+            <Link href="/store" className="inline-flex min-h-11 items-center rounded-sm transition-colors hover:text-primary">Store</Link>
+            <Link href="/contact" className="inline-flex min-h-11 items-center rounded-sm transition-colors hover:text-primary">Get in touch</Link>
+          </nav>
         </footer>
         <BackToTop />
       </div>

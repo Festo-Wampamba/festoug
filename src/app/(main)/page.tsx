@@ -1,16 +1,11 @@
 import Link from "next/link";
-import {
-  ArrowRightIcon,
-  ArrowTopRightIcon,
-  CodeIcon,
-  DownloadIcon,
-  LockClosedIcon,
-  PersonIcon,
-} from "@radix-ui/react-icons";
+import { ArrowRightIcon, ArrowTopRightIcon } from "@radix-ui/react-icons";
 import { ServiceCard } from "@/components/marketing/service-card";
+import { TestimonialCarousel } from "@/components/marketing/testimonial-carousel";
 import { PortfolioGrid } from "@/components/marketing/portfolio-grid";
 import { ClientLogos } from "@/components/marketing/client-logos";
-import { TestimonialCarousel } from "@/components/marketing/testimonial-carousel";
+import { EngineeringIllustration } from "@/components/marketing/engineering-illustration";
+import { Magnetic } from "@/components/ui/magnetic";
 import {
   getActiveClientLogos,
   getActiveProjects,
@@ -23,21 +18,19 @@ import {
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [servicesData, testimonials, featuredProjects, allProjects, logos, blueprint] =
+  const [servicesData, testimonials, selectedProjects, allProjects, logos, blueprint] =
     await Promise.all([
       getActiveServices(),
       getActiveTestimonials(),
-      getFeaturedProjects(6),
+      getFeaturedProjects(4),
       getActiveProjects(),
       getActiveClientLogos(),
       getActiveSkillsBlueprint(),
     ]);
 
-  const shippedCount = allProjects.filter((p) => p.status === "SHIPPED").length;
-  const queuedProjects = allProjects.filter((p) => p.status === "QUEUED");
-  const yearsBuilding = Math.max(1, new Date().getFullYear() - 2019);
+  const queuedCount = allProjects.filter((p) => p.status === "QUEUED").length;
 
-  const cards = featuredProjects.slice(0, 6).map((p) => ({
+  const projects = selectedProjects.map((p) => ({
     id: p.id,
     title: p.title,
     slug: p.slug,
@@ -54,313 +47,188 @@ export default async function HomePage() {
   const stackStrip = blueprint.skills.slice(0, 8);
 
   return (
-    <div>
-      {/* ─── Hero (Warm Ivory / Pure Obsidian) ─── */}
-      <section aria-labelledby="hero-heading" className="mx-auto max-w-[1280px] px-5 pb-14 pt-10 sm:px-8 sm:pb-20 sm:pt-14">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-7">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground">
-              <span className="size-2 rounded-full bg-primary" aria-hidden />
-              Available for select freelance projects · Kampala &amp; Remote
-            </div>
-
+    <div className="space-y-12 sm:space-y-14">
+      {/* ─── Original Hero + Engineering Illustration ─── */}
+      <section aria-labelledby="portfolio-intro" className="engineering-hero border-b border-border pb-10 sm:pb-12">
+        <div className="engineering-hero-grid">
+          <div className="min-w-0">
+            <p className="page-eyebrow mb-5">Independent software engineer · Kampala</p>
             <h1
-              id="hero-heading"
-              className="font-editorial text-[2.75rem] leading-[1.06] text-foreground sm:text-[3.75rem] lg:text-[4.5rem]"
+              id="portfolio-intro"
+              className="portfolio-headline font-editorial max-w-[18ch] text-[2.4rem] leading-[1.06] text-foreground sm:text-[3.1rem] 2xl:text-[3.5rem]"
             >
-              Software that <em className="italic text-primary">ships</em> and lasts for real businesses.
+              Software built around your <em className="italic text-primary">business</em>.
             </h1>
-
-            <p className="mt-6 max-w-[54ch] text-base leading-relaxed text-muted-foreground sm:text-lg">
-              I&apos;m <strong className="font-medium text-foreground">Festo Wampamba</strong> — a full-stack engineer and systems administrator building web platforms, APIs, and hardened self-hosted infrastructure that teams depend on daily.
+            <p className="mt-5 max-w-[54ch] text-base leading-relaxed text-muted-foreground">
+              I&apos;m Festo. I build web applications, backend systems, and the infrastructure that keeps them running. Clear thinking, practical solutions, and care in the details.
             </p>
-
-            <div className="mt-9 flex flex-wrap items-center gap-3.5">
-              <Link
-                href="/portfolio"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-foreground px-6 text-sm font-medium text-background transition-opacity hover:opacity-90"
-              >
-                View My Work
-                <ArrowRightIcon className="size-4" aria-hidden />
-              </Link>
-              <a
-                href="/festoug.pdf"
-                download
-                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border bg-card px-5 text-sm font-medium text-foreground transition-colors hover:border-foreground/40"
-              >
-                <DownloadIcon className="size-4" aria-hidden />
-                Download Resume
-              </a>
+            <div className="mt-7 flex flex-wrap items-center gap-3 sm:gap-5">
+              <Magnetic>
+                <Link
+                  href="/get-started"
+                  className="inline-flex min-h-12 items-center justify-center gap-4 rounded-xl bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-colors duration-200 hover:bg-primary/90 active:scale-[.98] motion-reduce:active:scale-100"
+                >
+                  Discuss a project
+                  <ArrowTopRightIcon className="size-[18px]" aria-hidden />
+                </Link>
+              </Magnetic>
+              <Magnetic>
+                <Link
+                  href="/portfolio"
+                  className="inline-flex min-h-12 items-center gap-2.5 rounded-xl px-3 py-3 text-sm font-medium text-primary underline-offset-4 hover:underline"
+                >
+                  Explore my work
+                  <ArrowRightIcon className="size-[18px]" aria-hidden />
+                </Link>
+              </Magnetic>
             </div>
-
-            {/* Real, verifiable facts only — derived from DB & GitHub history */}
-            <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-border pt-7">
-              <div>
-                <dt className="text-xs text-muted-foreground">Building since</dt>
-                <dd className="mt-1 font-editorial text-3xl text-foreground sm:text-4xl">
-                  2019
-                </dd>
-              </div>
-              <div>
-                <dt className="text-xs text-muted-foreground">Shipped systems</dt>
-                <dd className="mt-1 font-editorial text-3xl text-foreground sm:text-4xl">
-                  {shippedCount}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-xs text-muted-foreground">Years active</dt>
-                <dd className="mt-1 font-editorial text-3xl text-foreground sm:text-4xl">
-                  {yearsBuilding}+
-                </dd>
-              </div>
-            </dl>
-          </div>
-
-          {/* Portrait inside a calm editorial arch frame (Aaron Reyes / Arjun Mehta style) */}
-          <div className="relative mx-auto w-full max-w-[380px] lg:col-span-5 lg:ml-auto lg:mr-0 lg:max-w-[420px]">
-            <div className="relative overflow-hidden rounded-t-full rounded-b-[2rem] border border-border bg-muted shadow-[0_28px_60px_-32px_rgba(0,0,0,0.3)]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/festo03-hero.webp"
-                alt="Portrait of Festo Wampamba"
-                className="aspect-[4/4.6] w-full object-cover object-top"
-              />
-            </div>
-            <div className="absolute -bottom-4 left-4 right-4 sm:left-auto sm:right-[-10px] sm:bottom-8 flex items-center gap-3 rounded-2xl border border-border bg-card/95 px-4 py-3 shadow-md backdrop-blur-sm">
-              <span className="size-2.5 shrink-0 rounded-full bg-primary" aria-hidden />
-              <div className="text-xs leading-snug">
-                <p className="font-semibold text-card-foreground">Open for select builds</p>
-                <p className="text-muted-foreground">Kampala, UG · Remote worldwide</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Verified client logos strip */}
-        {logos.length > 0 && (
-          <div className="mt-20 border-t border-border pt-8">
-            <p className="mb-4 font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
-              Teams &amp; products I have shipped for
-            </p>
-            <ClientLogos logos={logos} />
-          </div>
-        )}
-      </section>
-
-      {/* ─── Editorial About / Engineering Philosophy Split ─── */}
-      <section aria-labelledby="about-heading" className="border-t border-border py-16 sm:py-22">
-        <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-5">
-            <div className="contrast-band rounded-3xl p-7 sm:p-9">
-              <p className="font-mono text-xs uppercase tracking-[0.1em] text-[#34D399]">
-                One Engineer · Full Ownership
-              </p>
-              <p className="font-editorial mt-4 text-3xl leading-[1.15] text-[var(--contrast-band-foreground)] sm:text-4xl">
-                From crisp interfaces to the <em className="italic">servers</em> keeping them online.
-              </p>
-              <dl className="mt-8 space-y-3 border-t border-[var(--contrast-band-border)] pt-6 text-sm">
-                <div className="flex items-center justify-between gap-4">
-                  <dt className="text-[var(--contrast-band-muted)]">Frontend &amp; UX</dt>
-                  <dd className="font-mono text-xs text-[var(--contrast-band-foreground)]">Next.js · React · Tailwind</dd>
-                </div>
-                <div className="flex items-center justify-between gap-4">
-                  <dt className="text-[var(--contrast-band-muted)]">APIs &amp; Data</dt>
-                  <dd className="font-mono text-xs text-[var(--contrast-band-foreground)]">Node · Postgres · Drizzle</dd>
-                </div>
-                <div className="flex items-center justify-between gap-4">
-                  <dt className="text-[var(--contrast-band-muted)]">Infrastructure</dt>
-                  <dd className="font-mono text-xs text-[var(--contrast-band-foreground)]">Docker · Dokploy · Zero Trust</dd>
-                </div>
-              </dl>
-            </div>
-          </div>
-
-          <div className="lg:col-span-7">
-            <p className="font-mono text-xs uppercase tracking-[0.1em] text-primary">About Me</p>
-            <h2 id="about-heading" className="font-editorial mt-2 text-3xl leading-[1.12] text-foreground sm:text-5xl">
-              Engineering with clarity, building systems that <em className="italic">last</em>.
-            </h2>
-            <p className="mt-5 max-w-[60ch] text-base leading-relaxed text-muted-foreground">
-              I work directly with founders, teams, and growing Ugandan businesses to turn messy operational problems into dependable software — without bloated handoffs between a designer, a backend developer, and a hosting vendor.
-            </p>
-            <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-3">
-              <div className="space-y-2 border-t border-border pt-4">
-                <CodeIcon className="size-4 text-primary" aria-hidden />
-                <h3 className="text-sm font-semibold text-foreground">Clean Architecture</h3>
-                <p className="text-xs leading-relaxed text-muted-foreground">Typed schemas, readable code, and maintainable deployments from day one.</p>
-              </div>
-              <div className="space-y-2 border-t border-border pt-4">
-                <LockClosedIcon className="size-4 text-primary" aria-hidden />
-                <h3 className="text-sm font-semibold text-foreground">Self-Hosted Ops</h3>
-                <p className="text-xs leading-relaxed text-muted-foreground">Hardened VPS stacks, mTLS origin pulls, SSO, and nightly encrypted backups.</p>
-              </div>
-              <div className="space-y-2 border-t border-border pt-4">
-                <PersonIcon className="size-4 text-primary" aria-hidden />
-                <h3 className="text-sm font-semibold text-foreground">Direct Delivery</h3>
-                <p className="text-xs leading-relaxed text-muted-foreground">Clear scope, staging previews before launch, and honest post-ship support.</p>
-              </div>
-            </div>
-            <div className="mt-8">
-              <Link
-                href="/resume"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-card px-5 text-sm font-medium text-foreground transition-colors hover:border-foreground/40"
-              >
-                Read Experience &amp; Education
-                <ArrowRightIcon className="size-4" aria-hidden />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── Services ─── */}
-      {servicesData.length > 0 && (
-        <section aria-labelledby="services-heading" className="border-t border-border py-16 sm:py-20">
-          <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-            <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <p className="font-mono text-xs uppercase tracking-[0.1em] text-primary">Services</p>
-                <h2 id="services-heading" className="font-editorial mt-2 text-3xl text-foreground sm:text-5xl">
-                  What I can help you <em className="italic">build</em>.
-                </h2>
-              </div>
-              <Link href="/services" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline underline-offset-4">
-                Full service breakdown <ArrowRightIcon className="size-4" aria-hidden />
-              </Link>
-            </div>
-            <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {servicesData.map((service) => (
-                <li key={service.id}>
-                  <ServiceCard
-                    title={service.title}
-                    icon={service.icon}
-                    description={service.description}
-                  />
+            <ul aria-label="Areas of expertise" className="mt-7 flex flex-wrap gap-2">
+              {["Web applications", "Backend systems", "Infrastructure"].map((item) => (
+                <li
+                  key={item}
+                  className="rounded-md bg-secondary px-3 py-1.5 text-xs font-medium text-secondary-foreground"
+                >
+                  {item}
                 </li>
               ))}
             </ul>
           </div>
-        </section>
-      )}
-
-      {/* ─── Obsidian Contrast Band: Real Stack (No Percentage Bars!) ─── */}
-      {stackStrip.length > 0 && (
-        <section aria-labelledby="stack-heading" className="contrast-band py-16 sm:py-20">
-          <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-            <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <p className="font-mono text-xs uppercase tracking-[0.1em] text-[#34D399]">
-                  Production Stack
-                </p>
-                <h2 id="stack-heading" className="font-editorial mt-2 text-3xl text-[var(--contrast-band-foreground)] sm:text-5xl">
-                  Tools backed by <em className="italic">shipped</em> work.
-                </h2>
-              </div>
-              <Link
-                href="/resume#skills"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#34D399] hover:underline underline-offset-4"
-              >
-                Explore all proofs <ArrowRightIcon className="size-4" aria-hidden />
-              </Link>
-            </div>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {stackStrip.map((skill) => (
-                <Link
-                  key={skill.id}
-                  href="/resume#skills"
-                  className="rounded-xl border border-[var(--contrast-band-border)] bg-[var(--contrast-band-surface)] p-4 transition-colors hover:border-[#29A87A]/60"
-                >
-                  <p className="text-sm font-semibold text-[var(--contrast-band-foreground)]">{skill.name}</p>
-                  <p className="mt-1 font-mono text-xs text-[var(--contrast-band-muted)]">
-                    {skill.sinceYear ? `Since ${skill.sinceYear}` : `${skill.proofIds.length} proof(s)`}
-                  </p>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* ─── Featured Case Studies ─── */}
-      {cards.length > 0 && (
-        <section aria-labelledby="work-heading" className="py-16 sm:py-24">
-          <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-            <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <p className="font-mono text-xs uppercase tracking-[0.1em] text-primary">Selected Work</p>
-                <h2 id="work-heading" className="font-editorial mt-2 text-3xl text-foreground sm:text-5xl">
-                  Case studies &amp; <em className="italic">shipped</em> systems.
-                </h2>
-              </div>
-              <Link href="/portfolio" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline underline-offset-4">
-                View all work{queuedProjects.length > 0 ? ` (${queuedProjects.length} queued)` : ""}
-                <ArrowRightIcon className="size-4" aria-hidden />
-              </Link>
-            </div>
-            <PortfolioGrid projects={cards} hideCategoryFilter />
-          </div>
-        </section>
-      )}
-
-      {/* ─── How I Work (4-step editorial process strip) ─── */}
-      <section aria-labelledby="process-heading" className="border-t border-border py-16 sm:py-20">
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-          <div className="mb-10 max-w-[52ch]">
-            <p className="font-mono text-xs uppercase tracking-[0.1em] text-primary">Process</p>
-            <h2 id="process-heading" className="font-editorial mt-2 text-3xl text-foreground sm:text-5xl">
-              A clear path from <em className="italic">brief</em> to production.
-            </h2>
-          </div>
-          <ol className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { step: "01", title: "Scope & Audit", body: "Align on goals, users, constraints, and what actually needs to ship first." },
-              { step: "02", title: "Build & Stage", body: "Ship working UI, typed APIs, and Postgres migrations onto a private staging preview." },
-              { step: "03", title: "Harden & Launch", body: "Wire TLS, access rules, monitoring, backups, and zero-downtime Docker rollout." },
-              { step: "04", title: "Handover & Support", body: "Clean documentation, full CMS ownership, and optional ongoing maintenance." },
-            ].map((item) => (
-              <li key={item.step} className="border-t border-border pt-5">
-                <span className="font-editorial italic text-4xl text-primary">{item.step}</span>
-                <h3 className="mt-3 text-base font-semibold text-foreground">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
-              </li>
-            ))}
-          </ol>
+          <EngineeringIllustration />
         </div>
       </section>
 
-      {/* ─── Verified Testimonials (hidden completely when 0 real rows exist) ─── */}
-      {testimonials.length > 0 && (
-        <section aria-labelledby="testimonials-heading" className="border-t border-border py-16 sm:py-20">
-          <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-            <p className="font-mono text-xs uppercase tracking-[0.1em] text-primary">Client Feedback</p>
-            <h2 id="testimonials-heading" className="font-editorial mb-8 mt-2 text-3xl text-foreground sm:text-5xl">
-              Words from real <em className="italic">collaborators</em>.
+      {/* ─── Borrowed: Clean Case Studies Grid (real screenshots, Aim/Impact links) ─── */}
+      {projects.length > 0 && (
+        <section aria-labelledby="selected-work-heading">
+          <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
+            <div>
+              <h2 id="selected-work-heading" className="section-heading">
+                Selected work
+              </h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                Real client platforms, AI tools, and self-hosted systems with case studies.
+              </p>
+            </div>
+            <Link
+              href="/portfolio"
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
+            >
+              All projects{queuedCount > 0 ? ` (${queuedCount} queued)` : ""}
+              <ArrowRightIcon aria-hidden />
+            </Link>
+          </div>
+          <PortfolioGrid projects={projects} hideCategoryFilter />
+        </section>
+      )}
+
+      {/* ─── Original: Services 2×2 Grid ─── */}
+      {servicesData.length > 0 && (
+        <section aria-labelledby="services-heading">
+          <div className="mb-6">
+            <h2 id="services-heading" className="section-heading">
+              How I can help
             </h2>
-            <TestimonialCarousel testimonials={testimonials} />
+            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+              From the application your customers use to the systems behind it.
+            </p>
+          </div>
+          <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {servicesData.map((service, index) => (
+              <li key={service.id}>
+                <ServiceCard
+                  title={service.title}
+                  icon={service.icon}
+                  description={service.description}
+                  index={index}
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* ─── Borrowed: Production Stack / Tools Section (proof-backed, no % bars) ─── */}
+      {stackStrip.length > 0 && (
+        <section
+          aria-labelledby="stack-heading"
+          className="contrast-band rounded-2xl border border-[var(--contrast-band-border)] p-6 sm:p-8"
+        >
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#34D399]">
+                Production Stack
+              </p>
+              <h2
+                id="stack-heading"
+                className="font-editorial mt-1.5 text-2xl text-[var(--contrast-band-foreground)] sm:text-3xl"
+              >
+                Tools backed by <em className="italic">shipped</em> work.
+              </h2>
+            </div>
+            <Link
+              href="/resume#skills"
+              className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-[#34D399] underline-offset-4 hover:underline"
+            >
+              Explore all proofs
+              <ArrowRightIcon className="size-4" aria-hidden />
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {stackStrip.map((skill) => (
+              <Link
+                key={skill.id}
+                href="/resume#skills"
+                className="rounded-xl border border-[var(--contrast-band-border)] bg-[var(--contrast-band-surface)] p-4 transition-colors hover:border-[#29A87A]/60"
+              >
+                <p className="text-sm font-semibold text-[var(--contrast-band-foreground)]">
+                  {skill.name}
+                </p>
+                <p className="mt-1 font-mono text-xs text-[var(--contrast-band-muted)]">
+                  {skill.sinceYear ? `Since ${skill.sinceYear}` : `${skill.proofIds.length} proof(s)`}
+                </p>
+              </Link>
+            ))}
           </div>
         </section>
       )}
 
-      {/* ─── Calm Project CTA ─── */}
-      <section className="mx-auto max-w-[1280px] px-5 pt-6 sm:px-8">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-border bg-card p-8 sm:flex-row sm:items-center sm:p-12">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.1em] text-primary">Start a Conversation</p>
-            <h2 className="font-editorial mt-2 text-3xl text-foreground sm:text-4xl">
-              Have a project or system to <em className="italic">improve</em>?
-            </h2>
-            <p className="mt-2 max-w-[52ch] text-sm leading-relaxed text-muted-foreground">
-              Tell me what you&apos;re building, migrating, or untangling — I reply directly from Kampala.
-            </p>
-          </div>
-          <Link
-            href="/get-started"
-            className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-foreground px-6 text-sm font-medium text-background transition-opacity hover:opacity-90"
-          >
-            Start a Project
-            <ArrowTopRightIcon className="size-4" aria-hidden />
-          </Link>
-        </div>
+      {/* ─── Original: Working Together Testimonials ─── */}
+      {testimonials.length > 0 && (
+        <section aria-labelledby="testimonials-heading">
+          <h2 id="testimonials-heading" className="section-heading mb-4">
+            Working together
+          </h2>
+          <TestimonialCarousel testimonials={testimonials} />
+        </section>
+      )}
+
+      {/* ─── Original: Clients & Collaborators (CMS-driven) ─── */}
+      {logos.length > 0 && (
+        <section aria-labelledby="clients-heading">
+          <h2 id="clients-heading" className="section-heading mb-6">
+            Clients &amp; collaborators
+          </h2>
+          <ClientLogos logos={logos} />
+        </section>
+      )}
+
+      {/* ─── Original: Calm CTA Card ─── */}
+      <section className="rounded-xl bg-secondary p-6 text-secondary-foreground sm:p-8">
+        <h2 className="text-xl font-semibold tracking-tight">Have a project in mind?</h2>
+        <p className="mt-2 max-w-[50ch] text-sm leading-relaxed">
+          Tell me what you need to build, improve, or get working.
+        </p>
+        <span className="mt-4 inline-flex">
+          <Magnetic>
+            <Link
+              href="/contact"
+              className="inline-flex min-h-11 items-center gap-3 text-sm font-semibold underline underline-offset-4"
+            >
+              Let&apos;s talk
+              <ArrowTopRightIcon aria-hidden />
+            </Link>
+          </Magnetic>
+        </span>
       </section>
     </div>
   );

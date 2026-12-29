@@ -345,8 +345,8 @@
 .bounce-d150 { animation-delay: 150ms; }
 .bounce-d300 { animation-delay: 300ms; }
 
-/* Full-width editorial shell — calm gutters, zero boxed outer panel. */
-.portfolio-body, .site-footer, .site-header-inner { margin-inline-end: 0; }
+/* Keep the floating AI launcher clear of the main panel and footer on desktop. */
+.portfolio-body, .site-footer, .site-header-inner { margin-inline-end: 72px; }
 /* Skills Blueprint: capability layers on drafting paper, with a gold trace through
    the tools one project shipped together. Draws in once; nothing moves while idle. */
 .blueprint { container-type: inline-size; }
@@ -751,12 +751,21 @@
   }
 }
 
-/* Calm solid canvas — no green atmospheric wash or radial glows. */
+/* Subtle neutral depth (zero green tint) so glass panels and iOS frosted cards read cleanly. */
 body::before {
-  content: none;
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(56rem 36rem at 88% -6%, color-mix(in oklab, #E8E1D2 70%, transparent), transparent 68%),
+    radial-gradient(48rem 34rem at -6% 42%, color-mix(in oklab, #FFFFFF 55%, transparent), transparent 68%);
 }
 .dark body::before {
-  content: none;
+  background:
+    radial-gradient(56rem 36rem at 88% -6%, color-mix(in oklab, #FFFFFF 5%, transparent), transparent 68%),
+    radial-gradient(48rem 34rem at -6% 42%, color-mix(in oklab, #27272A 32%, transparent), transparent 68%);
 }
 
 /* ─── Frosted glass ───

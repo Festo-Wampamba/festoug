@@ -30,7 +30,7 @@ export default async function TestimonialsPage() {
   const testimonials = await getActiveTestimonials();
 
   return (
-    <div className="mx-auto max-w-[1280px] px-5 py-12 sm:px-8 sm:py-16">
+    <div>
       <header className="mb-8 relative pb-[15px]">
         <h1 className="text-white-2 text-[32px] font-semibold capitalize tracking-tight">
           Testimonials

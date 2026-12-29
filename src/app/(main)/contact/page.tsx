@@ -57,7 +57,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="mx-auto max-w-[1280px] px-5 py-12 sm:px-8 sm:py-16">
+    <div>
       <header className="mb-8 max-w-2xl lg:mb-10">
         <div className="relative pb-[15px]">
           <h1 className="text-foreground text-[32px] font-semibold tracking-tight">Contact</h1>

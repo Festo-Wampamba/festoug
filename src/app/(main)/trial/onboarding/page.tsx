@@ -40,7 +40,7 @@ function OnboardingForm() {
   }
 
   return (
-    <div className="mx-auto max-w-xl px-5 py-12 sm:px-8 sm:py-16">
+    <div className="mx-auto max-w-xl py-4">
       <Link
         href="/services"
         className="inline-flex items-center gap-2 text-light-gray-70 hover:text-white-2 transition-colors mb-8 text-sm"
