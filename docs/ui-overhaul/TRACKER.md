@@ -258,8 +258,7 @@ Next: VPS plan step 1 (DNS to Cloudflare) and step 2 (Zitadel on the laptop).
 ### 2026-12-02 · VPS plan steps 1 and 2
 Step 1 done: festoug.com on Cloudflare (personal festotech account),
 registrar stays Porkbun. A/CNAME DNS only, SSL Full (strict), TLS 1.2 min,
-Always Use HTTPS. DNSSEC: DS `2371 13 2 519BE8BA…D6ABC7CF` at the .com
-registry; 1.1.1.1 and 8.8.8.8 return `ad`. Porkbun MX/SPF records unused
+Always Use HTTPS. DNSSEC enabled at the `.com` registry. Porkbun MX/SPF records unused
 (no mailboxes). Step 2 started: Zitadel v4.20.8 from the official compose
 (`deploy/compose` at that tag) in `~/zitadel-local`, outside the repo.
 Proxy bound to 127.0.0.1:8080; secrets generated into `.env` (600).
@@ -286,13 +285,13 @@ Replaced `cloudinary` with S3-compatible Backblaze B2 (`@aws-sdk/client-s3` + `@
 Public Media uses immutable UUID keys served via Cloudflare `https://media.festoug.com` (Bandwidth Alliance \$0 egress); replaced user avatars are auto-deleted best-effort; Private Asset presigned download helpers are ready for store downloads/deliverables.
 Added `scripts/migrate-cloudinary-to-b2.ts` (`--dry-run` / `--apply`), `GLOSSARY.md`, `docs/adr/0001-backblaze-b2-media-storage.md`, and `infra/storage/SETUP.md`.
 Verified: `pnpm test` (27/27), `tsc --noEmit`, `eslint` (0 warnings), `pnpm build`, `docker build` + `sharp` WebP encoding inside `node:22-alpine`, and live end-to-end upload to `lupora-festoug-media` (`us-west-004`) served via `https://media.festoug.com` (`200 image/webp`, `cf-cache-status: HIT`, `x-content-type-options: nosniff`, zero `x-bz-*` headers).
-Next: Step 4 — deploy Zitadel (`zit.luporatech.com`) and Umami (`stats.luporatech.com`) on `luporatech-vps01`.
+Next: Step 4 — deploy self-hosted Zitadel and Umami to production VPS.
 
-### 2026-12-22 · PRs #56–#57 merged · VPS migration live on `luporatech-vps01`
-Completed Steps 4–6 of `docs/vps-migration/PLAN.md`:
-- Deployed production **Zitadel v4.20.8** (`https://zit.luporatech.com`, `/opt/lupora/zitadel`), hardened with Cloudflare Access (`Festo Only` on `/ui/console`), `lupora-aop@file`, CrowdSec, TOTP MFA on `Admin` & `festo.admin`, Forest Luxe branding, and active **Resend SMTP** (`noreply@festoug.com`, TLS ON).
-- Deployed **festoug-web** + **festoug-db** (`/opt/lupora/festoug`) at **`https://www.festoug.com`** (apex `festoug.com/*` 301 → `www`) with 15-year Cloudflare Origin CA cert, per-hostname AOP client cert, CrowdSec, and daily 09:00 EAT `/api/cron/trial-reminder` cron (verified `2026-12-21T06:00:02Z HTTP 200`).
-- Migrated full production Neon Postgres data into VPS `festoug-db` (6 users, 6 projects, 1 product, 11 blog posts, 5 testimonials, 4 services, 2 inquiries), migrated all 5 legacy Cloudinary images to WebP on Backblaze B2 (`media.festoug.com`, `remaining_cloudinary = 0`), and dropped `res.cloudinary.com` from `next.config.ts` (PR #57).
-- Deployed self-hosted **Umami v3.5.1** (`https://stats.luporatech.com`, `/opt/lupora/umami`) behind Cloudflare Access (`Festo Only`) with public Bypass on `/pulse.js` and `/api/send`, runtime env lookup in `src/app/layout.tsx` (PR #57), and verified live visitor + GeoIP tracking for `FestoUG`.
-- Verified `lupora-db-dumps.sh` backs up `festoug-db`, `zitadel-db`, and `umami-db` (12/12 DB containers OK), all 7 new containers total ~615 MiB RAM (4.8 GiB available), and all AOP negative controls block direct-IP requests.
-Next: Step 7 quiet-week clean-up (re-baseline `lupora-aop-watch.sh`, retire Neon/Vercel after Festo's confirmation, enable Cloudflare HSTS) and post-migration UX polish (show/hide password eye icon in Login V2; optional Google/GitHub IdPs in Zitadel).
+### 2026-12-22 · PRs #56–#57 merged · VPS migration live
+Completed Steps 4–6 (detailed internal runbooks & identifiers archived in the private ops repo):
+- Deployed production **Zitadel v4.20.8**, hardened with Cloudflare Access, Authenticated Origin Pulls, CrowdSec, TOTP MFA, custom branding, and active **Resend SMTP**.
+- Deployed **festoug-web** + **festoug-db** at **`https://www.festoug.com`** (apex `festoug.com/*` 301 → `www`) with Cloudflare Origin CA, AOP, CrowdSec, and daily `/api/cron/trial-reminder` cron.
+- Migrated full production Postgres data into VPS `festoug-db`, migrated all 5 legacy Cloudinary images to WebP on Backblaze B2 (`remaining_cloudinary = 0`), and dropped `res.cloudinary.com` from `next.config.ts` (PR #57).
+- Deployed self-hosted **Umami v3.5.1** behind Cloudflare Access with public script/ingest bypass and runtime env lookup in `src/app/layout.tsx` (PR #57).
+- Verified nightly automated database dumps and AOP negative controls.
+Next: Step 7 quiet-week clean-up and post-migration UX polish.

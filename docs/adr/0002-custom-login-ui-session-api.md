@@ -12,6 +12,6 @@ To faithfully render the FestoUG Forest Cabin frosted-glass Sign In / Sign Up UI
 
 ## Consequences
 
-- Requires a scoped Zitadel service-user Personal Access Token (`ZITADEL_LOGIN_PAT`) in `/opt/lupora/festoug/.env` (and `.env.staging`) authorized to manage sessions and users inside the `Lupora` org (`ZITADEL_ORG_ID`).
+- Requires a scoped Zitadel service-user Personal Access Token (`ZITADEL_LOGIN_PAT`) in the runtime environment (staging & production) authorized to manage sessions and users inside the configured org (`ZITADEL_ORG_ID`).
 - Zitadel's own Management Console (`/ui/console`) continues using the official `zitadel-login` UI gated by Cloudflare Access (`Festo Only`), keeping instance administration completely isolated from the public app.
 - Until `ZITADEL_LOGIN_PAT` is present in an environment, `/auth/signin` keeps a clean fallback button pointing to `/api/auth/login` so local dev or unconfigured environments remain usable.
