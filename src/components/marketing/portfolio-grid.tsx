@@ -116,6 +116,7 @@ export function PortfolioGrid({ projects, limit, hideCategoryFilter }: Portfolio
                       alt={project.title}
                       className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                       loading={index === 0 ? "eager" : "lazy"}
+                      fetchPriority={index === 0 ? "high" : "auto"}
                       decoding="async"
                     />
                   ) : (
@@ -125,6 +126,7 @@ export function PortfolioGrid({ projects, limit, hideCategoryFilter }: Portfolio
                       fill
                       sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 640px"
                       loading={index === 0 ? "eager" : "lazy"}
+                      fetchPriority={index === 0 ? "high" : "auto"}
                       className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
                   )}
