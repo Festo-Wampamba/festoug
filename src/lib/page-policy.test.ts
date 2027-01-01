@@ -15,6 +15,7 @@ test("HTML gets a fresh script nonce and cannot reuse a supplied nonce", async (
     assert.ok(policy?.includes(`'nonce-${nonce}'`));
     assert.equal(response.headers.get("x-middleware-request-content-security-policy"), policy);
     assert.match(response.headers.get("cache-control") ?? "", /no-store/);
+    assert.match(response.headers.get("cache-control") ?? "", /no-transform/);
     nonces.add(nonce);
   }
   assert.equal(nonces.size, 4);

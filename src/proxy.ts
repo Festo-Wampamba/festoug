@@ -17,7 +17,8 @@ function renderPage(req: NextRequest) {
   headers.set("Content-Security-Policy", policy);
   const response = NextResponse.next({ request: { headers } });
   response.headers.set("Content-Security-Policy", policy);
-  response.headers.set("Cache-Control", "private, no-store");
+  // Keep edge email rewriting from injecting a decoder without the page nonce.
+  response.headers.set("Cache-Control", "private, no-store, no-transform");
   return response;
 }
 
