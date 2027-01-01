@@ -1,3 +1,4 @@
+import { coverCaption } from "@/content/blog-covers";
 import Image from "next/image";
 import Link from "next/link";
 import { Star } from "lucide-react";
@@ -24,6 +25,7 @@ export function BlogCard({ title, category, date, image, description, link, isFe
             <Image
               src={resolveMediaUrl(image, "/images/blog-placeholder.jpg")}
               alt={title}
+              sizes="(min-width: 1280px) 420px, (min-width: 768px) 45vw, 90vw"
               fill
               className="object-cover transition-transform duration-500 group-hover:scale-110"
             />
@@ -35,6 +37,7 @@ export function BlogCard({ title, category, date, image, description, link, isFe
               </div>
             )}
           </figure>
+          {coverCaption(image) && <p className="px-5 pt-3 text-xs text-muted-foreground">{coverCaption(image)}</p>}
 
           <div className="p-5 flex flex-col flex-1">
             <div className="flex items-center gap-[10px] text-light-gray-70 text-[13px] font-light mb-[10px]">

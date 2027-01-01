@@ -25,11 +25,12 @@ export default async function BlogPage(props: { searchParams?: Promise<{ page?: 
 
   return (
     <div>
-      <header className="mb-8 relative pb-[15px]">
-        <h1 className="text-white-2 text-[32px] font-semibold capitalize tracking-tight">
-          Blog
-        </h1>
-        <div className="absolute bottom-0 left-0 w-10 h-1 bg-gold rounded-full" />
+      <header className="mb-12 border-b border-border pb-8">
+        <p className="font-mono text-xs uppercase tracking-[0.1em] text-primary">Journal</p>
+        <h1 className="font-editorial mt-2 text-4xl text-foreground sm:text-6xl">Blog</h1>
+        <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-muted-foreground">
+          Notes on software development, technology, and engineering.
+        </p>
       </header>
 
       {posts.length === 0 ? (

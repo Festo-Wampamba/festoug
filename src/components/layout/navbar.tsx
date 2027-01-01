@@ -266,7 +266,7 @@ export function Navbar() {
                   </AnimatePresence>
                 </div>
               ) : <Link href="/auth/signin" aria-label="Sign in" title="Sign in" className={`${GLASS_BUTTON} size-11`}><EnterIcon className="size-[18px]" aria-hidden /></Link>}
-              <button ref={menuButtonRef} type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => { setAccountOpen(false); setMenuOpen(open => !open); }} className={`${GLASS_BUTTON} size-11 lg:hidden`}>{menuOpen ? <Cross2Icon className="size-5" aria-hidden /> : <HamburgerMenuIcon className="size-5" aria-hidden />}</button>
+              <button id="mobile-menu-trigger" ref={menuButtonRef} type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => { setAccountOpen(false); setMenuOpen(open => !open); }} className={`${GLASS_BUTTON} size-11 lg:hidden`}>{menuOpen ? <Cross2Icon className="size-5" aria-hidden /> : <HamburgerMenuIcon className="size-5" aria-hidden />}</button>
             </div>
           </div>
 
@@ -275,6 +275,12 @@ export function Navbar() {
               <m.nav id="mobile-navigation" aria-label="Mobile navigation" {...MATERIALIZE} style={{ transformOrigin: "top right" }} className="pb-5 pt-1 lg:hidden">
                 <ul className="grid grid-cols-1 gap-2 min-[375px]:grid-cols-2 sm:grid-cols-3">
                   {links.map(link => <MobileLink key={link.href} {...link} isActive={isActive(link.href)} onNavigate={closeMenu} />)}
+                  <li>
+                    <button type="button" className="flex min-h-12 w-full items-center gap-3 rounded-full px-4 text-sm font-medium hover:bg-secondary"
+                      onClick={() => { closeMenu(); window.dispatchEvent(new Event("festoug:open-chat")); }}>
+                      <ChatBubbleIcon aria-hidden className="size-[18px]" /> Ask Festo AI
+                    </button>
+                  </li>
                   <li aria-hidden className="col-span-full mt-2 border-t border-border px-4 pt-3 text-xs font-medium uppercase tracking-[.08em] text-muted-foreground">More</li>
                   {moreLinks.map(link => <MobileLink key={link.href} {...link} isActive={isActive(link.href)} onNavigate={closeMenu} />)}
                   {!session?.user && !isPending && <li><Link href="/auth/signin" onClick={closeMenu} className="liquid-press flex min-h-12 items-center rounded-full px-4 text-sm font-medium text-primary hover:bg-secondary">Sign in</Link></li>}

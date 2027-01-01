@@ -8,27 +8,21 @@ import { EngineeringIllustration } from "@/components/marketing/engineering-illu
 import { Magnetic } from "@/components/ui/magnetic";
 import {
   getActiveClientLogos,
-  getActiveProjects,
   getActiveServices,
   getActiveSkillsBlueprint,
   getActiveTestimonials,
   getFeaturedProjects,
 } from "@/lib/content";
 
-export const dynamic = "force-dynamic";
-
 export default async function HomePage() {
-  const [servicesData, testimonials, selectedProjects, allProjects, logos, blueprint] =
+  const [servicesData, testimonials, selectedProjects, logos, blueprint] =
     await Promise.all([
       getActiveServices(),
       getActiveTestimonials(),
       getFeaturedProjects(4),
-      getActiveProjects(),
       getActiveClientLogos(),
       getActiveSkillsBlueprint(),
     ]);
-
-  const queuedCount = allProjects.filter((p) => p.status === "QUEUED").length;
 
   const projects = selectedProjects.map((p) => ({
     id: p.id,
@@ -47,22 +41,22 @@ export default async function HomePage() {
   const stackStrip = blueprint.skills.slice(0, 8);
 
   return (
-    <div className="space-y-12 sm:space-y-14">
+    <div className="space-y-7 sm:space-y-14">
       {/* ─── Original Hero + Engineering Illustration ─── */}
-      <section aria-labelledby="portfolio-intro" className="engineering-hero border-b border-border pb-10 sm:pb-12">
+      <section aria-labelledby="portfolio-intro" className="engineering-hero border-b border-border pb-6 sm:pb-12">
         <div className="engineering-hero-grid">
           <div className="min-w-0">
-            <p className="page-eyebrow mb-5">Independent software engineer · Kampala</p>
+            <p className="page-eyebrow mb-3 sm:mb-5"><span className="hidden sm:inline">Independent software engineer · </span>Kampala, Uganda</p>
             <h1
               id="portfolio-intro"
               className="portfolio-headline font-editorial max-w-[18ch] text-[2.4rem] leading-[1.06] text-foreground sm:text-[3.1rem] 2xl:text-[3.5rem]"
             >
-              Software built around your <em className="italic text-primary">business</em>.
+              I build web apps your business can <em className="italic text-primary">depend on</em>.
             </h1>
             <p className="mt-5 max-w-[54ch] text-base leading-relaxed text-muted-foreground">
-              I&apos;m Festo. I build web applications, backend systems, and the infrastructure that keeps them running. Clear thinking, practical solutions, and care in the details.
+              I&apos;m Festo Wampamba. I design the interface, build the backend, and run the infrastructure behind it.
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-3 sm:gap-5">
+            <div className="mt-5 flex flex-wrap items-center gap-1 sm:gap-5">
               <Magnetic>
                 <Link
                   href="/get-started"
@@ -82,7 +76,7 @@ export default async function HomePage() {
                 </Link>
               </Magnetic>
             </div>
-            <ul aria-label="Areas of expertise" className="mt-7 flex flex-wrap gap-2">
+            <ul aria-label="Areas of expertise" className="mt-7 hidden flex-wrap gap-2 sm:flex">
               {["Web applications", "Backend systems", "Infrastructure"].map((item) => (
                 <li
                   key={item}
@@ -100,20 +94,20 @@ export default async function HomePage() {
       {/* ─── Borrowed: Clean Case Studies Grid (real screenshots, Aim/Impact links) ─── */}
       {projects.length > 0 && (
         <section aria-labelledby="selected-work-heading">
-          <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3 sm:mb-6">
             <div>
               <h2 id="selected-work-heading" className="section-heading">
                 Selected work
               </h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-1.5 hidden text-sm leading-relaxed text-muted-foreground sm:block">
                 Real client platforms, AI tools, and self-hosted systems with case studies.
               </p>
             </div>
             <Link
               href="/portfolio"
-              className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
+              className="hidden min-h-11 items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline sm:inline-flex"
             >
-              All projects{queuedCount > 0 ? ` (${queuedCount} queued)` : ""}
+              All projects
               <ArrowRightIcon aria-hidden />
             </Link>
           </div>

@@ -58,12 +58,10 @@ export default function ContactPage() {
 
   return (
     <div>
-      <header className="mb-8 max-w-2xl lg:mb-10">
-        <div className="relative pb-[15px]">
-          <h1 className="text-foreground text-[32px] font-semibold tracking-tight">Contact</h1>
-          <div className="absolute bottom-0 left-0 h-1 w-10 rounded-full bg-gold" />
-        </div>
-        <p className="mt-4 text-muted-foreground">
+      <header className="mb-12 max-w-[60ch] border-b border-border pb-8">
+        <p className="font-mono text-xs uppercase tracking-[0.1em] text-primary">Get in touch</p>
+        <h1 className="font-editorial mt-2 text-4xl text-foreground sm:text-6xl">Contact</h1>
+        <p className="mt-4 text-base leading-relaxed text-muted-foreground">
           Tell me what you need to build, improve, or get working.
         </p>
       </header>

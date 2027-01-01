@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowTopRightIcon, GitHubLogoIcon } from "@radix-ui/react-icons";
 import type { SkillsBlueprintData } from "@/lib/content";
-import { isHttpUrl } from "@/lib/sanitize";
+import { isHttpUrl } from "@/lib/media-url";
 
 const LAYERS = [
   { id: "apps", title: "Applications", summary: "What customers see and interact with." },

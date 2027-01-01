@@ -2,6 +2,25 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { getSessionFromRequest } from "@/lib/session";
 
+// Only HTML routes need a nonce. Forward the same policy to Next so its
+// bootstrap and streaming scripts receive the per-response nonce as well.
+function renderPage(req: NextRequest) {
+  const nonce = crypto.randomUUID().replaceAll("-", "");
+  const dev = process.env.NODE_ENV === "development";
+  const policy = [
+    "frame-ancestors 'none'", "object-src 'none'", "base-uri 'self'",
+    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ""}`,
+    "script-src-attr 'none'",
+  ].join("; ");
+  const headers = new Headers(req.headers);
+  headers.set("x-nonce", nonce);
+  headers.set("Content-Security-Policy", policy);
+  const response = NextResponse.next({ request: { headers } });
+  response.headers.set("Content-Security-Policy", policy);
+  response.headers.set("Cache-Control", "private, no-store");
+  return response;
+}
+
 /**
  * Auth gate (hand-written cookie sessions + Zitadel OIDC) — Next 16 proxy convention.
  *
@@ -10,6 +29,11 @@ import { getSessionFromRequest } from "@/lib/session";
  */
 export default async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
+
+  const api = pathname.startsWith("/api/");
+  if (!api && !/^\/(dashboard|trial|admin|auth)(?:\/|$)/.test(pathname)) {
+    return renderPage(req);
+  }
 
   const session = await getSessionFromRequest(req);
   const user = session?.user;
@@ -77,17 +101,12 @@ export default async function proxy(req: NextRequest) {
     }
   }
 
-  return NextResponse.next();
+  return api ? NextResponse.next() : renderPage(req);
 }
 
 export const config = {
-  // Only the paths this gate actually acts on. Public pages do not pay for a
-  // session lookup on every request.
   matcher: [
-    "/dashboard/:path*",
-    "/trial/:path*",
-    "/admin/:path*",
-    "/auth/:path*",
+    "/((?!api/|_next/|images/|audio/|video/|fonts/|favicon.ico|icon.png|icon.svg|apple-icon.png|manifest.webmanifest|robots.txt|sitemap.xml|festoug.pdf).*)",
     "/api/((?!auth/|health$).*)",
   ],
 };

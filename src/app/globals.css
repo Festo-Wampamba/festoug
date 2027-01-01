@@ -537,17 +537,8 @@
 .assistant-panel:not([open]) { display: none; }
 .assistant-panel::backdrop { background: rgb(16 34 27 / .28); }
 @media (max-width: 1023px) {
-  .assistant-wheel {
-    transition: transform .22s var(--ease-out), opacity .2s var(--ease-out);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .assistant-wheel { transition: none; }
-  }
-  .assistant-wheel[data-tucked="true"]:not(:focus-within) {
-    transform: translateY(calc(100% + 28px));
-    opacity: 0;
-    pointer-events: none;
-  }
+  /* The mobile menu provides chat without covering page controls. */
+  body:has(.portfolio-shell) .assistant-wheel { display: none; }
   .assistant-launcher {
     width: 44px;
     height: 44px;
@@ -1048,3 +1039,7 @@ body::before {
 .disclosure > summary::-webkit-details-marker { display: none; }
 .disclosure .disclosure-chevron { transition: transform 200ms var(--ease-out); }
 .disclosure[open] .disclosure-chevron { transform: rotate(180deg); }
+
+@media (max-width: 639px) {
+  .engineering-hero .engineering-scene { display: none; }
+}

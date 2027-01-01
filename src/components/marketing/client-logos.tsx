@@ -1,7 +1,6 @@
 "use client";
 
-import { resolveMediaUrl } from "@/lib/media-url";
-import { isHttpUrl } from "@/lib/sanitize";
+import { resolveMediaUrl, isHttpUrl } from "@/lib/media-url";
 
 export interface ClientLogoItem {
   id: string;

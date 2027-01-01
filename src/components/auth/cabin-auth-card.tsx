@@ -183,8 +183,17 @@ export function CabinAuthCard({
   const inputClass =
     "h-12 w-full rounded-2xl border border-foreground/12 bg-background/45 pl-11 pr-4 text-sm text-foreground placeholder:text-muted-foreground outline-none backdrop-blur-md transition-colors focus:border-primary/60 focus:bg-background/70 dark:border-white/15 dark:bg-white/[0.05] dark:placeholder:text-white/45 dark:focus:border-white/40 dark:focus:bg-white/[0.09]";
 
+  const heading =
+    mode === "signup"
+      ? "Create your FestoUG account"
+      : mode === "totp"
+        ? "Two-factor verification"
+        : mode === "forgot"
+          ? "Reset your password"
+          : "Sign in to FestoUG";
+
   return (
-    <div className="relative flex min-h-dvh w-full items-center justify-center overflow-hidden bg-background px-4 py-16">
+    <main id="main-content" tabIndex={-1} className="relative flex min-h-dvh w-full items-center justify-center overflow-hidden bg-background px-4 py-16 outline-none">
       {/* Subtle luminous refraction shapes so Clear iOS Liquid Glass glows crisply in both light & dark modes */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
         <div className="absolute left-[12%] top-[8%] size-[26rem] rounded-full bg-foreground/[0.06] blur-[90px] dark:bg-white/[0.11]" />
@@ -215,6 +224,8 @@ export function CabinAuthCard({
             <BrandMark className="size-9" />
           </Link>
         </div>
+
+        <h1 className="mb-5 text-center text-lg font-semibold text-foreground">{heading}</h1>
 
         {/* Underline Tabs (Sign In / Sign Up) */}
         {(mode === "signin" || mode === "signup") && (
@@ -411,19 +422,20 @@ export function CabinAuthCard({
         {mode === "totp" && (
           <form onSubmit={handleTotp} className="space-y-4">
             <div className="text-center">
-              <h1 className="text-lg font-semibold text-foreground">Two-factor verification</h1>
               <p className="mt-1 text-xs text-muted-foreground">Enter the 6-digit code from your authenticator app.</p>
             </div>
             <div className="relative">
               <ShieldCheck className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
+              <label htmlFor="auth-totp" className="sr-only">Authenticator code</label>
               <input
+                id="auth-totp"
+                name="totpCode"
                 type="text"
                 inputMode="numeric"
                 autoComplete="one-time-code"
-                maxLength={6}
                 required
                 value={totpCode}
-                onChange={(e) => setTotpCode(e.target.value.replace(/\D/g, ""))}
+                onChange={(e) => setTotpCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
                 placeholder="123456"
                 className={`${inputClass} tracking-[0.25em] font-mono text-center`}
               />
@@ -450,12 +462,14 @@ export function CabinAuthCard({
         {mode === "forgot" && (
           <form onSubmit={handleForgot} className="space-y-4">
             <div className="text-center">
-              <h1 className="text-lg font-semibold text-foreground">Reset password</h1>
               <p className="mt-1 text-xs text-muted-foreground">We&apos;ll email you a secure password reset link.</p>
             </div>
             <div className="relative">
               <Mail className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
+              <label htmlFor="auth-reset-email" className="sr-only">Email address</label>
               <input
+                id="auth-reset-email"
+                name="email"
                 type="email"
                 autoComplete="email"
                 required
@@ -537,6 +551,6 @@ export function CabinAuthCard({
           </>
         )}
       </div>
-    </div>
+    </main>
   );
 }

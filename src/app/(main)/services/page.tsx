@@ -132,11 +132,11 @@ export default async function ServicesPage() {
       <section className="engineering-hero service-reveal" aria-label="Services introduction">
         <div className="service-hero-grid">
           <header className="min-w-0">
-            <p className="page-eyebrow mb-5">Independent software engineer · Kampala</p>
-            <h1 className="mb-5 text-3xl font-semibold leading-tight tracking-tight text-foreground md:text-5xl">
-              Services <span className="font-light text-muted-foreground">&amp; Expertise</span>
+            <p className="font-mono text-xs uppercase tracking-[0.1em] text-primary">Independent software engineer · Kampala</p>
+            <h1 className="font-editorial mt-2 text-4xl text-foreground sm:text-6xl">
+              Services &amp; <em className="italic">expertise</em>.
             </h1>
-            <p className="max-w-[62ch] text-base leading-relaxed text-muted-foreground">
+            <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-muted-foreground">
               I develop web applications, integrate backend systems, and configure the infrastructure they depend on. Each engagement is scoped around your business requirements, existing systems, and handover needs.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -163,7 +163,7 @@ export default async function ServicesPage() {
       <section aria-labelledby="service-areas-heading" className="service-reveal">
         <div className="mb-6">
           <p className="page-eyebrow mb-2">01 · Focus areas</p>
-          <h2 id="service-areas-heading" className="section-heading">What I can help with</h2>
+          <h2 id="service-areas-heading" className="font-editorial text-3xl text-foreground sm:text-5xl">What I can help with</h2>
         </div>
         <div className="grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {SERVICE_CHIPS.map(({ icon, label }) => (
@@ -181,7 +181,7 @@ export default async function ServicesPage() {
       <section aria-labelledby="work-heading" className="services-detail-section service-reveal">
         <div className="mb-8 max-w-[62ch]">
           <p className="page-eyebrow mb-2">02 · Services</p>
-          <h2 id="work-heading" className="section-heading">Practical support for the whole stack</h2>
+          <h2 id="work-heading" className="font-editorial text-3xl text-foreground sm:text-5xl">Practical support for the whole stack</h2>
           <p className="mt-2 text-base leading-relaxed text-muted-foreground">
             Choose a focused workstream or combine areas when the product, application, and infrastructure need to move together.
           </p>
@@ -232,7 +232,7 @@ export default async function ServicesPage() {
       <section aria-labelledby="process-heading" className="service-reveal">
         <div className="mb-6 max-w-[62ch]">
           <p className="page-eyebrow mb-2">03 · Working together</p>
-          <h2 id="process-heading" className="section-heading">A clear path from need to handover</h2>
+          <h2 id="process-heading" className="font-editorial text-3xl text-foreground sm:text-5xl">A clear path from need to handover</h2>
           <p className="mt-2 text-base leading-relaxed text-muted-foreground">
             Every engagement starts with context and ends with a result you can understand, use, and maintain.
           </p>
@@ -256,7 +256,7 @@ export default async function ServicesPage() {
       <section aria-labelledby="support-heading" className="service-reveal">
         <div className="mb-8 max-w-[62ch]">
           <p className="page-eyebrow mb-2">04 · Ongoing support</p>
-          <h2 id="support-heading" className="section-heading">Ongoing maintenance & technical support</h2>
+          <h2 id="support-heading" className="font-editorial text-3xl text-foreground sm:text-5xl">Ongoing maintenance &amp; technical support</h2>
           <p className="mt-2 text-base leading-relaxed text-muted-foreground">
             Support arrangements are scoped around your application, infrastructure, release schedule, and response requirements.
           </p>

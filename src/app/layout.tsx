@@ -1,3 +1,4 @@
+import { headers } from "next/headers";
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Instrument_Serif, Inter, Geist_Mono } from "next/font/google";
@@ -67,7 +68,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
@@ -75,6 +76,7 @@ export default function RootLayout({
   // Dynamic lookup via `env` prevents Next.js from inlining NEXT_PUBLIC_* as
   // `undefined` during the CI Docker build, so the VPS .env configures Umami
   // at container runtime without rebuilding the image.
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   const env = process.env;
   const umamiScriptUrl = (env.UMAMI_SCRIPT_URL || env.NEXT_PUBLIC_UMAMI_SCRIPT_URL)?.trim();
   const umamiWebsiteId = (env.UMAMI_WEBSITE_ID || env.NEXT_PUBLIC_UMAMI_WEBSITE_ID)?.trim();
@@ -82,7 +84,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script
+        <script nonce={nonce}
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var t=localStorage.getItem("theme");document.documentElement.classList.toggle("dark",t==="dark")}catch(e){}})()`,
           }}
@@ -95,7 +97,7 @@ export default function RootLayout({
           <AiAssistant />
         </Providers>
         {umamiScriptUrl && umamiWebsiteId && (
-          <Script
+          <Script nonce={nonce}
             src={umamiScriptUrl}
             data-website-id={umamiWebsiteId}
             strategy="afterInteractive"

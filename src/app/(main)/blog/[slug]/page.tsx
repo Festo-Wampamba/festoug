@@ -1,3 +1,4 @@
+import { coverCaption } from "@/content/blog-covers";
 import { getPostBySlug } from "@/lib/content";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -74,16 +75,18 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       </div>
 
       {post.coverImage && (
-        <div className="w-full mb-12 rounded-2xl overflow-hidden border border-jet bg-eerie-black-1 flex items-center justify-center">
+        <figure className="w-full mb-12 rounded-2xl overflow-hidden border border-jet bg-eerie-black-1">
           <Image
             src={resolveMediaUrl(post.coverImage)}
             alt={post.title}
             width={900}
             height={600}
             className="w-full h-auto max-h-[600px] object-contain"
+            sizes="(min-width: 850px) 768px, 90vw"
             priority
           />
-        </div>
+          {coverCaption(post.coverImage) && <figcaption className="p-3 text-sm text-muted-foreground">{coverCaption(post.coverImage)}</figcaption>}
+        </figure>
       )}
 
       {/* Render sanitized HTML from Tiptap database */}
