@@ -46,7 +46,7 @@ export default async function HomePage() {
       <section aria-labelledby="portfolio-intro" className="engineering-hero border-b border-border pb-6 sm:pb-12">
         <div className="engineering-hero-grid">
           <div className="min-w-0">
-            <p className="page-eyebrow mb-5">Independent software engineer · Kampala</p>
+            <p className="page-eyebrow mb-3 sm:mb-5"><span className="hidden sm:inline">Independent software engineer · </span>Kampala, Uganda</p>
             <h1
               id="portfolio-intro"
               className="portfolio-headline font-editorial max-w-[18ch] text-[2.4rem] leading-[1.06] text-foreground sm:text-[3.1rem] 2xl:text-[3.5rem]"
@@ -94,18 +94,18 @@ export default async function HomePage() {
       {/* ─── Borrowed: Clean Case Studies Grid (real screenshots, Aim/Impact links) ─── */}
       {projects.length > 0 && (
         <section aria-labelledby="selected-work-heading">
-          <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3 sm:mb-6">
             <div>
               <h2 id="selected-work-heading" className="section-heading">
                 Selected work
               </h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-1.5 hidden text-sm leading-relaxed text-muted-foreground sm:block">
                 Real client platforms, AI tools, and self-hosted systems with case studies.
               </p>
             </div>
             <Link
               href="/portfolio"
-              className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
+              className="hidden min-h-11 items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline sm:inline-flex"
             >
               All projects
               <ArrowRightIcon aria-hidden />

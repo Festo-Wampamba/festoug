@@ -20,3 +20,9 @@ test("leaves null *At fields as null", () => {
 test("leaves other strings untouched", () => {
   assert.deepEqual(reviveDates({ title: ISO }), { title: ISO });
 });
+
+test("preserves database Dates on a cold read and matches the cached result", () => {
+  const row = { publishedAt: new Date(ISO) };
+  assert.equal(reviveDates(row).publishedAt, row.publishedAt);
+  assert.deepEqual(reviveDates(row), reviveDates(JSON.parse(JSON.stringify(row))));
+});

@@ -1,5 +1,6 @@
 "use client";
 
+import "./chat-validation";
 import { useState, useRef, useEffect } from "react";
 import { FestoAvatar } from "./festo-avatar";
 import { useChat } from "@ai-sdk/react";

@@ -433,10 +433,9 @@ export function CabinAuthCard({
                 type="text"
                 inputMode="numeric"
                 autoComplete="one-time-code"
-                maxLength={6}
                 required
                 value={totpCode}
-                onChange={(e) => setTotpCode(e.target.value.replace(/\D/g, ""))}
+                onChange={(e) => setTotpCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
                 placeholder="123456"
                 className={`${inputClass} tracking-[0.25em] font-mono text-center`}
               />
