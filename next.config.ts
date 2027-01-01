@@ -21,11 +21,7 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  // Baseline security headers applied to every response.
-  // CSP is intentionally limited to clickjacking / injection-surface controls
-  // (frame-ancestors, object-src, base-uri) so it does not break the inline
-  // theme-bootstrap script or third-party analytics. Tighten script-src with a
-  // nonce later if a stricter policy is required.
+  // The proxy adds a fresh script nonce on HTML responses.
   async redirects() {
     return [
       {

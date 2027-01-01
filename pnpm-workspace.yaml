@@ -12,3 +12,5 @@ overrides:
   # parent package asks for a fixed range itself.
   '@esbuild-kit/core-utils>esbuild': ^0.25.0
   'minimatch@>=7.0.0 <11.0.1': ^11.0.1
+  'cross-spawn@7.0.6': 7.1.1
+  'domutils@4.0.2': 4.1.2
