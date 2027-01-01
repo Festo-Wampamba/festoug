@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowTopRightIcon } from "@radix-ui/react-icons";
 import { getActiveProjects } from "@/lib/content";
@@ -13,10 +14,7 @@ export const metadata = {
 };
 
 export default async function PortfolioPage() {
-  const [dbProjects, repos] = await Promise.all([
-    getActiveProjects(),
-    getGitHubRepos(6),
-  ]);
+  const dbProjects = await getActiveProjects();
 
   const activeWork = dbProjects
     .filter((p) => p.status !== "QUEUED")
@@ -37,14 +35,14 @@ export default async function PortfolioPage() {
   const queuedWork = dbProjects.filter((p) => p.status === "QUEUED");
 
   return (
-    <div className="space-y-10">
-      <header className="mb-12 border-b border-border pb-8">
+    <div className="space-y-8 sm:space-y-10">
+      <header className="mb-8 border-b border-border pb-6 sm:mb-12 sm:pb-8">
         <p className="font-mono text-xs uppercase tracking-[0.1em] text-primary">Selected Work</p>
-        <h1 className="font-editorial mt-2 text-4xl text-foreground sm:text-6xl">
+        <h1 className="font-editorial mt-2 text-3xl leading-tight text-foreground sm:text-6xl">
           Case studies &amp; <em className="italic">shipped</em> systems.
         </h1>
-        <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-muted-foreground">
-          Every project below is real work built for clients, open source, or my own products — documenting what it does, why it was built, and the difference it made.
+        <p className="mt-3 max-w-[60ch] text-base leading-relaxed text-muted-foreground sm:mt-4">
+          Explore client projects, open-source tools, and my own products. Each case study covers the problem, the build, and the result.
         </p>
       </header>
 
@@ -97,27 +95,35 @@ export default async function PortfolioPage() {
         </section>
       )}
 
-      {repos.length > 0 && (
-        <section className="mt-16 border-t border-border pt-12">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.1em] text-primary">Open Source</p>
-              <h2 className="font-editorial mt-1 text-3xl text-foreground sm:text-4xl">
-                Recent on <em className="italic">GitHub</em>
-              </h2>
-            </div>
-            <a
-              href="https://github.com/Festo-Wampamba"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-medium text-primary underline-offset-4 hover:underline"
-            >
-              github.com/Festo-Wampamba ↗
-            </a>
-          </div>
-          <GithubRepos repos={repos} />
-        </section>
-      )}
+      <Suspense fallback={null}>
+        <RecentRepos />
+      </Suspense>
     </div>
+  );
+}
+
+async function RecentRepos() {
+  const repos = await getGitHubRepos(6);
+  if (!repos.length) return null;
+  return (
+    <section className="mt-16 border-t border-border pt-12">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="font-mono text-xs uppercase tracking-[0.1em] text-primary">Open Source</p>
+          <h2 className="font-editorial mt-1 text-3xl text-foreground sm:text-4xl">
+            Recent on <em className="italic">GitHub</em>
+          </h2>
+        </div>
+        <a
+          href="https://github.com/Festo-Wampamba"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-sm font-medium text-primary underline-offset-4 hover:underline"
+        >
+          github.com/Festo-Wampamba ↗
+        </a>
+      </div>
+      <GithubRepos repos={repos} />
+    </section>
   );
 }

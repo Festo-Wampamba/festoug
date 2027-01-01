@@ -8,18 +8,49 @@ export const metadata: Metadata = {
   description: 'Submit your project details for scoping and premium service engagement.',
 };
 
+function ScopingFormFallback() {
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      className="min-h-[60rem] rounded-2xl border-0 border-border bg-card p-6 sm:border sm:p-7 2xl:p-9"
+    >
+      <span className="sr-only">Loading project form…</span>
+      <div aria-hidden className="space-y-10 motion-safe:animate-pulse">
+        <div className="space-y-6">
+          <div className="h-8 w-44 rounded bg-muted" />
+          <div className="grid gap-6 sm:grid-cols-2">
+            <div className="h-[84px] rounded-xl bg-muted" />
+            <div className="h-[84px] rounded-xl bg-muted" />
+            <div className="h-[84px] rounded-xl bg-muted sm:col-span-2" />
+          </div>
+        </div>
+        <div className="space-y-6">
+          <div className="h-8 w-40 rounded bg-muted" />
+          <div className="h-[84px] rounded-xl bg-muted" />
+          <div className="h-[84px] rounded-xl bg-muted" />
+        </div>
+        <div className="space-y-6">
+          <div className="h-8 w-36 rounded bg-muted" />
+          <div className="h-48 rounded-xl bg-muted" />
+        </div>
+        <div className="h-14 rounded-xl bg-muted" />
+      </div>
+    </div>
+  );
+}
+
 export default function GetStartedPage() {
   return (
     <div>
-      
       {/* Page Header */}
-      <header className="mb-10 md:mb-16 max-w-[65ch]">
-        <h1 className="text-foreground text-3xl md:text-5xl font-semibold mb-6 pb-5 capitalize relative before:content-[''] before:absolute before:bottom-0 before:left-0 before:w-12 before:h-1 before:bg-primary before:rounded-sm">
-          Let&apos;s Build <span className="text-muted-foreground font-light">Something Great</span>
+      <header className="mb-12 max-w-[65ch] border-b border-border pb-8">
+        <p className="font-mono text-xs uppercase tracking-[0.1em] text-primary">Project scoping</p>
+        <h1 className="font-editorial mt-2 text-4xl text-foreground sm:text-6xl">
+          Let&apos;s build <em className="italic">something great</em>.
         </h1>
-        
-        <p className="text-muted-foreground text-base max-w-2xl leading-relaxed">
-          Please provide some details about your upcoming project or engineering needs. 
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
+          Please provide some details about your upcoming project or engineering needs.
           This helps me understand your vision and prepare an accurate proposal and timeline.
         </p>
       </header>
@@ -27,15 +58,17 @@ export default function GetStartedPage() {
       <div className="grid grid-cols-1 gap-10">
         {/* Form Column */}
         <div className="w-full">
-          <Suspense fallback={<div className="text-muted-foreground py-8 text-base">Loading form...</div>}>
-            <ScopingForm />
-          </Suspense>
+          <div className="min-h-[60rem]">
+            <Suspense fallback={<ScopingFormFallback />}>
+              <ScopingForm />
+            </Suspense>
+          </div>
         </div>
 
         {/* Sidebar Info Column */}
         <div className="w-full">
           <aside className="bg-card text-card-foreground border border-border rounded-3xl p-6 md:p-8">
-            <h2 className="text-xl font-semibold text-foreground mb-6 pb-4 border-b border-border">
+            <h2 className="font-editorial mb-6 border-b border-border pb-4 text-3xl text-foreground">
               What Happens Next?
             </h2>
             

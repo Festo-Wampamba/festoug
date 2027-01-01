@@ -31,16 +31,13 @@ export default async function TestimonialsPage() {
 
   return (
     <div>
-      <header className="mb-8 relative pb-[15px]">
-        <h1 className="text-white-2 text-[32px] font-semibold capitalize tracking-tight">
-          Testimonials
-        </h1>
-        <div className="absolute bottom-0 left-0 w-10 h-1 bg-gold rounded-full" />
+      <header className="mb-12 max-w-[72ch] border-b border-border pb-8">
+        <p className="font-mono text-xs uppercase tracking-[0.1em] text-primary">Client notes</p>
+        <h1 className="font-editorial mt-2 text-4xl text-foreground sm:text-6xl">Testimonials</h1>
+        <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+          Here&apos;s what clients and collaborators have to say about working with me.
+        </p>
       </header>
-
-      <p className="max-w-[72ch] text-light-gray text-base font-light leading-relaxed mb-8">
-        Here&apos;s what clients and collaborators have to say about working with me.
-      </p>
 
       <div className="grid grid-cols-[repeat(auto-fill,minmax(max(min(100%,22rem),calc((100%_-_48px)/3)),1fr))] gap-6">
         {testimonials.map((t) => (

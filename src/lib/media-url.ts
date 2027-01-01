@@ -18,3 +18,11 @@ export function resolveMediaUrl(raw: string | null | undefined, fallback = ""): 
 export function isRemoteMediaUrl(url: string): boolean {
   return url.startsWith("https://") || url.startsWith("http://");
 }
+
+/**
+ * True only for http(s) URLs. Guards href rendering against
+ * javascript:/data: scheme XSS from user/admin-entered links.
+ */
+export function isHttpUrl(url: string | null | undefined): boolean {
+  return !!url && /^https?:\/\//i.test(url.trim());
+}
