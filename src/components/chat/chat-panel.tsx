@@ -102,7 +102,7 @@ export default function ChatPanel({ isOpen, closeChat, soundEnabled, soundLoadin
     {
       id: "welcome-1",
       role: "assistant",
-      parts: [{ type: "text", text: "Hi there! I'm **FestoAI** — your full-access tech assistant. I can help with code, debugging, tech advice, career decisions, global tech trends, or anything about Festo's portfolio and services. What can I help you with?" }],
+      parts: [{ type: "text", text: "Hi, I’m **Festo AI**. Ask me about Festo’s projects, services or pricing." }],
     }
   ];
   const { messages, sendMessage, status, error, setMessages } = useChat({
@@ -120,7 +120,7 @@ export default function ChatPanel({ isOpen, closeChat, soundEnabled, soundLoadin
     setMessages([{
       id: "welcome-1",
       role: "assistant",
-      parts: [{ type: "text", text: `Welcome back, **${firstName}**! I remember our previous conversations. I'm **FestoAI** — here to help with anything: code, tech advice, architecture, global tech trends, or Festo's services. What are you working on today?` }],
+      parts: [{ type: "text", text: `Welcome back, **${firstName}**. What are you working on today?` }],
     }]);
   }, [session, welcomed, setMessages]);
 
@@ -140,6 +140,24 @@ export default function ChatPanel({ isOpen, closeChat, soundEnabled, soundLoadin
     }
   };
 
+  // On phones the keyboard changes the visible region independently of the layout viewport.
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    const dialog = dialogRef.current;
+    if (!isOpen || !viewport || !dialog) return;
+    const fit = () => {
+      dialog.style.setProperty("--chat-height", `${viewport.height}px`);
+      dialog.style.setProperty("--chat-top", `${viewport.offsetTop}px`);
+    };
+    fit();
+    viewport.addEventListener("resize", fit);
+    viewport.addEventListener("scroll", fit);
+    return () => {
+      viewport.removeEventListener("resize", fit);
+      viewport.removeEventListener("scroll", fit);
+    };
+  }, [isOpen]);
+
   // Native modal behavior contains keyboard focus and supports Escape to close.
   useEffect(() => {
     if (isOpen && dialogRef.current && !dialogRef.current.open) {
@@ -149,7 +167,7 @@ export default function ChatPanel({ isOpen, closeChat, soundEnabled, soundLoadin
 
   useEffect(() => {
     messageListRef.current?.scrollTo({
-      top: messageListRef.current.scrollHeight,
+      top: messages.length === 1 ? 0 : messageListRef.current.scrollHeight,
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
     });
   }, [messages, isOpen]);
@@ -186,9 +204,6 @@ export default function ChatPanel({ isOpen, closeChat, soundEnabled, soundLoadin
               <FestoAvatar isTalking={isLoadingLocally} />
               <div>
                 <h3 className="text-foreground font-semibold text-base">Festo AI Assistant</h3>
-                <p className="text-xs text-primary font-medium flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-primary" /> AI assistant
-                </p>
               </div>
             </div>
             <button
@@ -201,7 +216,7 @@ export default function ChatPanel({ isOpen, closeChat, soundEnabled, soundLoadin
             </button>
           </div>
 
-          <div className="flex shrink-0 flex-col items-end border-b border-border px-3">
+          <div className="hidden shrink-0 flex-col items-end border-b border-border px-3 lg:flex">
             <button type="button" onClick={toggleSound} aria-pressed={soundEnabled} disabled={soundLoading}
               className="inline-flex min-h-11 items-center gap-2 rounded-md text-xs text-muted-foreground hover:text-primary disabled:opacity-50">
               {soundLoading ? "Loading engine sound…" : `Engine sound: ${soundEnabled ? "on" : "off"}`}
@@ -212,7 +227,7 @@ export default function ChatPanel({ isOpen, closeChat, soundEnabled, soundLoadin
           </div>
 
           {/* Messages Area */}
-          <div ref={messageListRef} className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-3 sm:space-y-4 scroll-smooth">
+          <div ref={messageListRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3 sm:p-4 space-y-3 sm:space-y-4">
             {messages.map((m) => {
               const textContent = m.parts
                 ?.filter((p): p is { type: "text"; text: string } => p.type === "text")
@@ -226,7 +241,7 @@ export default function ChatPanel({ isOpen, closeChat, soundEnabled, soundLoadin
                       <PersonIcon className="w-3 h-3 sm:w-4 sm:h-4" />
                     </div>
                   ) : <FestoAvatar />}
-                  <div className={`px-3 py-2 sm:px-4 sm:py-2.5 rounded-2xl text-base ${
+                  <div className={`min-w-0 [overflow-wrap:anywhere] px-3 py-2 sm:px-4 sm:py-2.5 rounded-2xl text-base ${
                     m.role === 'user'
                       ? 'bg-primary text-primary-foreground rounded-tr-sm'
                       : 'bg-muted text-foreground border border-border rounded-tl-sm'
@@ -297,7 +312,7 @@ export default function ChatPanel({ isOpen, closeChat, soundEnabled, soundLoadin
                 aria-label="Message Festo AI"
                 value={inputLocal}
                 onChange={(e) => setInputLocal(e.target.value)}
-                placeholder="Ask anything — code, tech, or about Festo..."
+                placeholder="Ask Festo AI…"
                 disabled={isLoadingLocally}
               />
               <button
@@ -309,8 +324,8 @@ export default function ChatPanel({ isOpen, closeChat, soundEnabled, soundLoadin
                 {isLoadingLocally ? <ReloadIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 motion-safe:animate-spin" /> : <PaperPlaneIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
               </button>
             </form>
-            <p className="text-center mt-1.5 sm:mt-2 text-xs text-muted-foreground">
-              AI can make mistakes. Check important pricing info.
+            <p className="chat-note text-center mt-1.5 sm:mt-2 text-xs text-muted-foreground">
+              Confirm quotes directly with Festo.
             </p>
           </div>
         </dialog>

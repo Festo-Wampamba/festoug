@@ -211,12 +211,12 @@ export function Navbar() {
     <LazyMotion features={domMax} strict>
       <MotionConfig reducedMotion="user">
         <header ref={headerRef} className="glass-chrome sticky top-0 z-40" data-scrolled={isScrolled || undefined}>
-          <div className="site-header-inner flex min-h-[76px] flex-wrap items-center justify-between gap-4 py-3">
-            <Link href="/" aria-label="FestoUG — Festo Wampamba home" className="group inline-flex max-w-full shrink-0 items-center gap-3 text-foreground">
+          <div className="site-header-inner max-[380px]:gap-1 flex min-h-[76px] flex-wrap items-center justify-between gap-4 py-3">
+            <Link href="/" aria-label="FestoUG — Festo Wampamba home" className="group inline-flex max-w-full shrink-0 items-center gap-3 max-[380px]:gap-1.5 text-foreground">
               <BrandMark variant="tile" className="size-9 shrink-0 transition-transform duration-200 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100" />
               <span className="min-w-0">
                 <span className="block text-base font-semibold leading-tight tracking-tight text-foreground">FestoUG</span>
-                <span className="mt-0.5 block text-xs font-normal tracking-normal text-muted-foreground">
+                <span className="mt-0.5 block max-[380px]:hidden text-xs font-normal tracking-normal text-muted-foreground">
                   Festo Wampamba<span className="hidden sm:inline"> · Software engineer</span>
                 </span>
               </span>
