@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useMediaQuery } from "@/lib/use-media-query";
 import { useWheelDrive } from "./use-wheel-drive";
 import { FestoAvatar } from "./festo-avatar";
 
@@ -16,7 +17,8 @@ export function AiAssistant() {
   const [activated, setActivated] = useState(false);
   const launcherRef = useRef<HTMLButtonElement>(null);
   const wheelRef = useRef<HTMLElement>(null);
-  const sound = useWheelDrive(wheelRef, isOpen);
+  const desktop = useMediaQuery("(min-width: 1024px)");
+  const sound = useWheelDrive(wheelRef, isOpen, desktop);
   const pathname = usePathname();
 
   function openChat() {
@@ -38,6 +40,7 @@ export function AiAssistant() {
   }, []);
 
   useEffect(() => {
+    if (!desktop) return;
     let frame = 0;
     const positionWheel = () => {
       const wheel = wheelRef.current;
@@ -76,7 +79,7 @@ export function AiAssistant() {
       window.removeEventListener("resize", schedule);
       window.removeEventListener("scroll", schedule);
     };
-  }, [pathname, isOpen]);
+  }, [pathname, isOpen, desktop]);
 
   // Keep auth and banned screens calm and distraction-free.
   if (pathname?.startsWith("/auth") || pathname?.startsWith("/banned")) {

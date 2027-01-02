@@ -79,6 +79,11 @@ export function SessionProvider({
 
   useEffect(() => {
     refreshListeners.add(refresh);
+    // A missing HTTP-only session cookie definitively identifies guests.
+    // Keep the explicit refresh listener for login and logout transitions.
+    if (initialUser === null) {
+      return () => { refreshListeners.delete(refresh); };
+    }
     const controller = new AbortController();
     fetch("/api/auth/session", { cache: "no-store", signal: controller.signal })
       .then((res) => (res.ok ? res.json() : { user: null }))
@@ -96,7 +101,7 @@ export function SessionProvider({
       controller.abort();
       refreshListeners.delete(refresh);
     };
-  }, [refresh]);
+  }, [initialUser, refresh]);
 
   const value = useMemo(
     () => ({ data, isPending, refresh }),

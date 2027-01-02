@@ -1,7 +1,8 @@
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Instrument_Serif, Inter, Geist_Mono } from "next/font/google";
+import { getSessionCookieName } from "@/lib/session";
 import { Providers } from "@/components/layout/providers";
 import { AiAssistant } from "@/components/chat/ai-assistant";
 import "./globals.css";
@@ -20,6 +21,7 @@ const inter = Inter({
 });
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  preload: false,
   subsets: ["latin"],
   display: "swap",
 });
@@ -77,6 +79,7 @@ export default async function RootLayout({
   // `undefined` during the CI Docker build, so the VPS .env configures Umami
   // at container runtime without rebuilding the image.
   const nonce = (await headers()).get("x-nonce") ?? undefined;
+  const hasSession = (await cookies()).has(getSessionCookieName());
   const env = process.env;
   const umamiScriptUrl = (env.UMAMI_SCRIPT_URL || env.NEXT_PUBLIC_UMAMI_SCRIPT_URL)?.trim();
   const umamiWebsiteId = (env.UMAMI_WEBSITE_ID || env.NEXT_PUBLIC_UMAMI_WEBSITE_ID)?.trim();
@@ -92,7 +95,7 @@ export default async function RootLayout({
       </head>
       <body className={`${inter.variable} ${instrumentSerif.variable} ${geistMono.variable} antialiased min-h-dvh bg-background text-foreground`}>
         <a href="#main-content" className="skip-nav">Skip to main content</a>
-        <Providers>
+        <Providers hasSession={hasSession}>
           {children}
           <AiAssistant />
         </Providers>

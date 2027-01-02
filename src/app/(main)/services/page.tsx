@@ -1,7 +1,7 @@
+import { ServiceIconDefinitions, ServiceIcon as Glyph } from "@/components/marketing/service-icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  ArrowRightIcon,
   CheckCircledIcon,
   CodeIcon,
   DesktopIcon,
@@ -138,6 +138,7 @@ const SERVICE_AREAS: ServiceArea[] = [
 export default function ServicesPage() {
   return (
     <div className={styles.page}>
+      <ServiceIconDefinitions />
       <section className={styles.hero} aria-labelledby="services-intro">
         <div className={styles.heroCopy}>
           <p className={styles.eyebrow}>Independent software engineer · Kampala</p>
@@ -150,11 +151,11 @@ export default function ServicesPage() {
           <div className={styles.heroActions}>
             <Link href="/get-started" className={styles.primaryAction}>
               Discuss your project
-              <ArrowRightIcon aria-hidden />
+              <Glyph name="arrow" />
             </Link>
             <Link href="/portfolio" className={styles.secondaryAction}>
               See selected work
-              <ArrowRightIcon aria-hidden />
+              <Glyph name="arrow" />
             </Link>
           </div>
         </div>
@@ -187,7 +188,7 @@ export default function ServicesPage() {
                 </span>
                 <span className={styles.serviceAction} aria-hidden>
                   <span>Details</span>
-                  <ArrowRightIcon />
+                  <Glyph name="arrow" />
                 </span>
               </summary>
 
@@ -204,7 +205,7 @@ export default function ServicesPage() {
                   <ul className={styles.deliverables}>
                     {deliverables.map((deliverable) => (
                       <li key={deliverable}>
-                        <CheckCircledIcon aria-hidden />
+                        <Glyph name="check" />
                         <span>{deliverable}</span>
                       </li>
                     ))}
@@ -217,7 +218,7 @@ export default function ServicesPage() {
                 <div className={styles.serviceFooter}>
                   <Link href="/get-started" className={styles.serviceCta}>
                     Discuss this area
-                    <ArrowRightIcon aria-hidden />
+                    <Glyph name="arrow" />
                   </Link>
                 </div>
               </div>

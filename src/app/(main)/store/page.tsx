@@ -1,3 +1,4 @@
+import { CoverImage } from "@/components/marketing/cover-image";
 import Link from "next/link";
 import { ArrowRightIcon, ArrowTopRightIcon } from "@radix-ui/react-icons";
 import { getActiveProducts } from "@/lib/content";
@@ -41,7 +42,7 @@ export default async function StorePage() {
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {items.map((product) => {
+          {items.map((product, index) => {
             const isComingSoon = product.availability === "COMING_SOON";
             return (
               <Link
@@ -51,8 +52,9 @@ export default async function StorePage() {
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-muted">
                   {product.thumbnailUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
+                    <CoverImage
+                      priority={index === 0}
+                      sizes="(max-width: 767px) calc(100vw - 76px), (max-width: 1023px) 45vw, 400px"
                       src={resolveMediaUrl(product.thumbnailUrl)}
                       alt={product.name}
                       className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"

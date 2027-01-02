@@ -1,3 +1,4 @@
+import { CoverImage } from "@/components/marketing/cover-image";
 import { withRetry } from "@/lib/db";
 import { auth } from "@/lib/auth";
 import { reviews, orders, reviewHelpfulVotes } from "@/lib/db/schema";
@@ -27,57 +28,55 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function ProductDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
 
-  const product = await getProductBySlug(slug);
+  const [product, session] = await Promise.all([getProductBySlug(slug), auth()]);
 
   if (!product || !product.isActive) {
     notFound();
   }
 
-  const session = await auth();
-
-  const productReviews = await getApprovedReviews(product.id);
-
-  // Check if current user can review (has completed order, hasn't reviewed yet)
-  let canReview = false;
-  let userOrder: { id: string } | undefined;
-  let existingReview: typeof productReviews[0] | undefined;
-
-  if (session?.user?.id) {
-    userOrder = await withRetry((db) =>
-      db.query.orders.findFirst({
-        where: and(
-          eq(orders.userId, session.user.id),
-          eq(orders.productId, product.id),
-          eq(orders.status, "COMPLETED")
-        ),
-        columns: { id: true },
-      })
-    );
-
-    existingReview = await withRetry((db) =>
-      db.query.reviews.findFirst({
-        where: and(
-          eq(reviews.userId, session.user.id),
-          eq(reviews.productId, product.id)
-        ),
-        with: {
-          user: { columns: { id: true, name: true, image: true } },
-        },
-      })
-    );
-
-    canReview = !!userOrder && !existingReview;
-  }
-
-  // Get user's helpful votes for display
-  const userVotes = session?.user?.id
-    ? await withRetry((db) =>
+  const userId = session?.user?.id;
+  const productReviewsPromise = getApprovedReviews(product.id);
+  const userOrderPromise = userId
+    ? withRetry((db) =>
+        db.query.orders.findFirst({
+          where: and(
+            eq(orders.userId, userId),
+            eq(orders.productId, product.id),
+            eq(orders.status, "COMPLETED")
+          ),
+          columns: { id: true },
+        })
+      )
+    : Promise.resolve(undefined);
+  const existingReviewPromise = userId
+    ? withRetry((db) =>
+        db.query.reviews.findFirst({
+          where: and(
+            eq(reviews.userId, userId),
+            eq(reviews.productId, product.id)
+          ),
+          with: {
+            user: { columns: { id: true, name: true, image: true } },
+          },
+        })
+      )
+    : Promise.resolve(undefined);
+  const userVotesPromise = userId
+    ? withRetry((db) =>
         db.query.reviewHelpfulVotes.findMany({
-          where: eq(reviewHelpfulVotes.userId, session.user.id),
+          where: eq(reviewHelpfulVotes.userId, userId),
           columns: { reviewId: true },
         })
       )
-    : [];
+    : Promise.resolve([]);
+
+  const [productReviews, userOrder, existingReview, userVotes] = await Promise.all([
+    productReviewsPromise,
+    userOrderPromise,
+    existingReviewPromise,
+    userVotesPromise,
+  ]);
+  const canReview = !!userOrder && !existingReview;
   const votedReviewIds = new Set(userVotes.map((v) => v.reviewId));
 
   // Calculate average rating
@@ -161,8 +160,8 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
         <div className="lg:col-span-8 space-y-10">
           <div className="aspect-video bg-eerie-black-1 border border-jet rounded-[20px] overflow-hidden flex items-center justify-center relative shadow-1">
             {product.thumbnailUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={resolveMediaUrl(product.thumbnailUrl)} alt={product.name} className="w-full h-full object-cover" />
+              <CoverImage src={resolveMediaUrl(product.thumbnailUrl)} alt={product.name} priority
+                sizes="(max-width: 1023px) 90vw, 800px" className="w-full h-full object-cover" />
             ) : (
               <div className="text-center p-12">
                 <LayoutTemplate className="w-20 h-20 text-orange-yellow-crayola/20 mx-auto mb-4" />

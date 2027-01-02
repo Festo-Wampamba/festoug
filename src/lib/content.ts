@@ -207,12 +207,23 @@ export const getPublishedPostCount = cached(
 export const getPublishedPosts = cached(
   (limit: number, offset: number) =>
     withRetry((db) =>
-      db.query.blogPosts.findMany({
-        where: eq(blogPosts.isPublished, true),
-        orderBy: [desc(blogPosts.publishedAt), desc(blogPosts.createdAt)],
-        limit,
-        offset,
-      }),
+      db
+        .select({
+          id: blogPosts.id,
+          title: blogPosts.title,
+          slug: blogPosts.slug,
+          excerpt: blogPosts.excerpt,
+          coverImage: blogPosts.coverImage,
+          category: blogPosts.category,
+          isFeatured: blogPosts.isFeatured,
+          publishedAt: blogPosts.publishedAt,
+          createdAt: blogPosts.createdAt,
+        })
+        .from(blogPosts)
+        .where(eq(blogPosts.isPublished, true))
+        .orderBy(desc(blogPosts.publishedAt), desc(blogPosts.createdAt))
+        .limit(limit)
+        .offset(offset),
     ),
   "published-posts",
   ["blog"],
@@ -227,7 +238,23 @@ export const getPostBySlug = cached(
 // ─── Store / Templates ────────────────────────────────────────────────────────
 
 export const getActiveProducts = cached(
-  () => withRetry((db) => db.query.products.findMany({ where: eq(products.isActive, true), orderBy: [desc(products.createdAt)] })),
+  () =>
+    withRetry((db) =>
+      db
+        .select({
+          id: products.id,
+          name: products.name,
+          slug: products.slug,
+          description: products.description,
+          price: products.price,
+          category: products.category,
+          thumbnailUrl: products.thumbnailUrl,
+          availability: products.availability,
+        })
+        .from(products)
+        .where(eq(products.isActive, true))
+        .orderBy(desc(products.createdAt)),
+    ),
   "active-products",
   ["products"],
 );

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { getSessionFromRequest } from "@/lib/session";
+import { getSessionCookieName, getSessionFromRequest } from "@/lib/session";
 
 // Only HTML routes need a nonce. Forward the same policy to Next so its
 // bootstrap and streaming scripts receive the per-response nonce as well.
@@ -18,7 +18,13 @@ function renderPage(req: NextRequest) {
   const response = NextResponse.next({ request: { headers } });
   response.headers.set("Content-Security-Policy", policy);
   // Keep edge email rewriting from injecting a decoder without the page nonce.
-  response.headers.set("Cache-Control", "private, no-store, no-transform");
+  // Only opt anonymous public GETs into origin gzip. The standalone server
+  // restores no-transform before sending headers to the edge.
+  const compress = process.env.FESTO_ORIGIN_COMPRESSION === "1" &&
+    req.method === "GET" && !req.cookies.has(getSessionCookieName()) &&
+    /^\/(?:$|(?:services|resume|portfolio|blog|store|contact|get-started|testimonials)(?:\/|$))/.test(req.nextUrl.pathname);
+  if (compress) response.headers.set("X-Origin-Compression", "1");
+  response.headers.set("Cache-Control", compress ? "private, no-store" : "private, no-store, no-transform");
   return response;
 }
 
