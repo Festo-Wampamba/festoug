@@ -77,7 +77,7 @@ export function ProjectCards({ projects }: { projects: PortfolioCardProject[] })
               )}
 
               <div className="mt-auto flex items-center justify-between gap-4 border-t border-border pt-4 text-sm font-medium">
-                <Link href={caseStudyHref} aria-label={`Read ${project.title} case study`} className="inline-flex min-h-11 items-center gap-1 text-primary after:absolute after:inset-0">
+                <Link prefetch={false} href={caseStudyHref} aria-label={`Read ${project.title} case study`} className="inline-flex min-h-11 items-center gap-1 text-primary after:absolute after:inset-0">
                   Read Case Study
                   <ArrowTopRightIcon className="size-4" aria-hidden />
                 </Link>

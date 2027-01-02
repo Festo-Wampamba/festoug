@@ -16,6 +16,7 @@ import {
   testimonials,
   workExperiences,
 } from "@/lib/db/schema";
+import { PublicLists } from "@/lib/public-lists";
 import { reviveDates } from "@/lib/revive-dates";
 
 /**
@@ -36,7 +37,12 @@ export type ContentTag =
 
 const HOUR = 60 * 60;
 
+// Route handlers and page bundles must invalidate the same in-process entries.
+const runtime = globalThis as typeof globalThis & { festougLists?: PublicLists };
+const lists = runtime.festougLists ??= new PublicLists();
+
 export function revalidateContent(...tags: ContentTag[]) {
+  lists.clear();
   for (const tag of tags) revalidateTag(tag, { expire: 0 });
 }
 
@@ -45,21 +51,26 @@ function cached<Args extends unknown[], R>(fn: (...args: Args) => Promise<R>, ke
   return async (...args: Args): Promise<R> => reviveDates(await run(...args));
 }
 
+function publicList<R>(fn: () => Promise<R>, key: string, tags: ContentTag[]) {
+  const load = cached(fn, key, tags);
+  return () => process.env.NODE_ENV === "production" ? lists.read(key, load) : load();
+}
+
 // ─── Home ─────────────────────────────────────────────────────────────────────
 
-export const getActiveServices = cached(
+export const getActiveServices = publicList(
   () => withRetry((db) => db.query.services.findMany({ where: eq(services.isActive, true), orderBy: [asc(services.sortOrder)] })),
   "active-services",
   ["services"],
 );
 
-export const getActiveTestimonials = cached(
+export const getActiveTestimonials = publicList(
   () => withRetry((db) => db.query.testimonials.findMany({ where: eq(testimonials.isActive, true), orderBy: [asc(testimonials.sortOrder)] })),
   "active-testimonials",
   ["testimonials"],
 );
 
-export const getActiveClientLogos = cached(
+export const getActiveClientLogos = publicList(
   () => withRetry((db) => db.select().from(clientLogos).where(eq(clientLogos.isActive, true)).orderBy(asc(clientLogos.sortOrder), asc(clientLogos.name))),
   "active-client-logos",
   ["clients"],
@@ -81,7 +92,7 @@ export const getFeaturedProjects = cached(
   ["projects"],
 );
 
-export const getActiveProjects = cached(
+export const getActiveProjects = publicList(
   () => withRetry((db) => db.select().from(projects).where(eq(projects.isActive, true)).orderBy(asc(projects.sortOrder))),
   "active-projects",
   ["projects"],
@@ -95,13 +106,13 @@ export const getProjectBySlug = cached(
 
 // ─── Resume (Education, Work Experience, Skills & Proofs) ─────────────────────
 
-export const getActiveEducation = cached(
+export const getActiveEducation = publicList(
   () => withRetry((db) => db.select().from(educationEntries).where(eq(educationEntries.isActive, true)).orderBy(asc(educationEntries.sortOrder))),
   "active-education",
   ["education"],
 );
 
-export const getActiveWorkExperience = cached(
+export const getActiveWorkExperience = publicList(
   () => withRetry((db) => db.select().from(workExperiences).where(eq(workExperiences.isActive, true)).orderBy(asc(workExperiences.sortOrder))),
   "active-work-experience",
   ["experience"],
@@ -130,7 +141,7 @@ export interface SkillsBlueprintData {
   }[];
 }
 
-export const getActiveSkillsBlueprint = cached(
+export const getActiveSkillsBlueprint = publicList(
   async (): Promise<SkillsBlueprintData> => {
     const [skillRows, proofRows, linkRows, projectRows] = await withRetry((db) =>
       Promise.all([
