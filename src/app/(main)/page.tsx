@@ -145,7 +145,7 @@ export default async function HomePage() {
       {stackStrip.length > 0 && (
         <section
           aria-labelledby="stack-heading"
-          className="contrast-band rounded-2xl border border-[var(--contrast-band-border)] p-6 sm:p-8"
+          className="contrast-band stack-band rounded-2xl border border-[var(--contrast-band-border)] p-4 sm:p-8"
         >
           <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
             <div>
@@ -156,30 +156,30 @@ export default async function HomePage() {
                 id="stack-heading"
                 className="font-editorial mt-1.5 text-2xl text-[var(--contrast-band-foreground)] sm:text-3xl"
               >
-                Tools backed by <em className="italic">shipped</em> work.
+                Tools behind my <em className="italic">projects</em>.
               </h2>
             </div>
             <Link
               href="/resume#skills"
               className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-[#34D399] underline-offset-4 hover:underline"
             >
-              Explore all proofs
+              Explore all skills
               <ArrowRightIcon className="size-4" aria-hidden />
             </Link>
           </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="stack-list">
             {stackStrip.map((skill) => (
               <Link
                 key={skill.id}
-                href="/resume#skills"
-                className="rounded-xl border border-[var(--contrast-band-border)] bg-[var(--contrast-band-surface)] p-4 transition-colors hover:border-[#29A87A]/60"
+                href={`/resume?skill=${encodeURIComponent(skill.id)}#selected-skill`}
+                prefetch={false}
+                className="stack-tool"
               >
-                <p className="text-sm font-semibold text-[var(--contrast-band-foreground)]">
-                  {skill.name}
-                </p>
-                <p className="mt-1 font-mono text-xs text-[var(--contrast-band-muted)]">
-                  {skill.sinceYear ? `Since ${skill.sinceYear}` : `${skill.proofIds.length} proof(s)`}
-                </p>
+                <span className="min-w-0 font-semibold [overflow-wrap:anywhere]">{skill.name}</span>
+                <span className="font-mono text-xs text-[var(--contrast-band-muted)]">
+                  {skill.sinceYear ? `Since ${skill.sinceYear}` : `${skill.proofIds.length} examples`}
+                </span>
+                <ArrowTopRightIcon className="size-4 text-[#34D399]" aria-hidden />
               </Link>
             ))}
           </div>

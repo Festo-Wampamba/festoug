@@ -1,0 +1,525 @@
+.page {
+  --service-shadow: 0 4px 12px rgb(0 0 0 / 0.08);
+  --service-shadow-hover: 0 4px 16px rgb(0 0 0 / 0.14);
+  display: grid;
+  gap: clamp(4.5rem, 8vw, 7.5rem);
+  width: 100%;
+  max-width: 74rem;
+  margin-inline: auto;
+}
+
+.hero {
+  display: grid;
+  align-items: center;
+  gap: clamp(2.5rem, 7vw, 6rem);
+  padding-block: clamp(0.5rem, 2vw, 1.5rem) clamp(3.5rem, 7vw, 6rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.heroCopy {
+  min-width: 0;
+  max-width: 45rem;
+}
+
+.eyebrow,
+.detailLabel {
+  margin: 0;
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.heroTitle,
+.sectionTitle {
+  margin: 0;
+  color: var(--foreground);
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.heroTitle {
+  max-width: 11ch;
+  margin-top: 0.8rem;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  line-height: 0.98;
+}
+
+.heroTitle em {
+  color: var(--primary);
+  font-style: italic;
+}
+
+.heroLead,
+.sectionLead,
+.outcome,
+.nextStep,
+.processItem p {
+  color: var(--muted-foreground);
+  font-size: clamp(1rem, 0.95rem + 0.18vw, 1.12rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.heroLead {
+  max-width: 62ch;
+  margin: 1.5rem 0 0;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 2rem;
+}
+
+.primaryAction,
+.secondaryAction,
+.serviceCta {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: 0.65rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.primaryAction {
+  min-height: 3rem;
+  padding: 0.8rem 1.25rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.primaryAction:hover {
+  background: color-mix(in oklab, var(--primary) 88%, var(--foreground));
+}
+
+.secondaryAction {
+  padding: 0.7rem 0.15rem;
+  color: var(--primary);
+}
+
+.secondaryAction:hover,
+.serviceCta:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.primaryAction:active,
+.secondaryAction:active,
+.serviceCta:active {
+  transform: scale(0.98);
+}
+
+.heroActions a:focus-visible,
+.serviceCta:focus-visible,
+.serviceSummary:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+
+.heroWorkflow {
+  min-width: 0;
+}
+
+/* The workflow remains interactive, but its outer box is quiet so the service
+   cards remain the only repeated containers on the page. */
+.heroWorkflow :global(.service-workflow) {
+  max-width: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.heroWorkflow :global(.service-workflow-emphasis) {
+  background: var(--secondary);
+}
+
+.servicesSection,
+.processSection,
+.supportSection {
+  min-width: 0;
+}
+
+.sectionHeader {
+  max-width: 64ch;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.sectionTitle {
+  margin-top: 0.55rem;
+  font-size: clamp(2rem, 4.5vw, 3.75rem);
+  line-height: 1.03;
+}
+
+.sectionLead {
+  max-width: 62ch;
+  margin: 1rem 0 0;
+}
+
+.serviceList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.serviceCard {
+  width: 100%;
+  overflow: clip;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: var(--service-shadow);
+  transition: box-shadow 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+
+.serviceCard:hover {
+  border-color: color-mix(in oklab, var(--primary) 42%, var(--border));
+  box-shadow: var(--service-shadow-hover);
+  transform: translateY(-1px);
+}
+
+.serviceCard[open] {
+  border-color: color-mix(in oklab, var(--primary) 58%, var(--border));
+}
+
+.serviceSummary {
+  display: grid;
+  grid-template-columns: 2.5rem 3.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  min-height: 7.25rem;
+  padding: 1.25rem clamp(1rem, 3vw, 2rem);
+  cursor: pointer;
+  list-style: none;
+}
+
+.serviceSummary::-webkit-details-marker {
+  display: none;
+}
+
+.serviceSummary::marker {
+  content: "";
+}
+
+.serviceIndex,
+.processNumber {
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.1em;
+}
+
+.serviceIcon,
+.processIcon {
+  display: inline-flex;
+  width: 3.25rem;
+  height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.8rem;
+  background: var(--secondary);
+  color: var(--primary);
+}
+
+.serviceIcon svg,
+.processIcon svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.serviceSummaryCopy {
+  display: grid;
+  min-width: 0;
+  gap: 0.35rem;
+}
+
+.serviceName {
+  color: var(--card-foreground);
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(1.45rem, 2.5vw, 2.15rem);
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.serviceTeaser {
+  max-width: 70ch;
+  color: var(--muted-foreground);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.serviceAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.serviceAction svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 180ms ease;
+}
+
+.serviceCard[open] .serviceAction svg {
+  transform: rotate(90deg);
+}
+
+.serviceBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 1.5rem clamp(1.5rem, 5vw, 5rem);
+  padding: 0 clamp(1rem, 3vw, 2rem) clamp(1.5rem, 4vw, 2.25rem);
+  border-top: 1px solid var(--border);
+  animation: service-detail-reveal 220ms var(--ease-out) both;
+}
+
+@keyframes service-detail-reveal {
+  from { opacity: 0; transform: translateY(-0.35rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.outcomeColumn,
+.scopeColumn {
+  min-width: 0;
+  padding-top: 1.5rem;
+}
+
+.outcome,
+.nextStep {
+  margin: 0.65rem 0 1.5rem;
+}
+
+.outcome {
+  max-width: 45ch;
+  color: var(--foreground);
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.nextStep {
+  max-width: 58ch;
+  margin-bottom: 0;
+}
+
+.deliverables {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0.8rem 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.deliverables li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  color: var(--card-foreground);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.deliverables svg {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.2rem;
+  color: var(--primary);
+}
+
+.tools {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.tools span {
+  color: var(--card-foreground);
+  font-weight: 600;
+}
+
+.serviceFooter {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.15rem;
+}
+
+.serviceCta {
+  padding: 0.75rem 0;
+  color: var(--primary);
+}
+
+.processList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 4vw, 3rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.processItem {
+  display: grid;
+  grid-template-columns: auto 3rem;
+  grid-template-rows: auto 1fr;
+  gap: 0.9rem 1rem;
+  min-width: 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.processNumber {
+  align-self: center;
+}
+
+.processIcon {
+  width: 3rem;
+  height: 3rem;
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.processItem > div {
+  grid-column: 1 / -1;
+}
+
+.processItem h3 {
+  margin: 0;
+  color: var(--foreground);
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(1.4rem, 2vw, 1.75rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.processItem p {
+  margin: 0.6rem 0 0;
+  font-size: 0.98rem;
+}
+
+.supportSection :global(.service-reveal) {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+
+@media (min-width: 60rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1.05fr) minmax(20rem, 0.95fr);
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .page { gap: 2.5rem; }
+  .hero { padding-bottom: 1.5rem; }
+  .heroWorkflow, .serviceIndex { display: none; }
+  .serviceSummary {
+    grid-template-columns: 2rem minmax(0, 1fr) 1rem;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+  .serviceIcon { width: 2rem; height: 2rem; }
+  .serviceSummaryCopy { display: contents; }
+  .serviceTeaser { grid-column: 1 / -1; }
+  .serviceAction { grid-column: 3; grid-row: 1; }
+  .serviceAction span { display: none; }
+
+  .serviceBody {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .scopeColumn {
+    padding-top: 1.25rem;
+  }
+
+  .serviceFooter {
+    justify-content: flex-start;
+    border-top: 1px solid var(--border);
+    margin-top: 1.5rem;
+    padding-top: 0.8rem;
+  }
+
+  .processList {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 22rem) {
+  .heroActions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .primaryAction,
+  .secondaryAction {
+    width: 100%;
+  }
+
+  .serviceName {
+    font-size: 1.3rem;
+  }
+
+  .serviceTeaser {
+    font-size: 0.88rem;
+  }
+
+  .serviceBody {
+    padding-inline: 0.8rem;
+  }
+}
+
+:global(.dark) .serviceCard {
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.24);
+}
+
+:global(.dark) .serviceCard:hover {
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.34);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryAction,
+  .secondaryAction,
+  .serviceCta,
+  .serviceCard,
+  .serviceAction svg {
+    transition-duration: 0.01ms;
+  }
+
+  .primaryAction:active,
+  .secondaryAction:active,
+  .serviceCta:active,
+  .serviceCard:hover {
+    transform: none;
+  }
+
+  .serviceBody {
+    animation: none;
+  }
+}
