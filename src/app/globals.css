@@ -1085,3 +1085,26 @@ body::before {
   }
 }
 body:has(.assistant-panel[open]) { overflow: hidden; }
+
+/* Native menu transitions keep desktop layout animation code off mobile. */
+[data-menu-open] {
+  transform-origin: top right;
+  transition: opacity .2s, transform .2s, filter .2s;
+  transition-timing-function: cubic-bezier(.23, 1, .32, 1);
+}
+[data-menu-open="false"] {
+  opacity: 0;
+  transform: translateY(-4px) scale(.97);
+  filter: blur(4px);
+}
+@starting-style {
+  [data-menu-open="true"] {
+    opacity: 0;
+    transform: translateY(-6px) scale(.96);
+    filter: blur(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-menu-open] { transition: none; }
+  [data-menu-open="false"] { display: none; }
+}
