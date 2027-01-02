@@ -62,6 +62,7 @@ export function ServiceCard({ title, icon, description, index = 0 }: ServiceCard
       </p>
 
       <Link
+        prefetch={false}
         href="/services"
         className="col-span-2 inline-flex min-h-11 items-center gap-2 justify-self-start rounded-sm text-sm font-medium text-primary underline-offset-4 transition-colors hover:text-primary/80 hover:underline"
         aria-label={`Learn more about ${title}`}

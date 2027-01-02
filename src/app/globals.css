@@ -321,14 +321,6 @@
   }
 }
 
-/* Marquee — JS-driven via requestAnimationFrame (bypasses EMUI CSS animation bugs) */
-.marquee-track {
-  /* GPU compositing layer so translate3d updates are cheap on all devices */
-  will-change: transform;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-}
-
 /* Mobile nav pill — GPU layer to prevent flicker during page transitions */
 .nav-pill {
   -webkit-backface-visibility: hidden;
@@ -504,21 +496,6 @@
    full 44px touch target. */
 .slider-control { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 9999px; color: var(--primary); }
 .slider-control:hover { color: var(--foreground); }
-.client-marquee-window {
-  container-type: inline-size;
-  /* Logos fade in and out at the edges instead of being cut off by a frame. */
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-}
-.client-marquee-track { display: flex; width: max-content; animation: client-flow 45s linear infinite; }
-.client-marquee-set { display: flex; }
-.client-marquee-set .client-logo { width: 50cqw; flex: 0 0 50cqw; }
-/* Hover-pause only on the logos and only for real pointers: on the whole region it
-   also caught the focused play button (stuck paused), and touch screens keep a
-   sticky :hover after a tap. Touch users tap the logos instead (client-logos.tsx). */
-@media (hover: hover) { .client-marquee-window:hover .client-marquee-track { animation-play-state: paused !important; } }
-@keyframes client-flow { to { transform: translateX(-50%); } }
-@media (min-width: 640px) { .client-marquee-set .client-logo { width: 25cqw; flex-basis: 25cqw; } }
 .assistant-wheel {
   position: fixed;
   z-index: 40;
@@ -1107,4 +1084,31 @@ body:has(.assistant-panel[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   [data-menu-open] { transition: none; }
   [data-menu-open="false"] { display: none; }
+}
+
+
+/* Skip offscreen layout on narrow displays. Reserve the approximate mobile
+   height until the browser knows the actual size. Keep anchor targets and
+   sections above them fully laid out during fragment navigation. */
+@media screen and (max-width: 639px) {
+  .portfolio-content:not(:has(:target)) {
+    & section[aria-labelledby="services-heading"] { --section-height: 88rem; }
+    & section[aria-labelledby="stack-heading"] { --section-height: 57rem; }
+    & section[aria-labelledby="testimonials-heading"] { --section-height: 28rem; }
+    & section[aria-labelledby="clients-heading"] { --section-height: 16rem; }
+    & section[aria-labelledby="process-heading"] { --section-height: 54rem; }
+    & section[aria-labelledby="support-heading"] { --section-height: 119rem; }
+    & section[aria-labelledby="skills-heading"] { --section-height: 170rem; }
+
+    & section:is(
+      [aria-labelledby="services-heading"], [aria-labelledby="stack-heading"],
+      [aria-labelledby="testimonials-heading"], [aria-labelledby="clients-heading"],
+      [aria-labelledby="process-heading"], [aria-labelledby="support-heading"],
+      [aria-labelledby="skills-heading"]
+    ) {
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto var(--section-height);
+      overflow-clip-margin: 1rem;
+    }
+  }
 }

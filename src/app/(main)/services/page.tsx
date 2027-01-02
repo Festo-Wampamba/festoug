@@ -149,11 +149,11 @@ export default function ServicesPage() {
             I build web applications, connect business systems and keep servers running.
           </p>
           <div className={styles.heroActions}>
-            <Link href="/get-started" className={styles.primaryAction}>
+            <Link prefetch={false} href="/get-started" className={styles.primaryAction}>
               Discuss your project
               <Glyph name="arrow" />
             </Link>
-            <Link href="/portfolio" className={styles.secondaryAction}>
+            <Link prefetch={false} href="/portfolio" className={styles.secondaryAction}>
               See selected work
               <Glyph name="arrow" />
             </Link>
@@ -216,7 +216,7 @@ export default function ServicesPage() {
                 </div>
 
                 <div className={styles.serviceFooter}>
-                  <Link href="/get-started" className={styles.serviceCta}>
+                  <Link prefetch={false} href="/get-started" className={styles.serviceCta}>
                     Discuss this area
                     <Glyph name="arrow" />
                   </Link>

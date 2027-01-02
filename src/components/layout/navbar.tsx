@@ -1,10 +1,9 @@
 "use client";
 
-import { useMediaQuery } from "@/lib/use-media-query";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession, signOut } from "@/lib/auth-client";
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { createContext, useContext, lazy, Suspense, useEffect, useRef, useState } from "react";
 import {
   BackpackIcon, ChatBubbleIcon, ChevronDownIcon, Cross2Icon, DashboardIcon, EnterIcon,
   ExitIcon, FileTextIcon, GearIcon, HamburgerMenuIcon, HomeIcon,
@@ -28,6 +27,9 @@ const moreLinks = [
   { label: "Store", href: "/store", Icon: BackpackIcon },
 ];
 
+// Keep the server-rendered active pill until the desktop nav is used.
+// Once loaded, retain the motion components across route changes.
+const MotionEnabled = createContext(false);
 const DesktopPills = lazy(() => import("./desktop-navigation"));
 
 // Leave the closing panel mounted only for the duration of its exit transition.
@@ -53,9 +55,9 @@ function UserAvatar({ user }: { user: AvatarUser }) {
 }
 
 function NavPills({ isHovered, isActive }: { isHovered: boolean; isActive: boolean }) {
-  const desktop = useMediaQuery("(min-width: 1024px)");
+  const motionEnabled = useContext(MotionEnabled);
   const active = isActive ? <span aria-hidden className="liquid-pill absolute inset-0 rounded-full" /> : null;
-  if (!desktop) return active;
+  if (!motionEnabled) return active;
   return (
     <Suspense fallback={active}>
       <DesktopPills isHovered={isHovered} isActive={isActive} />
@@ -154,6 +156,7 @@ export function Navbar() {
   const showAccount = useMenuPresence(accountOpen);
   const showMobile = useMenuPresence(menuOpen);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [motionEnabled, setMotionEnabled] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
   const [previousPath, setPreviousPath] = useState(pathname);
   const headerRef = useRef<HTMLElement>(null);
@@ -200,7 +203,7 @@ export function Navbar() {
   return (
     <header ref={headerRef} className="glass-chrome sticky top-0 z-40" data-scrolled={isScrolled || undefined}>
       <div className="site-header-inner max-[380px]:gap-1 flex min-h-[76px] flex-wrap items-center justify-between gap-4 py-3">
-        <Link href="/" aria-label="FestoUG — Festo Wampamba home" className="group inline-flex max-w-full shrink-0 items-center gap-3 max-[380px]:gap-1.5 text-foreground">
+        <Link prefetch={false} href="/" aria-label="FestoUG — Festo Wampamba home" className="group inline-flex max-w-full shrink-0 items-center gap-3 max-[380px]:gap-1.5 text-foreground">
           <BrandMark variant="tile" className="size-9 shrink-0 transition-transform duration-200 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100" />
           <span className="min-w-0">
             <span className="block text-base font-semibold leading-tight tracking-tight text-foreground">FestoUG</span>
@@ -210,30 +213,38 @@ export function Navbar() {
           </span>
         </Link>
 
-        <nav aria-label="Main navigation" className="hidden lg:block">
-          <ul className="liquid-glass flex items-center gap-0.5 rounded-full p-1" onMouseLeave={() => setHovered(null)}>
-            {links.map(({ label, href }) => {
-              const active = isActive(href);
-              return (
-                <li key={href} className="relative">
-                  <NavPills isHovered={hovered === href} isActive={active} />
-                  <Link
-                    href={href}
-                    aria-current={active ? "page" : undefined}
-                    onMouseEnter={() => setHovered(href)}
-                    onFocus={() => setHovered(href)}
-                    onBlur={() => setHovered(null)}
-                    className={`relative inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium transition-colors duration-200 ${
-                      active ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground"
-                    }`}
-                  >
-                    {label}
-                  </Link>
-                </li>
-              );
-            })}
-            <MoreMenu pathname={pathname} isHovered={hovered === "more"} onHover={setHovered} isActive={isActive} />
-          </ul>
+        <nav
+          aria-label="Main navigation"
+          className="hidden lg:block"
+          onPointerEnter={() => setMotionEnabled(true)}
+          onFocus={() => setMotionEnabled(true)}
+        >
+          <MotionEnabled.Provider value={motionEnabled}>
+            <ul className="liquid-glass flex items-center gap-0.5 rounded-full p-1" onMouseLeave={() => setHovered(null)}>
+              {links.map(({ label, href }) => {
+                const active = isActive(href);
+                return (
+                  <li key={href} className="relative">
+                    <NavPills isHovered={hovered === href} isActive={active} />
+                    <Link
+                      href={href}
+                      prefetch={hovered === href && !active ? null : false}
+                      aria-current={active ? "page" : undefined}
+                      onMouseEnter={() => setHovered(href)}
+                      onFocus={() => setHovered(href)}
+                      onBlur={() => setHovered(null)}
+                      className={`relative inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium transition-colors duration-200 ${
+                        active ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                );
+              })}
+              <MoreMenu pathname={pathname} isHovered={hovered === "more"} onHover={setHovered} isActive={isActive} />
+            </ul>
+          </MotionEnabled.Provider>
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
@@ -251,7 +262,7 @@ export function Navbar() {
                   </div>
                 )}
             </div>
-          ) : <Link href="/auth/signin" aria-label="Sign in" title="Sign in" className={`${GLASS_BUTTON} size-11`}><EnterIcon className="size-[18px]" aria-hidden /></Link>}
+          ) : <Link prefetch={false} href="/auth/signin" aria-label="Sign in" title="Sign in" className={`${GLASS_BUTTON} size-11`}><EnterIcon className="size-[18px]" aria-hidden /></Link>}
           <button id="mobile-menu-trigger" ref={menuButtonRef} type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => { setAccountOpen(false); setMenuOpen(open => !open); }} className={`${GLASS_BUTTON} size-11 lg:hidden`}>{menuOpen ? <Cross2Icon className="size-5" aria-hidden /> : <HamburgerMenuIcon className="size-5" aria-hidden />}</button>
         </div>
       </div>
@@ -268,7 +279,7 @@ export function Navbar() {
               </li>
               <li aria-hidden className="col-span-full mt-2 border-t border-border px-4 pt-3 text-xs font-medium uppercase tracking-[.08em] text-muted-foreground">More</li>
               {moreLinks.map(link => <MobileLink key={link.href} {...link} isActive={isActive(link.href)} onNavigate={closeMenu} />)}
-              {!session?.user && !isPending && <li><Link href="/auth/signin" onClick={closeMenu} className="liquid-press flex min-h-12 items-center rounded-full px-4 text-sm font-medium text-primary hover:bg-secondary">Sign in</Link></li>}
+              {!session?.user && !isPending && <li><Link prefetch={false} href="/auth/signin" onClick={closeMenu} className="liquid-press flex min-h-12 items-center rounded-full px-4 text-sm font-medium text-primary hover:bg-secondary">Sign in</Link></li>}
             </ul>
           </nav>
         )}

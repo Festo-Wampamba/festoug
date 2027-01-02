@@ -5,9 +5,11 @@ import { subscribe } from "node:diagnostics_channel";
 
 subscribe("http.server.request.start", ({ request, response }) => {
   if (request.method !== "GET" || request.url.startsWith("/_next/") || request.url.startsWith("/api/")) return;
+  const started = performance.now();
   const writeHead = response.writeHead;
   response.writeHead = function (...args) {
     if (this.hasHeader("X-Origin-Compression")) {
+      this.appendHeader("Server-Timing", `app;dur=${(performance.now() - started).toFixed(1)}`);
       this.removeHeader("X-Origin-Compression");
       this.setHeader("Cache-Control", "private, no-store, no-transform");
     }

@@ -59,6 +59,7 @@ export default async function HomePage() {
             <div className="mt-5 flex flex-wrap items-center gap-1 sm:gap-5">
               <Magnetic>
                 <Link
+                  prefetch={false}
                   href="/get-started"
                   className="inline-flex min-h-12 items-center justify-center gap-4 rounded-xl bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-colors duration-200 hover:bg-primary/90 active:scale-[.98] motion-reduce:active:scale-100"
                 >
@@ -68,6 +69,7 @@ export default async function HomePage() {
               </Magnetic>
               <Magnetic>
                 <Link
+                  prefetch={false}
                   href="/portfolio"
                   className="inline-flex min-h-12 items-center gap-2.5 rounded-xl px-3 py-3 text-sm font-medium text-primary underline-offset-4 hover:underline"
                 >
@@ -104,6 +106,7 @@ export default async function HomePage() {
               </p>
             </div>
             <Link
+              prefetch={false}
               href="/portfolio"
               className="hidden min-h-11 items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline sm:inline-flex"
             >
@@ -160,6 +163,7 @@ export default async function HomePage() {
               </h2>
             </div>
             <Link
+              prefetch={false}
               href="/resume#skills"
               className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-[#34D399] underline-offset-4 hover:underline"
             >
@@ -215,6 +219,7 @@ export default async function HomePage() {
         <span className="mt-4 inline-flex">
           <Magnetic>
             <Link
+              prefetch={false}
               href="/contact"
               className="inline-flex min-h-11 items-center gap-3 text-sm font-semibold underline underline-offset-4"
             >
