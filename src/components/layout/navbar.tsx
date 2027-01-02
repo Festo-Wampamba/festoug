@@ -1,10 +1,11 @@
 "use client";
 
+import { useMediaQuery } from "@/lib/use-media-query";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession, signOut } from "@/lib/auth-client";
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, LazyMotion, MotionConfig, domMax, m, type Transition } from "motion/react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { AnimatePresence, LazyMotion, MotionConfig, domAnimation, m } from "motion/react";
 import {
   BackpackIcon, ChatBubbleIcon, ChevronDownIcon, Cross2Icon, DashboardIcon, EnterIcon,
   ExitIcon, FileTextIcon, GearIcon, HamburgerMenuIcon, HomeIcon,
@@ -28,10 +29,8 @@ const moreLinks = [
   { label: "Store", href: "/store", Icon: BackpackIcon },
 ];
 
-// The selected tab glides to its new place with a touch of bounce (an occasional,
-// deliberate action); the hover pill is critically damped so it never wobbles.
-const SELECT_SPRING: Transition = { type: "spring", bounce: 0.18, duration: 0.45 };
-const HOVER_SPRING: Transition = { type: "spring", bounce: 0, duration: 0.3 };
+const DesktopPills = lazy(() => import("./desktop-navigation"));
+
 // Menus "materialize": blur, scale and fade together, from the button that opened them.
 const MATERIALIZE = {
   initial: { opacity: 0, scale: 0.96, y: -6, filter: "blur(6px)" },
@@ -50,27 +49,14 @@ function UserAvatar({ user }: { user: AvatarUser }) {
   ) : <span className="flex size-7 items-center justify-center rounded-full bg-secondary text-xs font-semibold text-secondary-foreground">{user.name?.charAt(0) || "U"}</span>;
 }
 
-// Shared layoutIds let the hover and selection pills glide between tabs, including More.
 function NavPills({ isHovered, isActive }: { isHovered: boolean; isActive: boolean }) {
+  const desktop = useMediaQuery("(min-width: 1024px)");
+  const active = isActive ? <span aria-hidden className="liquid-pill absolute inset-0 rounded-full" /> : null;
+  if (!desktop) return active;
   return (
-    <>
-      <AnimatePresence>
-        {isHovered && !isActive && (
-          <m.span
-            layoutId="nav-hover"
-            aria-hidden
-            className="liquid-hover absolute inset-0 rounded-full"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0, transition: { duration: 0.15 } }}
-            transition={HOVER_SPRING}
-          />
-        )}
-      </AnimatePresence>
-      {isActive && (
-        <m.span layoutId="nav-active" aria-hidden className="liquid-pill absolute inset-0 rounded-full" transition={SELECT_SPRING} />
-      )}
-    </>
+    <Suspense fallback={active}>
+      <DesktopPills isHovered={isHovered} isActive={isActive} />
+    </Suspense>
   );
 }
 
@@ -208,7 +194,7 @@ export function Navbar() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <LazyMotion features={domMax} strict>
+    <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion="user">
         <header ref={headerRef} className="glass-chrome sticky top-0 z-40" data-scrolled={isScrolled || undefined}>
           <div className="site-header-inner max-[380px]:gap-1 flex min-h-[76px] flex-wrap items-center justify-between gap-4 py-3">

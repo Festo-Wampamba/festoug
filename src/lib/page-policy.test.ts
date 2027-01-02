@@ -27,3 +27,26 @@ test("anonymous dashboard and admin requests still redirect to login", async () 
     assert.equal(new URL(response.headers.get("location")!).pathname, "/auth/signin");
   }
 });
+
+test("only public guest reads opt in to standalone compression", async () => {
+  const previous = process.env.FESTO_ORIGIN_COMPRESSION;
+  process.env.FESTO_ORIGIN_COMPRESSION = "1";
+  try {
+    const { getSessionCookieName } = await import("./session");
+    for (const [path, method, cookie, eligible] of [
+      ["/", "GET", "", true],
+      ["/portfolio/campushomes", "GET", "", true],
+      ["/services", "GET", "theme=dark", true],
+      ["/resume", "GET", getSessionCookieName() + "=test", false],
+      ["/auth/signin", "GET", "", false],
+      ["/blog", "POST", "", false],
+    ] as const) {
+      const response = await proxy(new NextRequest("https://example.org" + path, { method, headers: { cookie } }));
+      assert.equal(response.headers.has("X-Origin-Compression"), eligible);
+      assert.match(response.headers.get("cache-control") ?? "", /private, no-store/);
+    }
+  } finally {
+    if (previous === undefined) delete process.env.FESTO_ORIGIN_COMPRESSION;
+    else process.env.FESTO_ORIGIN_COMPRESSION = previous;
+  }
+});

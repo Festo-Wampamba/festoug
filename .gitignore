@@ -63,3 +63,6 @@ verify-*.png
 # Local upload artifacts (now handled by Cloudinary)
 public/uploads/
 .gstack/
+
+# Generated, content-addressed project thumbnails
+/public/images/variants/

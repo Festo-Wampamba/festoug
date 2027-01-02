@@ -39,7 +39,7 @@ export default async function BlogPage(props: { searchParams?: Promise<{ page?: 
         </div>
       ) : (
         <ul className="grid grid-cols-[repeat(auto-fill,minmax(max(min(100%,22rem),calc((100%_-_60px)/3)),1fr))] gap-[30px] mb-10">
-          {posts.map((post) => {
+          {posts.map((post, index) => {
             const dateStr = new Date(post.publishedAt || post.createdAt).toLocaleDateString("en-US", {
               year: "numeric",
               month: "short",
@@ -48,6 +48,7 @@ export default async function BlogPage(props: { searchParams?: Promise<{ page?: 
             return (
               <BlogCard
                 key={post.id}
+                priority={index === 0}
                 title={post.title}
                 category={post.category || "Uncategorized"}
                 date={dateStr}

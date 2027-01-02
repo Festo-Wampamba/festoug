@@ -12,9 +12,10 @@ interface BlogCardProps {
   description: string;
   link: string;
   isFeatured?: boolean;
+  priority?: boolean;
 }
 
-export function BlogCard({ title, category, date, image, description, link, isFeatured }: BlogCardProps) {
+export function BlogCard({ title, category, date, image, description, link, isFeatured, priority }: BlogCardProps) {
   return (
     <li className="group">
       <Link href={link} className="block h-full">
@@ -25,7 +26,9 @@ export function BlogCard({ title, category, date, image, description, link, isFe
             <Image
               src={resolveMediaUrl(image, "/images/blog-placeholder.jpg")}
               alt={title}
-              sizes="(min-width: 1280px) 420px, (min-width: 768px) 45vw, 90vw"
+              sizes="(max-width: 639px) calc(100vw - 76px), (max-width: 849px) 90vw, (max-width: 1279px) 45vw, 520px"
+              loading={priority ? "eager" : "lazy"}
+              fetchPriority={priority ? "high" : "auto"}
               fill
               className="object-cover transition-transform duration-500 group-hover:scale-110"
             />

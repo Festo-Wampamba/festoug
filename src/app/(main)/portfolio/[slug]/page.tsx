@@ -1,3 +1,4 @@
+import { CoverImage } from "@/components/marketing/cover-image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeftIcon, ArrowTopRightIcon, GitHubLogoIcon } from "@radix-ui/react-icons";
@@ -94,8 +95,9 @@ export default async function ProjectDetailPage({
 
       {project.image && (
         <div className="mb-10 overflow-hidden rounded-3xl border border-border bg-muted">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <CoverImage
+            priority
+            sizes="(max-width: 767px) calc(100vw - 76px), (max-width: 1279px) 90vw, 1200px"
             src={resolveMediaUrl(project.image)}
             alt={project.title}
             className="aspect-[16/9] w-full object-cover"

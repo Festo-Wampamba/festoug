@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type RefObject } from "react";
 
-export function useWheelDrive(wheelRef: RefObject<HTMLElement | null>, isOpen: boolean) {
+export function useWheelDrive(wheelRef: RefObject<HTMLElement | null>, isOpen: boolean, desktop: boolean) {
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [soundLoading, setSoundLoading] = useState(false);
   const [soundError, setSoundError] = useState("");
@@ -61,7 +61,7 @@ export function useWheelDrive(wheelRef: RefObject<HTMLElement | null>, isOpen: b
 
   useEffect(() => {
     const wheel = wheelRef.current;
-    if (!wheel) return;
+    if (!wheel || !desktop) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let previousY = window.scrollY;
     let previousTime = performance.now();
@@ -114,7 +114,7 @@ export function useWheelDrive(wheelRef: RefObject<HTMLElement | null>, isOpen: b
       document.removeEventListener("visibilitychange", quiet);
       motion.removeEventListener("change", preferenceChanged);
     };
-  }, [wheelRef, soundEnabled, isOpen]);
+  }, [wheelRef, soundEnabled, isOpen, desktop]);
 
   useEffect(() => () => {
     const audio = audioRef.current;

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRightIcon, ArrowTopRightIcon } from "@radix-ui/react-icons";
 import { ServiceCard } from "@/components/marketing/service-card";
 import { TestimonialCarousel } from "@/components/marketing/testimonial-carousel";
-import { PortfolioGrid } from "@/components/marketing/portfolio-grid";
+import { ProjectCards } from "@/components/marketing/project-cards";
 import { ClientLogos } from "@/components/marketing/client-logos";
 import { EngineeringIllustration } from "@/components/marketing/engineering-illustration";
 import { Magnetic } from "@/components/ui/magnetic";
@@ -111,7 +111,7 @@ export default async function HomePage() {
               <ArrowRightIcon aria-hidden />
             </Link>
           </div>
-          <PortfolioGrid projects={projects} hideCategoryFilter />
+          <ProjectCards projects={projects} />
         </section>
       )}
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { useMediaQuery } from "@/lib/use-media-query";
 import { useRef, useState, useSyncExternalStore } from "react";
 import { LazyMotion, domAnimation, m, useInView, useReducedMotion } from "motion/react";
 import { CheckCircledIcon, CodeIcon, MagnifyingGlassIcon, PauseIcon, PlayIcon } from "@radix-ui/react-icons";
@@ -12,6 +13,11 @@ const STEPS = [
 ];
 
 export function ServiceWorkflow() {
+  const visible = useMediaQuery("(min-width: 48rem)", true);
+  return visible ? <VisibleWorkflow /> : null;
+}
+
+function VisibleWorkflow() {
   const scene = useRef<HTMLElement>(null);
   const [paused, setPaused] = useState(false);
   const eligible = useSyncExternalStore(subscribeMotionState, motionConfig.shouldAnimate, getServerMotionState);

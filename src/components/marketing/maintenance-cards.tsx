@@ -1,8 +1,7 @@
+import { ServiceIcon } from "./service-icons";
 import Link from "next/link";
 import {
-  ArrowRightIcon,
   BadgeIcon,
-  CheckCircledIcon,
   LightningBoltIcon,
   LockClosedIcon,
 } from "@radix-ui/react-icons";
@@ -87,7 +86,7 @@ export function MaintenanceCards() {
           <ul className="mt-3 flex-1 space-y-2.5">
             {tier.features.map((feature) => (
               <li key={feature} className="flex items-start gap-2.5 text-base leading-relaxed text-card-foreground">
-                <CheckCircledIcon className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                <ServiceIcon name="check" className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                 <span>{feature}</span>
               </li>
             ))}
@@ -98,7 +97,7 @@ export function MaintenanceCards() {
             className="mt-7 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border px-4 py-2.5 text-sm font-semibold text-card-foreground transition-[background-color,border-color,transform] duration-200 hover:border-primary/50 hover:bg-primary hover:text-primary-foreground motion-safe:active:scale-[0.98] motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
           >
             {tier.cta.label}
-            <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:group-hover:translate-x-0" aria-hidden="true" />
+            <ServiceIcon name="arrow" className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:group-hover:translate-x-0" aria-hidden="true" />
           </Link>
         </article>
       ))}
